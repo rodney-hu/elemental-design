@@ -45,13 +45,13 @@
   --fill-edge:rgb(var(--white-rgb) / 0.15);
   --fill-edge-strong:rgb(var(--white-rgb) / 0.2);
 
-  /* Fire used as TEXT: fire-300, the same 300 step as the other elements'
-     text (~6.5:1 on badge, alert and nav tints). fire-500 itself is only
-     ~2.5:1 on the dark base, so it stays on fills, borders and glows.
-     Flips to fire-500 on .light. */
+  /* Fire used as TEXT: fire-500 (#aa0000), the brand red, in both themes.
+     On the dark base it is only ~2.5:1, which is below WCAG AA. Chosen on
+     purpose so red text matches the fire theme; use fire-300 for small
+     text where contrast matters. */
   --fire-text:var(--color-fire-500);
-  /* Links and hover text that should still read red (~6.8:1). */
-  --fire-link:var(--color-fire-300);
+  /* Links and hover text: fire-500, the same red as --fire-text. */
+  --fire-link:var(--color-fire-500);
   /* Companion text steps for the other elements, used by badges and alerts.
      These flip to dark steps on parchment — see .light in surfaces.css. */
   --water-text:#4db8ff;

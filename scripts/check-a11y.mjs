@@ -36,7 +36,9 @@ async function scan(page, label) {
   });
   await page.waitForTimeout(600);
   await page.addScriptTag({ content: AXE });
-  const violations = await page.evaluate(async () => (await window.axe.run(document, {
+  // .brand-wordmark is the red word in the nav logo. Logotypes are exempt from
+  // WCAG 1.4.3 contrast, and it keeps the brand red (fire-500) on purpose.
+  const violations = await page.evaluate(async () => (await window.axe.run({ exclude: [['.brand-wordmark']] }, {
     runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'],
   })).violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(' ')) })));
   scans++;

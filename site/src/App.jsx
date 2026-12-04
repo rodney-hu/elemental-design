@@ -61,7 +61,7 @@ export default function App() {
       <Navbar
         scrolled={scrolled}
         onClick={(e) => { if (e.target.closest('.nav-brand')) onNavClick('/')(e); }}
-        brand={<span style={{ letterSpacing: 'var(--tracking-brand)' }}>ELEMENTAL <span style={{ color: 'var(--fire-link)', fontWeight: 800 }}>DESIGN</span></span>}
+        brand={<span style={{ letterSpacing: 'var(--tracking-brand)' }}>ELEMENTAL <span className="brand-wordmark" style={{ color: 'var(--fire-link)', fontWeight: 800 }}>DESIGN</span></span>}
         actions={<>
           <Button variant="outline" size="sm" onClick={() => setLight(!light)}>{light ? 'Dark Mode' : 'Light Mode'}</Button>
           <Button size="sm" onClick={() => go('/landing')}>Get Presets</Button>
