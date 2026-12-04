@@ -1,6 +1,6 @@
 /* Elemental Design — Main Bundle
    Import order matters: elemental-motion.css must load last (see that file). */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "./elemental-preset.css";
 @import "./elemental-animations.css";
@@ -12,6 +12,8 @@
 /* Brush accent face, vendored in src/fonts/. The brush face (released as Avatar Airbender by FontGet.com) is free for
    personal and commercial use; credit FontGet.com if you redistribute it
    (see src/fonts/LICENSE-AvatarAirbender.txt). One style only. */
+/* Cinzel (hero title), vendored in src/fonts/. SIL OFL 1.1, see LICENSE-Cinzel.txt. */
+@font-face{font-family:"Cinzel";src:url("./fonts/Cinzel.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face {
   font-family: "Elemental Brush";
   src: url("./fonts/AvatarAirbender.ttf") format("truetype");
