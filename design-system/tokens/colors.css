@@ -49,7 +49,7 @@
      text (~6.5:1 on badge, alert and nav tints). fire-500 itself is only
      ~2.5:1 on the dark base, so it stays on fills, borders and glows.
      Flips to fire-500 on .light. */
-  --fire-text:var(--color-fire-300);
+  --fire-text:var(--color-fire-500);
   /* Links and hover text that should still read red (~6.8:1). */
   --fire-link:var(--color-fire-300);
   /* Companion text steps for the other elements, used by badges and alerts.
