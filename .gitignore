@@ -3,3 +3,8 @@
 .env
 dist/
 node_modules/
+
+# design-sync tool output
+.ds-sync/
+.design-sync/
+ds-bundle/
