@@ -4,11 +4,18 @@
   "description": "Elemental Design: a dark-first elemental design system for Tailwind CSS v4",
   "main": "src/index.css",
   "style": "src/index.css",
+  "exports": {
+    ".": "./src/index.css",
+    "./tokens.css": "./design-system/styles.css",
+    "./motion.js": "./design-system/assets/motion.js",
+    "./design-md": "./DESIGN.md"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-tokens.mjs && node scripts/check-docs.mjs && vite build",
+    "build": "node scripts/check-tokens.mjs && node scripts/check-design-md.mjs && node scripts/check-docs.mjs && vite build",
     "preview": "vite preview",
     "build:ds": "node scripts/build-ds-bundle.mjs",
+    "check:design-md": "node scripts/check-design-md.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "sync:brand": "node scripts/sync-brand.mjs"
   },

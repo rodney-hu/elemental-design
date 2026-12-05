@@ -12,7 +12,7 @@ Read that repository directly for anything this system abbreviates — it is the
 
 **Upstream is Tailwind CSS v4.** The source ships `@theme` and `@utility` blocks. This project keeps the same names and the same exact values but rewrites them as plain CSS (`:root` custom properties and ordinary classes) so the system works with no build step. Numeric values were copied, never rounded.
 
-**No logo exists in the source.** The repo has no wordmark or brand file — the showcase renders its brand lockup as the plain type "ELEMENTAL DESIGN". This system does the same. Nothing was drawn or invented.
+**The Elemental Design system itself has no wordmark** — the showcase renders the system lockup as the plain type "ELEMENTAL DESIGN". Rodney Hu's personal brand logos and profile images live separately in `site/src/brand/` (synced from `05 Brand assets/` via `npm run sync:brand` and displayed at `/brand`).
 
 ## Content fundamentals
 
@@ -66,7 +66,7 @@ The runtime adds `.motion-ready` to `<html>`, so nothing is hidden if the script
 
 **Layout.** Content maxes at 80rem centered with 1.5rem gutters, sections separated by 6rem. The navbar is `position: sticky; top: 0; z-index: 50`; the sidebar is a fixed 260px, 100vh. Modals sit at z-index 100. Heroes are centered columns with 6rem/2rem padding and a 1.5rem gap.
 
-**Contrast note.** Fire-500 (`#aa0000`) is ~2.5:1 on the dark base, so it is used for fills, borders and glows, never for text. Fire-as-text reads from `--fire-text`: fire-300 on dark (~6.5:1 on the badge, alert and nav tints, the same 300 step as the other elements) and fire-500 on parchment (6.9:1, 5.2:1 on its badge tint). Links and hover text use `--fire-link`, which matches it. Muted text is `#8c8c8c` on dark and `#666666` on parchment, both above 4.5:1. Every element's text token passes WCAG AA in both themes; re-check them if you re-anchor a ramp.
+**Contrast note.** Fire-500 (`#aa0000`) is ~2.5:1 on the dark base, so on dark surfaces it stays on fills, borders and glows, never text. Fire-as-text reads from `--fire-text` (alongside `--fire-link` and `--danger-text`): `#ff4a4a` on dark (the darkest pure-red crimson clearing WCAG 2.1 AA across every dark surface tier — 5.86:1 on base, 5.25:1 on raised, 4.62:1 on elevated, and 4.56:1 on badge tints) and `fire-500` (`#aa0000`) on parchment (6.9:1, 5.2:1 on its badge tint). Muted text is `#8c8c8c` on dark and `#666666` on parchment, both above 4.5:1. Every element's text token passes WCAG AA in both themes; re-check them if you re-anchor a ramp.
 
 **Divergence: alpha surfaces flip per theme.** Upstream hardcodes three translucent fills inside its component rules — the navbar (`rgba(13,13,13,0.85)`), the glass card (`rgba(26,26,26,0.65)`) and the modal backdrop (`rgba(0,0,0,0.8)`) — so they stay dark when `.light` is applied and the navbar's own text becomes unreadable. This system moves them to `--surface-nav`, `--surface-glass`, `--surface-glass-border` and `--surface-scrim`, which the `.light` block re-points at parchment equivalents. Same values as the source in dark mode; readable in both. For the same reason, badge and alert text for water, earth, air and avatar now read from `--water-text` / `--earth-text` / `--air-text` / `--avatar-text` (the source's own light steps on dark, 700 steps on parchment) rather than hardcoded hexes.
 
@@ -163,9 +163,10 @@ Root manifest:
 | `tokens/` | `fonts.css`, `colors.css`, `surfaces.css`, `typography.css`, `spacing.css`, `radii.css`, `shadows.css`, `animations.css`, `motion.css`, `transitions.css`, `interactions.css`, `effects.css`, `materials.css`, `components.css` |
 | `components/` | React primitives, grouped by concern (below) |
 | `guidelines/` | 42 foundation specimen cards (Colors, Type, Spacing, Brand, Materials, Motion) |
-| `assets/fonts/` | Elemental Brush face + licence |
+| `assets/fonts/` | Vendored `Cinzel` and `Elemental Brush` fonts + licences |
 | `assets/motion.js` | Motion runtime — reveal, stagger, bloom, parallax, tilt |
-| `SKILL.md` | Agent Skills entry point |
+| `../DESIGN.md` | Stitch-compliant design specification and YAML tokens (root) |
+| `../docs/SKILL.md` | Agent Skills entry point |
 | `github.md` | Source repository association and sync record |
 
 ### Components
@@ -205,5 +206,5 @@ No slide template exists in the source, so no sample slides were authored.
 ## Caveats
 
 - **Reduced motion is honoured.** The `@media (prefers-reduced-motion: reduce)` block at the end of `tokens/motion.css` shows revealed content at once, stops idle loops and view transitions, and pins parallax and tilt. `assets/motion.js` reads the same setting live and skips tilt, parallax, the edge-light orbit and click bursts.
-- **Fonts.** Cinzel, Inter and JetBrains Mono load from the Google CDN. **Elemental Brush** (released as Avatar Airbender by FontGet.com) is vendored in `assets/fonts/`; it is free for personal and commercial use, with a FontGet.com credit required if the font file is redistributed (`assets/fonts/LICENSE-AvatarAirbender.txt`). It is a display face with limited glyph coverage, so check any new brush string at size.
-- **No logo exists**, so the brand lockup is plain Inter type.
+- **Fonts.** `Inter` and `JetBrains Mono` load from the Google CDN. **Cinzel** (`SIL OFL`, `assets/fonts/LICENSE-Cinzel.txt`) and **Elemental Brush** (released as Avatar Airbender by FontGet.com) are vendored in `assets/fonts/`. Elemental Brush is free for personal and commercial use, with a FontGet.com credit required if the font file is redistributed (`assets/fonts/LICENSE-AvatarAirbender.txt`); it is a display face with limited glyph coverage, so check any new brush string at size.
+- **System lockup vs. personal brand.** Elemental Design's own lockup is plain `Inter` type (`ELEMENTAL DESIGN`); Rodney Hu's synced personal brand assets live in `site/src/brand/`.

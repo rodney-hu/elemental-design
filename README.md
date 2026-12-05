@@ -47,7 +47,7 @@ npm run check:a11y # accessibility scan of every page (run after build)
 npm run sync:brand # copy web-ready brand files from ../../05 Brand assets into site/src/brand (commit the result)
 ```
 
-`npm run build` first checks that the two copies of the tokens (`src/` and `design-system/tokens/`) match and that every component prop is documented, and stops if not. GitHub Actions runs the build and the accessibility scan on every push and pull request.
+`npm run build` first validates that the two CSS token sets (`src/` and `design-system/tokens/`) match, that `DESIGN.md` aligns with the Stitch spec, CSS tokens, and WCAG AA contrast, and that every component prop is documented, and stops if not. GitHub Actions runs the build and the accessibility scan on every push and pull request.
 
 | Page | What it shows |
 | --- | --- |
@@ -63,8 +63,9 @@ The site deploys to Vercel with `npm run build`.
 
 | Path | What it is |
 | --- | --- |
+| `DESIGN.md` | Stitch-compliant design specification and machine-readable YAML tokens for AI agents. |
 | `src/` | The Tailwind v4 stylesheets. `index.css` is the one file to import. |
-| `src/fonts/` | The brush font and its licence. |
+| `src/fonts/` | The vendored `Cinzel` and `Elemental Brush` fonts and their licences. |
 | `site/` | The React site. |
 | `design-system/` | React components, plain-CSS tokens, guideline pages and `motion.js`. |
 | `docs/SKILL.md` | Instructions for AI agents designing with the system. |
@@ -93,6 +94,6 @@ When you change a color, update both sets.
 
 ## Good to know
 
-- **Accessibility.** Every page passes an automated WCAG 2.1 AA check in both themes, and CI fails if one stops passing. Fire text uses a lighter red (fire-300) on dark, like the other elements, because the deep brand red is too dark to read there. Keyboard focus is always visible, the modal keeps focus inside it, and the menu works fully from the keyboard.
+- **Accessibility.** Every page passes an automated WCAG 2.1 AA check in both themes, and CI fails if one stops passing. Fire text uses `#ff4a4a` on dark (the darkest pure crimson clearing WCAG 2.1 AA across all dark surface tiers) and `fire-500` (`#aa0000`, 6.9:1) on parchment, reserving `#aa0000` on dark for fills, borders and glows. Keyboard focus is always visible, the modal keeps focus inside it, and the menu works fully from the keyboard.
 - **Reduced motion.** When someone asks their device for less motion, content appears at once and nothing moves with scroll or the pointer.
-- **Font licence.** The brush font (released as Avatar Airbender by FontGet.com) is free for personal and commercial use. If you share the font file, credit FontGet.com and keep its licence file with it.
+- **Font licence.** `Cinzel` is vendored under the SIL Open Font License (`src/fonts/LICENSE-Cinzel.txt`). The brush font (released as Avatar Airbender by FontGet.com) is free for personal and commercial use. If you share the font file, credit FontGet.com and keep its licence file with it.
