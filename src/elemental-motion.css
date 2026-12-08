@@ -17,43 +17,38 @@
    prefers-reduced-motion is honoured: see the block at the end of this file. */
 
 :root {
-  /* DURATION SCALE — pick by distance/size travelled, not by taste.
-     instant: color/opacity on tiny UI · fast: hover, press, focus
-     base: toggles, tooltips, dropdowns · moderate: cards, modals, toasts
-     slow: section reveals (the cinematic default) · slower: hero entrances
-     ambient: idle loops (edge light, drift, flicker) */
-  --duration-instant: 120ms;
-  --duration-fast: 200ms;
-  --duration-base: 320ms;
-  --duration-moderate: 500ms;
-  --duration-slow: 700ms;
-  --duration-slower: 1100ms;
-  --duration-ambient: 6000ms;
-  /* Exits run ~70% of their enter duration. */
-  --duration-exit-ratio: 0.7;
+  /* DURATION SCALE — pick by distance/size travelled, not by taste. */
+  --duration-instant: 120ms; /* color/opacity on tiny UI */
+  --duration-fast: 200ms; /* hover, press, focus */
+  --duration-base: 320ms; /* toggles, tooltips, dropdowns */
+  --duration-moderate: 500ms; /* cards, modals, toasts */
+  --duration-slow: 700ms; /* section reveals, spinner cycle */
+  --duration-slower: 1100ms; /* hero entrances */
+  --duration-ambient: 6000ms; /* idle loops (edge light, drift) */
+  --duration-exit-ratio: 0.7; /* exits run at 0.7x enter duration */
   /* Legacy motion aliases (used by reveal/bloom/tilt) */
-  --motion-duration: var(--duration-slow);
-  --motion-duration-fast: var(--duration-base);
-  --motion-duration-slow: var(--duration-slower);
-  --motion-ease: var(--ease-enter);
+  --motion-duration: var(--duration-slow); /* default scroll reveal duration */
+  --motion-duration-fast: var(--duration-base); /* fast reveal & tilt recovery duration */
+  --motion-duration-slow: var(--duration-slower); /* slow hero/stat reveal duration */
+  --motion-ease: var(--ease-enter); /* default reveal easing */
   /* UI micro-interaction channels — element personalities override these */
-  --ui-duration: var(--duration-fast);
-  --ui-ease: var(--ease-enter);
-  --ui-lift: -1px;
-  --ui-press: 0px;
-  --ui-press-scale: 0.98;
-  --motion-stagger: 90ms;
+  --ui-duration: var(--duration-fast); /* interactive hover/press duration */
+  --ui-ease: var(--ease-enter); /* interactive hover/press easing */
+  --ui-lift: -1px; /* hover vertical lift offset */
+  --ui-press: 0px; /* active press vertical offset */
+  --ui-press-scale: 0.98; /* active press scale factor */
+  --motion-stagger: 90ms; /* cascade delay step for [data-stagger] children */
   /* Cinematic travel distances */
-  --motion-rise: 40px;
-  --motion-parallax-range: 80px;
-  --motion-tilt-max: 7deg;
+  --motion-rise: 40px; /* default vertical travel distance for reveals */
+  --motion-parallax-range: 80px; /* max scroll parallax displacement */
+  --motion-tilt-max: 7deg; /* max pointer tilt angle */
   /* Runtime channels written by design-system/assets/motion.js */
-  --bloom: 1;
-  --parallax-y: 0px;
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  --pointer-x: 50%;
-  --pointer-y: 50%;
+  --bloom: 1; /* scroll halo bloom progress (0 to 1) */
+  --parallax-y: 0px; /* runtime Y offset written by [data-parallax] */
+  --tilt-x: 0deg; /* runtime X tilt written by [data-tilt] */
+  --tilt-y: 0deg; /* runtime Y tilt written by [data-tilt] */
+  --pointer-x: 50%; /* pointer X coordinate inside spotlight/tilt */
+  --pointer-y: 50%; /* pointer Y coordinate inside spotlight/tilt */
 }
 
 :root {

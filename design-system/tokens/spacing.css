@@ -1,7 +1,23 @@
-/* Spacing scale. The source repo leans on Tailwind's default scale; these
-   tokens name the rem values actually used by its components (intentional
-   addition — see readme.md). */
-:root{
-  --space-1:0.25rem;--space-1-5:0.375rem;--space-2:0.5rem;--space-2-5:0.625rem;--space-3:0.75rem;--space-3-5:0.875rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-7:1.75rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-24:6rem;
-  --gutter-page:1.5rem;--gutter-section:6rem;--max-width-content:80rem;--max-width-prose:680px;
+/* Spacing scale — 4px baseline rhythm.
+   Keep in exact 1:1 sync with src/elemental-preset.css. */
+:root {
+  --space-1: 0.25rem; /* 4px tight badge/checkbox gap */
+  --space-1-5: 0.375rem; /* 6px compact padding & nav link vertical rhythm */
+  --space-2: 0.5rem; /* 8px small element gap */
+  --space-2-5: 0.625rem; /* 10px default button & input vertical padding */
+  --space-3: 0.75rem; /* 12px toast stack spacing & card micro padding */
+  --space-3-5: 0.875rem; /* 14px small button & table header padding */
+  --space-4: 1rem; /* 16px standard stack gap & navbar vertical padding */
+  --space-5: 1.25rem; /* 20px horizontal button padding & stat card rhythm */
+  --space-6: 1.5rem; /* 24px default card padding & page horizontal gutter */
+  --space-7: 1.75rem; /* 28px large button horizontal padding */
+  --space-8: 2rem; /* 32px modal/testimonial padding & navbar horizontal gutter */
+  --space-10: 2.5rem; /* 40px pricing card vertical padding */
+  --space-12: 3rem; /* 48px large section separation */
+  --space-16: 4rem; /* 64px major vertical section buffer */
+  --space-24: 6rem; /* 96px hero vertical breathing room */
+  --gutter-page: 1.5rem; /* outer container horizontal padding */
+  --gutter-section: 6rem; /* vertical spacing between top-level sections */
+  --max-width-content: 80rem; /* centered 1280px page container ceiling */
+  --max-width-prose: 680px; /* readable hero subtitle & prose measure ceiling */
 }

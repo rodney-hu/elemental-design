@@ -4,9 +4,9 @@ A dark-first design system for web apps, landing pages and SaaS tools, themed on
 
 ## What's included
 
-- **Colors.** Fire is the primary color, a deep red (`#aa0000`). Water (blue), Earth (green) and Air (amber) are accents. Cyan is the "Elemental State" highlight (its code key is still `avatar`).
-- **Themes.** Dark by default. Add the `.light` class for a warm parchment theme.
-- **Type.** Cinzel for the hero title. Inter for all other headings and body text. JetBrains Mono for code. The Elemental Brush font for standalone headings.
+- **Colors.** Fire (`--color-fire-500`) is the primary brand and CTA color. Water (blue), Earth (green) and Air (amber) are semantic accents, and cyan (`--color-avatar-glow`) is the "Elemental State" highlight. See [`DESIGN.md`](DESIGN.md) for all canonical hex values and contrast rules.
+- **Themes.** Dark by default (`:root`). Add the `.light` class for a stepped 5-tier warm parchment theme.
+- **Type.** Cinzel for the hero title. Inter for all other headings and body text (`1rem` / `16px` base). JetBrains Mono for code. The Elemental Brush font for standalone headings.
 - **Glows.** Colored halos instead of plain shadows, in four sizes, with one setting (`--glow-strength`) to make them stronger or softer.
 - **Materials.** Elevation levels, glass panels, gradient borders, film grain, an orbiting edge light and a cursor spotlight.
 - **Motion.** Scroll reveals, staggered entrances, page transitions and small touches like button sheens and click bursts.
@@ -47,7 +47,7 @@ npm run check:a11y # accessibility scan of every page (run after build)
 npm run sync:brand # copy web-ready brand files from ../../05 Brand assets into site/src/brand (commit the result)
 ```
 
-`npm run build` first validates that the two CSS token sets (`src/` and `design-system/tokens/`) match, that `DESIGN.md` aligns with the Stitch spec, CSS tokens, and WCAG AA contrast, and that every component prop is documented, and stops if not. GitHub Actions runs the build and the accessibility scan on every push and pull request.
+`npm run build` first validates single-source RGB token authoring and `src/` ↔ `design-system/tokens/` sync (`check-tokens`), `DESIGN.md` ↔ `skills/elemental-design/SKILL.md` parity, surface separation, and WCAG AA contrast (`check-design-md`), plus prop/README doc rules (`check-docs`), and stops on any failure. GitHub Actions runs the build and accessibility scan on every push and pull request.
 
 | Page | What it shows |
 | --- | --- |
@@ -63,12 +63,13 @@ The site deploys to Vercel with `npm run build`.
 
 | Path | What it is |
 | --- | --- |
-| `DESIGN.md` | Stitch-compliant design specification and machine-readable YAML tokens for AI agents. |
+| `DESIGN.md` | Single source of truth for Stitch YAML tokens, provenance, and system rules. |
+| `decisions.md` | Newest-first architectural decision log and superseded patterns. |
+| `skills/elemental-design/SKILL.md` | Universal Agent Skill (`awesome-design-skills` / TypeUI format) synced to `DESIGN.md`. |
 | `src/` | The Tailwind v4 stylesheets. `index.css` is the one file to import. |
 | `src/fonts/` | The vendored `Cinzel` and `Elemental Brush` fonts and their licences. |
 | `site/` | The React site. |
 | `design-system/` | React components, plain-CSS tokens, guideline pages and `motion.js`. |
-| `docs/SKILL.md` | Instructions for AI agents designing with the system. |
 
 ## Components
 
@@ -85,15 +86,15 @@ Each component lives in `design-system/components/` with a props file (`.d.ts`) 
 
 ## Change the colors
 
-All colors live in `src/elemental-preset.css`. Each element has two matching sets of values:
+All colors are authored once as space-separated RGB channel triplets (`--fire-500-rgb`, `--surface-base-rgb`, etc.) in `src/elemental-preset.css` (dark) and `src/index.css` (`.light`), mirrored 1:1 in `design-system/tokens/colors.css` and `surfaces.css`. Solid `rgb(var(--*-rgb))` tokens, semantic `-text` tokens, and glows all derive from those triplets.
 
-1. **Hex values** in the `@theme` block, such as `--color-fire-500`. These power Tailwind classes like `bg-fire-500`.
-2. **RGB values** in the `:root` block, such as `--fire-500-rgb`. These power the glows.
+When you change a color triplet:
 
-When you change a color, update both sets.
+1. Update the `--*-rgb` channel in `src/elemental-preset.css` (or `.light` in `src/index.css`) and mirror it in `design-system/tokens/`.
+2. Update the matching hex in [`DESIGN.md`](DESIGN.md) and [`skills/elemental-design/SKILL.md`](skills/elemental-design/SKILL.md), then run `npm run build` to verify parity and WCAG AA contrast.
 
 ## Good to know
 
-- **Accessibility.** Every page passes an automated WCAG 2.1 AA check in both themes, and CI fails if one stops passing. Fire text uses `#ff4a4a` on dark (the darkest pure crimson clearing WCAG 2.1 AA across all dark surface tiers) and `fire-500` (`#aa0000`, 6.9:1) on parchment, reserving `#aa0000` on dark for fills, borders and glows. Keyboard focus is always visible, the modal keeps focus inside it, and the menu works fully from the keyboard.
+- **Accessibility.** Every page passes an automated WCAG 2.1 AA check in both themes, and CI fails if one stops passing. Fire text uses `--fire-text` on dark (clearing WCAG 2.1 AA across all five dark surface tiers) and `--color-fire-500` on parchment, reserving `--color-fire-500` on dark for fills, borders and glows. Keyboard focus is always visible, the modal keeps focus inside it, and the menu works fully from the keyboard.
 - **Reduced motion.** When someone asks their device for less motion, content appears at once and nothing moves with scroll or the pointer.
 - **Font licence.** `Cinzel` is vendored under the SIL Open Font License (`src/fonts/LICENSE-Cinzel.txt`). The brush font (released as Avatar Airbender by FontGet.com) is free for personal and commercial use. If you share the font file, credit FontGet.com and keep its licence file with it.

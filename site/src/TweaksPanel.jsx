@@ -15,8 +15,7 @@ function Segment({ value, options, onChange }) {
   );
 }
 
-export default function TweaksPanel() {
-  const [open, setOpen] = React.useState(false);
+export default function TweaksPanel({ open, onClose }) {
   const [t, setT] = React.useState({ brand: 'fire', glow: 1, density: 'comfortable' });
   const set = (k) => (v) => setT((s) => ({ ...s, [k]: v }));
   const small = { fontSize: '0.6875rem' };
@@ -24,12 +23,11 @@ export default function TweaksPanel() {
   return (
     <>
       <style>{tweakCss(t)}</style>
-      <Button variant="outline" size="sm" burst={false} className="tweaks-toggle" aria-expanded={open} aria-controls="tweaks" onClick={() => setOpen(!open)}>Tweaks</Button>
       {open && (
         <div className="tweaks glass-thick border-gradient elevation-3" id="tweaks">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span className="stat-label">Tweaks</span>
-            <Button variant="ghost" size="sm" burst={false} aria-label="Close tweaks" onClick={() => setOpen(false)}>×</Button>
+            <Button variant="ghost" size="sm" burst={false} aria-label="Close tweaks" onClick={onClose}>×</Button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <span className="stat-label" style={small}>Brand element</span>

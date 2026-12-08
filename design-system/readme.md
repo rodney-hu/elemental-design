@@ -28,11 +28,11 @@ The voice is confident, in-world, and slightly theatrical. Product nouns are rep
 
 ## Visual foundations
 
-**Color.** Four ten-step ramps plus a glow step each. Fire is the brand and the only CTA color, anchored at `#aa0000` (500) with `#e01010` as its glow. Water (`#0088e0`) is secondary and informational, Earth (`#27ae34`) is success, Air (`#e6bf00`) is warning/highlight. Danger (`--color-danger-*`) has its own tokens for destructive actions and errors; they point at the fire ramp, so changing danger's hue is a one-line edit. `--color-avatar-glow` (`#00ffff`) is reserved for one hero moment per view. Primary aliases (`--color-primary-*`) point at the fire ramp, so a rebrand is a single-file edit.
+**Color.** Four ten-step ramps plus a glow step each, authored once as RGB channel triplets (`--<el>-500-rgb`) with derived `rgb(var(...))` tokens (see `../DESIGN.md` for canonical hex values). Fire is the brand and the only CTA color (`--color-fire-500` with `--color-fire-glow`). Water (`--color-water-500`) is secondary and informational, Earth (`--color-earth-500`) is success, Air (`--color-air-500`) is warning/highlight. Danger (`--color-danger-*`) has its own tokens for destructive actions and errors; they point at the fire ramp, so changing danger's hue is a one-line edit. `--color-avatar-glow` is reserved for one hero moment per view. Primary aliases (`--color-primary-*`) point at the fire ramp, so a rebrand is a single-file edit.
 
-**Surfaces.** Dark-first, five near-black layers: void `#0a0a0a` → base `#0d0d0d` → raised `#1a1a1a` → elevated `#252525` → overlay `#2f2f2f`. A second theme, `.light`, swaps them for warm parchment (`#f5f0eb` → `#ffffff`) with earth-toned borders. Two background colors per screen is the practical limit: void for the page, base or raised for cards.
+**Surfaces.** Dark-first, five stepped near-black layers (`>= 1.10:1` adjacent separation): `void` → `base` → `raised` → `elevated` → `overlay` (values live in `../DESIGN.md`). A second theme, `.light`, swaps all five tiers to stepped warm parchment with earth-toned borders. Two background colors per screen is the practical limit: `void` for the page, `base` or `raised` for cards.
 
-**Type.** Three faces plus mono. **Cinzel** (800, `--font-hero`) is the Display XL hero title only (`.hero-title`, `--type-hero`). **Inter** (300–800) is every other headline tier — section headings, card titles, stat values, prices and the brand lockup, set at 700–800 with `--tracking-display` (-0.02em), plus all interface copy at a 15px base. **Avatar Airbender** (brush, one weight, no italic) appears only where it is specifically referenced — as a standalone single-line heading or section, e.g. an element name heading a block — applied with `.brush` to the whole element, at 1.75rem and up. It is never mixed into an Inter line as an accent; that breaks the flow. **JetBrains Mono** is code, token names and numeric keys. Body prose runs 1.6 line-height; brush runs 1.18 (its strokes overhang). Never set a subhead, label, numeral or body string in brush, and never put a brush span inside an Inter heading.
+**Type.** Three faces plus mono. **Cinzel** (800, `--font-hero`) is the Display XL hero title only (`.hero-title`, `--type-hero`). **Inter** (300–800) is every other headline tier — section headings, card titles, stat values, prices and the brand lockup, set at 700–800 with `--tracking-display` (-0.02em), plus all interface copy at a `1rem` (`16px`) base. **Avatar Airbender** (brush, one weight, no italic) appears only where it is specifically referenced — as a standalone single-line heading or section, e.g. an element name heading a block — applied with `.brush` to the whole element, at 1.75rem and up. It is never mixed into an Inter line as an accent; that breaks the flow. **JetBrains Mono** is code, token names and numeric keys. Body prose runs 1.6 line-height; brush runs 1.18 (its strokes overhang). Never set a subhead, label, numeral or body string in brush, and never put a brush span inside an Inter heading.
 
 **Type divergence from source.** Upstream uses Cinzel for all display type. Cinzel is now kept for the hero title only; Inter carries every other headline tier; the brush face is reserved for standalone headings where it is specifically referenced. The token name `--font-display` was kept so consuming code does not break.
 
@@ -40,7 +40,7 @@ The voice is confident, in-world, and slightly theatrical. Product nouns are rep
 
 **Glows instead of shadows.** The system's signature. Every elevation cue is a two-stop colored halo: a \~20px core at 35–40% alpha plus a \~50–60px ambient bloom at 15%. Hover raises both (25px/60px at 50%/20%). Black shadows appear only as a secondary depth layer under hovered cards (`0 8px 30px rgba(0,0,0,0.5)`) and under filled buttons at rest (`0 4px 14px` in the element's tint). Text glows (`.text-glow-*`) are reserved for hero titles and stat values — never body copy.
 
-**Borders.** Almost everything has a 1px border. Neutral weights are `--color-border-subtle #1f1f1f`, `default #2a2a2a`, `strong #3a3a3a`. Elemental containers border at 30% alpha of their element and brighten to 70% on hover. Filled buttons carry a `rgba(255,255,255,0.15)` inner-light border. Left-border accents appear in exactly one place — `.sidebar-item` active state (3px fire) — and nowhere else.
+**Borders.** Almost everything has a 1px border. Neutral weights step across `--color-border-subtle`, `--color-border-default`, and `--color-border-strong` (values in `../DESIGN.md`). Elemental containers border at 30% alpha of their element and brighten to 70% on hover. Filled buttons carry `--fill-edge` (15% white inner-light border). Left-border accents appear in exactly one place — `.sidebar-item` active state (3px fire) — and nowhere else.
 
 **Corner radii.** Deliberately tight: 4px (sm), 6px (md — buttons, inputs), 8px (lg — cards, tables), 12px (xl — modals, pricing cards), and full pills only for badges and the toggle switch. Nothing is more rounded than 12px except pills.
 
@@ -66,7 +66,7 @@ The runtime adds `.motion-ready` to `<html>`, so nothing is hidden if the script
 
 **Layout.** Content maxes at 80rem centered with 1.5rem gutters, sections separated by 6rem. The navbar is `position: sticky; top: 0; z-index: 50`; the sidebar is a fixed 260px, 100vh. Modals sit at z-index 100. Heroes are centered columns with 6rem/2rem padding and a 1.5rem gap.
 
-**Contrast note.** Fire-500 (`#aa0000`) is ~2.5:1 on the dark base, so on dark surfaces it stays on fills, borders and glows, never text. Fire-as-text reads from `--fire-text` (alongside `--fire-link` and `--danger-text`): `#ff4a4a` on dark (the darkest pure-red crimson clearing WCAG 2.1 AA across every dark surface tier — 5.86:1 on base, 5.25:1 on raised, 4.62:1 on elevated, and 4.56:1 on badge tints) and `fire-500` (`#aa0000`) on parchment (6.9:1, 5.2:1 on its badge tint). Muted text is `#8c8c8c` on dark and `#666666` on parchment, both above 4.5:1. Every element's text token passes WCAG AA in both themes; re-check them if you re-anchor a ramp.
+**Contrast note.** `fire-500` stays on fills, borders, glows, and `.light` parchment text — never dark-mode text (`< 3:1` on dark base). Fire-as-text reads from `--fire-text` (alongside `--fire-link` and `--danger-text`) on dark and `--color-fire-500` on parchment, while `--color-text-muted` and `--air-text` adjust per theme so every element and neutral text token clears WCAG 2.1 AA (`>= 4.5:1`) across all five dark and five light surface tiers. Solid button stops (`btn-fire`, `btn-water`, `btn-earth`, `btn-air`) are also gated at `>= 4.5:1` by `npm run build`.
 
 **Divergence: alpha surfaces flip per theme.** Upstream hardcodes three translucent fills inside its component rules — the navbar (`rgba(13,13,13,0.85)`), the glass card (`rgba(26,26,26,0.65)`) and the modal backdrop (`rgba(0,0,0,0.8)`) — so they stay dark when `.light` is applied and the navbar's own text becomes unreadable. This system moves them to `--surface-nav`, `--surface-glass`, `--surface-glass-border` and `--surface-scrim`, which the `.light` block re-points at parchment equivalents. Same values as the source in dark mode; readable in both. For the same reason, badge and alert text for water, earth, air and avatar now read from `--water-text` / `--earth-text` / `--air-text` / `--avatar-text` (the source's own light steps on dark, 700 steps on parchment) rather than hardcoded hexes.
 
@@ -131,7 +131,7 @@ Exits use `--ease-exit` at 0.7× of the enter duration and never stagger. Compon
 - **Strength:** `--glow-strength` is one alpha multiplier for every glow, text glow and `--shadow-*` token. It's 1 on dark and 0.8 on `.light`.
 - **Scoped:** `.glow` and `.text-glow` take their color from the nearest `.element-*` scope.
 - **Light theme:** halos turn into soft colored drop shadows, because neon looks muddy on parchment.
-- **Change from upstream:** fire's core halo now uses fire-glow (`#e01010`) instead of fire-500, so it follows the same rule as the other elements.
+- **Change from upstream:** fire's core halo now uses `--fire-glow-rgb` instead of `--fire-500-rgb`, so it follows the same rule as the other elements.
 
 ## Materials & depth
 
@@ -165,8 +165,9 @@ Root manifest:
 | `guidelines/` | 42 foundation specimen cards (Colors, Type, Spacing, Brand, Materials, Motion) |
 | `assets/fonts/` | Vendored `Cinzel` and `Elemental Brush` fonts + licences |
 | `assets/motion.js` | Motion runtime — reveal, stagger, bloom, parallax, tilt |
-| `../DESIGN.md` | Stitch-compliant design specification and YAML tokens (root) |
-| `../docs/SKILL.md` | Agent Skills entry point |
+| `../DESIGN.md` | Stitch-compliant design specification, provenance, and YAML tokens (root) |
+| `../decisions.md` | Newest-first architectural decision log and superseded entries |
+| `../skills/elemental-design/SKILL.md` | Universal Agent Skill (`awesome-design-skills` / TypeUI format) |
 | `github.md` | Source repository association and sync record |
 
 ### Components

@@ -4,45 +4,45 @@
 @property --edge-angle{syntax:"<angle>";inherits:true;initial-value:0deg}
 :root{
   /* Elevation: 0 flat · 1 resting · 2 raised/hover · 3 popover · 4 modal */
-  --edge-highlight:inset 0 1px 0 rgba(255,255,255,0.06); /* @kind shadow */
-  --elevation-0:none;
-  --elevation-1:inset 0 1px 0 rgba(255,255,255,0.04),0 1px 2px rgba(0,0,0,0.5),0 2px 8px rgba(0,0,0,0.25);
-  --elevation-2:inset 0 1px 0 rgba(255,255,255,0.06),0 2px 4px rgba(0,0,0,0.45),0 10px 28px rgba(0,0,0,0.38);
-  --elevation-3:inset 0 1px 0 rgba(255,255,255,0.08),0 4px 10px rgba(0,0,0,0.42),0 20px 52px rgba(0,0,0,0.5);
-  --elevation-4:inset 0 1px 0 rgba(255,255,255,0.1),0 8px 18px rgba(0,0,0,0.45),0 36px 90px rgba(0,0,0,0.6);
+  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06); /* @kind shadow · 1px top inner specular edge */
+  --elevation-0: none; /* flat surface with optional element glow */
+  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.25); /* resting cards */
+  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.38); /* raised or scrolled navbar */
+  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.42), 0 20px 52px rgba(0, 0, 0, 0.5); /* popovers, hovered cards, featured tier */
+  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 18px rgba(0, 0, 0, 0.45), 0 36px 90px rgba(0, 0, 0, 0.6); /* modal dialogs */
 
   /* Glass tiers */
-  --glass-thin-bg:rgba(26,26,26,0.42);
-  --glass-thin-blur:blur(8px) saturate(140%); /* @kind other */
-  --glass-bg:rgba(26,26,26,0.62);
-  --glass-blur:blur(16px) saturate(160%); /* @kind other */
-  --glass-thick-bg:rgba(20,20,20,0.8);
-  --glass-thick-blur:blur(28px) saturate(180%); /* @kind other */
-  --glass-edge:linear-gradient(180deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0.04) 38%,rgba(255,255,255,0.02) 70%,rgba(255,255,255,0.1) 100%); /* @kind other */
+  --glass-thin-bg: rgb(var(--surface-raised-rgb) / 0.42); /* translucent backing for tooltips and chips */
+  --glass-thin-blur: blur(8px) saturate(140%); /* @kind other · light backdrop blur for thin glass */
+  --glass-bg: rgb(var(--surface-raised-rgb) / 0.62); /* translucent backing for glass cards and nav */
+  --glass-blur: blur(16px) saturate(160%); /* @kind other · medium backdrop blur for cards */
+  --glass-thick-bg: rgb(var(--surface-base-rgb) / 0.8); /* dense translucent backing for modals and drawers */
+  --glass-thick-blur: blur(28px) saturate(180%); /* @kind other · heavy backdrop blur for sheets and modals */
+  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.02) 70%, rgba(255, 255, 255, 0.1) 100%); /* @kind other · top-lit 1px glass border gradient */
 
   /* Grain */
-  --grain-opacity:0.07; /* @kind other */
-  --grain-blend:overlay; /* @kind other */
+  --grain-opacity: 0.07; /* @kind other · subtle film grain opacity on dark heroes */
+  --grain-blend: overlay; /* @kind other · blend mode for dark film grain */
 
   /* Edge light + spotlight */
-  --edge-light-duration:6s; /* @kind other */
-  --edge-light-rgb:var(--fire-500-rgb);
-  --spotlight-size:420px;
-  --spotlight-strength:0.12; /* @kind other */
-  --spot-on:0; /* @kind other */ /* runtime channel written by motion.js */
+  --edge-light-duration: 6s; /* @kind other · full orbit period for .edge-light comet */
+  --edge-light-rgb: var(--fire-500-rgb); /* active element RGB tint for edge light & spotlight */
+  --spotlight-size: 420px; /* diameter of cursor spotlight pool */
+  --spotlight-strength: 0.12; /* @kind other · peak spotlight fill opacity */
+  --spot-on: 0; /* @kind other · runtime channel written by motion.js */
 }
-.light{
-  --edge-highlight:inset 0 1px 0 rgba(255,255,255,0.9); /* @kind shadow */
-  --elevation-1:inset 0 1px 0 rgba(255,255,255,0.9),0 1px 2px rgba(60,40,24,0.08),0 2px 8px rgba(60,40,24,0.06);
-  --elevation-2:inset 0 1px 0 rgba(255,255,255,0.9),0 2px 4px rgba(60,40,24,0.08),0 10px 28px rgba(60,40,24,0.1);
-  --elevation-3:inset 0 1px 0 rgba(255,255,255,0.9),0 4px 10px rgba(60,40,24,0.08),0 20px 52px rgba(60,40,24,0.14);
-  --elevation-4:inset 0 1px 0 rgba(255,255,255,0.9),0 8px 18px rgba(60,40,24,0.1),0 36px 90px rgba(60,40,24,0.2);
-  --glass-thin-bg:rgba(255,255,255,0.45);
-  --glass-bg:rgba(255,255,255,0.66);
-  --glass-thick-bg:rgba(255,255,255,0.82);
-  --glass-edge:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(26,26,26,0.06) 45%,rgba(26,26,26,0.1) 100%); /* @kind other */
-  --grain-opacity:0.05; /* @kind other */
-  --grain-blend:multiply; /* @kind other */
+.light {
+  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9); /* @kind shadow · crisp bright inner edge on parchment */
+  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(60, 40, 24, 0.08), 0 2px 8px rgba(60, 40, 24, 0.06); /* light resting shadow */
+  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(60, 40, 24, 0.08), 0 10px 28px rgba(60, 40, 24, 0.1); /* light raised shadow */
+  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(60, 40, 24, 0.08), 0 20px 52px rgba(60, 40, 24, 0.14); /* light popover shadow */
+  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 18px rgba(60, 40, 24, 0.1), 0 36px 90px rgba(60, 40, 24, 0.2); /* light modal shadow */
+  --glass-thin-bg: rgb(var(--surface-overlay-rgb) / 0.45); /* light thin glass surface */
+  --glass-bg: rgb(var(--surface-overlay-rgb) / 0.66); /* light card glass surface */
+  --glass-thick-bg: rgb(var(--surface-overlay-rgb) / 0.82); /* light thick glass surface */
+  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(26, 26, 26, 0.06) 45%, rgba(26, 26, 26, 0.1) 100%); /* @kind other · light top-lit edge */
+  --grain-opacity: 0.05; /* @kind other · subtle grain opacity on parchment */
+  --grain-blend: multiply; /* @kind other · blend mode for light film grain */
 }
 .element-water{--edge-light-rgb:var(--water-500-rgb)}
 .element-earth{--edge-light-rgb:var(--earth-500-rgb)}

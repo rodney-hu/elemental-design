@@ -6,27 +6,30 @@ colors:
   primary: "#aa0000"
   secondary: "#0088e0"
   tertiary: "#27ae34"
-  neutral: "#8c8c8c"
-  surface: "#0d0d0d"
+  neutral: "#969696"
+  surface: "#141414"
   on-surface: "#f0f0f0"
   error: "#aa0000"
-  surface-void: "#0a0a0a"
-  surface-base: "#0d0d0d"
-  surface-raised: "#1a1a1a"
-  surface-elevated: "#252525"
+  surface-void: "#060606"
+  surface-base: "#141414"
+  surface-raised: "#1e1e1e"
+  surface-elevated: "#272727"
   surface-overlay: "#2f2f2f"
-  light-surface-void: "#f5f0eb"
-  light-surface-base: "#faf7f4"
-  light-surface-raised: "#ffffff"
+  light-surface-void: "#e4dcd2"
+  light-surface-base: "#eee8e0"
+  light-surface-raised: "#f6f2ec"
+  light-surface-elevated: "#fbf9f6"
+  light-surface-overlay: "#ffffff"
   light-text-primary: "#1a1a1a"
-  light-text-secondary: "#555555"
-  light-text-muted: "#666666"
-  light-border-subtle: "#e5e0db"
-  light-border-default: "#d4cec8"
-  light-border-strong: "#b0a99f"
+  light-text-secondary: "#505050"
+  light-text-muted: "#5c5c5c"
+  light-border-subtle: "#d9d1c7"
+  light-border-default: "#c5bbb0"
+  light-border-strong: "#9e9488"
+  light-air-text: "#6e5900"
   text-primary: "#f0f0f0"
   text-secondary: "#a0a0a0"
-  text-muted: "#8c8c8c"
+  text-muted: "#969696"
   text-disabled: "#444444"
   border-subtle: "#1f1f1f"
   border-default: "#2a2a2a"
@@ -38,8 +41,8 @@ colors:
   fire-500: "#aa0000"
   fire-600: "#8f0000"
   fire-glow: "#e01010"
-  fire-text: "#ff4a4a"
-  fire-link: "#ff4a4a"
+  fire-text: "#ff6060"
+  fire-link: "#ff6060"
   water-300: "#4db8ff"
   water-500: "#0088e0"
   water-600: "#006db3"
@@ -50,6 +53,7 @@ colors:
   earth-500: "#27ae34"
   earth-600: "#1f8c2a"
   earth-700: "#186b20"
+  earth-800: "#114e18"
   earth-glow: "#39ff14"
   earth-text: "#4cd964"
   air-400: "#ffd700"
@@ -61,7 +65,7 @@ colors:
   avatar-glow: "#00ffff"
   avatar-text: "#00ffff"
   avatar-amber: "#ffcc00"
-  danger-text: "#ff4a4a"
+  danger-text: "#ff6060"
 typography:
   headline-display:
     fontFamily: Cinzel
@@ -106,7 +110,7 @@ typography:
     lineHeight: 1.6
   body-md:
     fontFamily: Inter
-    fontSize: 0.9375rem
+    fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.6
   body-sm:
@@ -250,32 +254,33 @@ Elemental Design is a dark-first design system for web apps, landing pages, and 
 
 - **Audience & tone:** Builders and operators who want disciplined, cinematic interfaces. Copy is direct, imperative, and lightly in-world ("Unleash Fire", "Visit Sanctuary"), avoiding corporate filler.
 - **Elemental system:** **Fire** (`#aa0000`) is the primary brand and CTA accent; **Water** (`#0088e0`, info), **Earth** (`#27ae34`, success), and **Air** (`#e6bf00`, warning) carry semantic states; **Elemental State** (`avatar`, `#00ffff`) is reserved for one hero moment per view.
-- **Themes:** Dark mode is the default (`:root`). Adding `.light` switches surfaces to warm parchment (`#f5f0eb` → `#ffffff`) with dark ink and earth-toned borders.
+- **Themes:** Dark mode is the default (`:root`). Adding `.light` switches surfaces to warm parchment (`#e4dcd2` → `#ffffff`) with dark ink and earth-toned borders.
 
 ## Colors
 
-All colors are authored in `src/elemental-preset.css` (mirrored 1:1 in `design-system/tokens/colors.css` and `surfaces.css` and enforced by `npm run build`). Every element has a 10-step ramp (`50`–`900`) plus a `-glow` step and matching space-separated RGB channel twins (`--fire-500-rgb: 170 0 0`) for alpha compositing.
+All colors are authored ONCE as space-separated RGB channel triplets (`--fire-500-rgb: 170 0 0`) in `src/elemental-preset.css` (mirrored 1:1 in `design-system/tokens/colors.css` and `surfaces.css` and enforced by `npm run build`). Every solid `rgb(var(--*-rgb))` token, semantic `-text` step, and translucent surface derives from those triplets with zero raw `#hex` literals in CSS.
 
-- **Primary (`#aa0000`, Fire):** Brand anchor, primary CTA fills (`--color-fire-500` → `--color-fire-400`), active borders, and glows (`--color-fire-glow: #e01010`).
-- **Secondary (`#0088e0`, Water):** Informational accents, secondary badges, alerts, and `.element-water` scopes (`--color-water-glow: #00bfff`).
-- **Tertiary (`#27ae34`, Earth):** Success states, positive deltas, and `.element-earth` scopes (`--color-earth-glow: #39ff14`).
-- **Air (`#e6bf00`):** Warning and highlight states; filled Air buttons use dark ink (`#0d0d0d`) on `#b89700`–`#8a7100` for contrast.
-- **Elemental State (`#00ffff`, Avatar):** One animated cyan cycle (`avatar-state-cycle`) per view.
-- **Surfaces (dark → `.light` parchment):**
-  - `void` `#0a0a0a` → `#f5f0eb` (page canvas)
-  - `base` `#0d0d0d` → `#faf7f4` (resting cards, navbar, sidebar)
-  - `raised` `#1a1a1a` → `#ffffff` (inputs, table headers, hover surfaces)
-  - `elevated` `#252525` → `#ffffff` (modals, toggle tracks)
+- **Primary (`#aa0000`, Fire, observed):** Brand anchor, primary CTA fills (`--color-fire-500` → `--color-fire-400`), active borders, and glows (`--color-fire-glow: #e01010`).
+- **Secondary (`#0088e0`, Water, observed):** Informational accents, secondary badges, alerts, and `.element-water` scopes (`--color-water-glow: #00bfff`).
+- **Tertiary (`#27ae34`, Earth, observed):** Success states, positive deltas, and `.element-earth` scopes (`--color-earth-glow: #39ff14`).
+- **Air (`#e6bf00`, observed):** Warning and highlight states; filled Air buttons use dark ink (`#0d0d0d`) on `#b89700`–`#e6bf00` for contrast.
+- **Elemental State (`#00ffff`, Avatar, observed):** One animated cyan cycle (`avatar-state-cycle`) per view.
+- **Neutral & Registry Aliases (`neutral: #969696`, `error: #aa0000`, `success` → `earth`, `warning` → `air`, `info` → `water`, derived):** Registry aliases mapped from `text-muted`, `fire-500`, and element tokens.
+- **Surfaces (dark → `.light` parchment, observed 5-tier luminance scale):**
+  - `void` `#060606` → `#e4dcd2` (page canvas)
+  - `base` `#141414` → `#eee8e0` (resting cards, navbar, sidebar)
+  - `raised` `#1e1e1e` → `#f6f2ec` (inputs, table headers, hover surfaces)
+  - `elevated` `#272727` → `#fbf9f6` (modals, toggle tracks)
   - `overlay` `#2f2f2f` → `#ffffff` (tooltips, mobile nav drawer)
-- **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` flip automatically under `.light`.
-- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is `2.51:1` on dark base and is reserved for fills, borders, glows, and `.light` parchment text (`6.9:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff4a4a`** — the darkest pure-red crimson clearing WCAG 2.1 AA (`>= 4.5:1`) across every dark surface tier (`5.86:1` on base, `5.25:1` on raised, `4.62:1` on elevated, `4.56:1` on badge tints).
+- **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` derive from active surface triplets and flip automatically under `.light`.
+- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is `2.83:1` on dark `base` and is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** — the darkest pure-red crimson clearing WCAG 2.1 AA (`>= 4.5:1`) across all five dark surface tiers (`6.14:1` on base, `5.55:1` on raised, `5.04:1` on elevated, `4.52:1` on overlay, `4.55:1` on badge tints over overlay). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
 
 ## Typography
 
 Three display/interface faces plus monospace. `Cinzel` and `Elemental Brush` are vendored locally in `src/fonts/` and `design-system/assets/fonts/`; `Inter` and `JetBrains Mono` load from Google Fonts.
 
-- **Hero Display (`--font-hero`):** `Cinzel` `800` for `.hero-title` only. Uses fluid `clamp(2.75rem, 6.5vw, 5rem)` (`1.1` line-height, `-0.02em` tracking); `headline-display` in front matter captures the desktop `5rem` ceiling.
-- **Headings & UI (`--font-display` / `--font-body`):** `Inter` (`300`–`800`). Headings use `700`–`800` with `-0.02em` tracking; body prose defaults to `0.9375rem` (`15px`) at `1.6` line-height.
+- **Hero Display (`--font-hero`):** `Cinzel` `800` for `.hero-title` only (observed). Uses fluid `clamp(2.75rem, 6.5vw, 5rem)` (`1.1` line-height, `-0.02em` tracking); `headline-display` in front matter captures the desktop `5rem` ceiling (derived).
+- **Headings & UI (`--font-display` / `--font-body`):** `Inter` (`300`–`800`). Headings use `700`–`800` with `-0.02em` tracking; body prose defaults to `1rem` (`16px`) at `1.6` line-height.
 - **Brush Accent (`--font-brush`):** `Elemental Brush` (`400`, `1.18` line-height, `0.01em` tracking) via `.brush` on standalone single-line headings at `1.75rem` and up. Never bold, italic, or mixed inline inside an `Inter` heading.
 - **Labels & Table Headers:** Uppercase `Inter` at `0.75rem`–`0.875rem` with `0.05em` letter-spacing (`0.02em` on badges).
 - **Code & Numerals (`--font-mono`):** `JetBrains Mono` for token names and code blocks; stat figures use tabular numerals (`font-variant-numeric: tabular-nums`).
@@ -298,7 +303,7 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 ## Shapes
 
 - **Tight Radius Scale:** `4px` (`sm`, checkboxes/nav links/tooltips), `6px` (`md`, buttons/inputs), `8px` (`lg`, cards/stat cards/tables), `12px` (`xl`, modals/pricing cards). Only badges and toggle switches use `9999px` (`full`). Never round cards past `12px`.
-- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1f1f1f`) to `default` (`#2a2a2a`) and `strong` (`#3a3a3a`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
+- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1f1f1f` dark / `#d9d1c7` light) to `default` (`#2a2a2a` / `#c5bbb0`) and `strong` (`#3a3a3a` / `#9e9488`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
 - **Directional Accents:** Left-border accents appear in one place only — `.sidebar-item-active` (`3px solid var(--color-fire-500)`).
 
 ## Components
@@ -320,15 +325,15 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 
 ## Do's and Don'ts
 
-- **Do** keep one primary `solid` Fire button per screen; use `outline` or `ghost` for secondary actions.
-- **Do** use `void` for the page canvas and `base` or `raised` for cards (max two background surfaces per view).
-- **Do** use `--fire-text` (`#ff4a4a` dark / `#aa0000` light) for readable red text and links; reserve `fire-500` (`#aa0000`) on dark for fills, borders, and glows.
-- **Do** update both hex tokens (`@theme`) and `-rgb` twins (`:root`) plus `design-system/tokens/` whenever editing colors (`npm run build` enforces parity).
-- **Don't** mix `.brush` (`Elemental Brush`) inline inside an `Inter` heading, or use it on labels, body copy, or numbers, or below `1.75rem`.
-- **Don't** combine `.border-gradient`, `.edge-light`, and `[data-spotlight]` on the same element — all three draw on `::before`. Never apply `[data-spotlight]` to `.gradient-*` backgrounds.
-- **Don't** use `.edge-light` on more than one featured surface per view, or stack `data-reveal`, `data-tilt`, and `.motion-gradient-drift` on a single element.
-- **Don't** introduce icon fonts, SVG icon packs, or emojis into UI labels; the system uses text labels, `×`, and `↑`/`↓` deltas.
-- **Don't** write raw `ease`, `.3s`, or literal `#hex` / `rgba()` values inside component CSS — reference tokens and respect `prefers-reduced-motion`.
+- **Do** keep one primary `solid` Fire button per screen; use `outline` or `ghost` for secondary actions. `[design-review]`
+- **Do** use `void` for the page canvas and `base` or `raised` for cards (max two background surfaces per view). `[design-review]`
+- **Do** use `--fire-text` (`#ff6060` dark / `#aa0000` light) for readable red text and links and AA-compliant button fills (`>= 4.5:1`); reserve `fire-500` (`#aa0000`) on dark for fills, borders, and glows. `[guard: check-design-md]`
+- **Do** author every color once as an `--*-rgb` triplet in `:root`, derive `rgb(var(--*-rgb))` tokens, and keep `src/`, `design-system/tokens/`, `DESIGN.md`, and `skills/elemental-design/SKILL.md` in 1:1 parity (`npm run build`). `[guard: check-tokens + check-design-md]`
+- **Don't** mix `.brush` (`Elemental Brush`) inline inside an `Inter` heading, or use it on labels, body copy, or numbers, or below `1.75rem`. `[guard: check-tokens]`
+- **Don't** combine `.border-gradient`, `.edge-light`, and `[data-spotlight]` on the same element — all three draw on `::before`. Never apply `[data-spotlight]` to `.gradient-*` backgrounds. `[guard: check-tokens]`
+- **Don't** use `.edge-light` on more than one featured surface per view, or stack `data-reveal`, `data-tilt`, and `.motion-gradient-drift` on a single element. `[design-review]`
+- **Don't** introduce icon fonts, SVG icon packs, or emojis into UI labels; the system uses text labels, `×`, and `↑`/`↓` deltas. `[guard: check-tokens]`
+- **Don't** write raw `ease`, `.3s`, or literal `#hex` / `rgba()` values inside component CSS/JSX or duplicate raw hexes in READMEs — reference tokens and respect `prefers-reduced-motion`. `[guard: check-tokens + check-docs]`
 
 ## Glows & Materials
 
@@ -367,4 +372,14 @@ Or link the plain-CSS tokens directly (`design-system/styles.css`) and optionall
 <script src="./path/to/elemental-design/design-system/assets/motion.js"></script>
 ```
 
-For component props and state rules, read only the components you need in `design-system/components/<group>/<Component>.d.ts` and `.prompt.md`. Run `npm run build` before committing to validate token sync, `DESIGN.md` parity + WCAG contrast, and prop docs.
+For component props and state rules, read only the components you need in `design-system/components/<group>/<Component>.d.ts` and `.prompt.md`. Run `npm run build` before committing to validate token sync, single-source RGB authoring, `DESIGN.md` + `SKILL.md` parity, WCAG AA contrast, surface separation, and prop/doc checks.
+
+## Source & Provenance
+
+- **Mode:** Authored System + Token Spec Audit
+- **Source:** `https://github.com/rodney-hu/elemental-design` (`src/elemental-preset.css`, `src/index.css`, `design-system/tokens/*.css`, `design-system/components/`)
+- **Date:** 2026-12-08
+- **Notes:**
+  - **Observed (authored source tokens):** All four 10-step element ramps (`fire`, `water`, `earth`, `air`) + `-glow` steps, `avatar-glow` / `avatar-amber`, 5-tier dark & `.light` surfaces, dark/light text & border scales, type faces (`Cinzel`, `Inter`, `Elemental Brush`, `JetBrains Mono`), spacing, radii, and motion durations/easings are directly authored as single-source tokens in `src/` and `design-system/tokens/`.
+  - **Derived / Inferred aliases:** Front-matter Stitch compatibility keys (`primary`, `secondary`, `tertiary`, `neutral`, `surface`, `on-surface`, `error`), component status aliases (`success`, `warning`, `info`, `danger`), and static `headline-display` (`5rem` ceiling from `clamp(2.75rem, 6.5vw, 5rem)`) are derived from the observed base tokens above.
+  - **History:** Architectural changes and superseded decisions live newest-first in [`decisions.md`](decisions.md).

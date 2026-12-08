@@ -22,46 +22,60 @@
   font-display: swap;
 }
 
-/* Light mode: warm parchment */
+/* Light mode: warm parchment (must mirror design-system/tokens/surfaces.css + shadows.css) */
 .light {
-  --color-surface-void: #f5f0eb;
-  --color-surface-base: #faf7f4;
-  --color-surface-raised: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-surface-overlay: #ffffff;
+  --surface-void-rgb: var(--surface-light-void-rgb); /* parchment page canvas channel */
+  --surface-base-rgb: var(--surface-light-base-rgb); /* parchment resting card channel */
+  --surface-raised-rgb: var(--surface-light-raised-rgb); /* parchment raised surface channel */
+  --surface-elevated-rgb: var(--surface-light-elevated-rgb); /* parchment elevated modal channel */
+  --surface-overlay-rgb: var(--surface-light-overlay-rgb); /* white overlay surface channel */
 
-  --color-text-primary: #1a1a1a;
-  --color-text-secondary: #555555;
-  --color-text-muted: #666666;
-  --color-text-disabled: #bbbbbb;
+  --color-surface-void: rgb(var(--surface-void-rgb)); /* parchment page canvas */
+  --color-surface-base: rgb(var(--surface-base-rgb)); /* parchment resting cards & navbar */
+  --color-surface-raised: rgb(var(--surface-raised-rgb)); /* parchment inputs & raised cards */
+  --color-surface-elevated: rgb(var(--surface-elevated-rgb)); /* parchment modals & elevated surfaces */
+  --color-surface-overlay: rgb(var(--surface-overlay-rgb)); /* light tooltips & popovers */
 
-  --color-border-subtle: #e5e0db;
-  --color-border-default: #d4cec8;
-  --color-border-strong: #b0a99f;
+  --text-primary-rgb: 26 26 26; /* dark charcoal primary ink on parchment */
+  --text-secondary-rgb: 80 80 80; /* secondary ink (>= 5.9:1 on light void) */
+  --text-muted-rgb: 92 92 92; /* muted metadata ink (>= 4.9:1 on light void) */
+  --text-disabled-rgb: 187 187 187; /* disabled control ink on light */
+  --color-text-primary: rgb(var(--text-primary-rgb)); /* primary body ink on parchment */
+  --color-text-secondary: rgb(var(--text-secondary-rgb)); /* secondary descriptions on parchment */
+  --color-text-muted: rgb(var(--text-muted-rgb)); /* captions & placeholders on parchment */
+  --color-text-disabled: rgb(var(--text-disabled-rgb)); /* disabled text on parchment */
 
-  /* fire-500 reads 6.9:1 on parchment and 5.2:1 on its badge tint */
-  --fire-text: var(--color-fire-500);
-  --fire-link: var(--color-fire-500);
-  --danger-text: var(--color-danger-500);
-  --danger-link: var(--color-danger-500);
-  --water-text: var(--color-water-700);
-  --earth-text: var(--color-earth-700);
-  /* air-700 is only ~4.1:1 on its badge tint; this darker step is 4.8:1+ on every light tint. */
-  --air-text: #7d6600;
-  --avatar-text: var(--color-water-700);
+  --border-subtle-rgb: 217 209 199; /* light hairline divider channel */
+  --border-default-rgb: 197 187 176; /* light input & container border channel */
+  --border-strong-rgb: 158 148 136; /* light prominent border channel */
+  --color-border-subtle: rgb(var(--border-subtle-rgb)); /* subtle parchment divider */
+  --color-border-default: rgb(var(--border-default-rgb)); /* default parchment border */
+  --color-border-strong: rgb(var(--border-strong-rgb)); /* prominent parchment border */
 
-  --surface-nav: rgba(250, 247, 244, 0.85);
-  --surface-glass: rgba(255, 255, 255, 0.7);
-  --surface-glass-border: rgba(26, 26, 26, 0.08);
-  --surface-scrim: rgba(40, 32, 26, 0.6);
+  --air-text-light-rgb: 110 89 0; /* ochre text clearing >= 4.7:1 on all parchment tints */
+  --light-scrim-rgb: 40 32 26; /* warm sepia backdrop scrim channel */
+
+  --fire-text: var(--color-fire-500); /* deep fire-500 reads >= 5.7:1 on parchment */
+  --fire-link: var(--color-fire-500); /* link color on parchment */
+  --danger-text: var(--color-danger-500); /* danger text on parchment */
+  --danger-link: var(--color-danger-500); /* danger link on parchment */
+  --water-text: var(--color-water-700); /* deep ocean blue text on parchment */
+  --earth-text: var(--color-earth-700); /* deep forest green text on parchment */
+  --air-text: rgb(var(--air-text-light-rgb)); /* deep ochre text on parchment */
+  --avatar-text: var(--color-water-700); /* accessible cyan-substitute on parchment */
+
+  --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent parchment navbar */
+  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.7); /* translucent light glass card */
+  --surface-glass-border: rgb(var(--text-primary-rgb) / 0.08); /* dark hairline on light glass */
+  --surface-scrim: rgb(var(--light-scrim-rgb) / 0.6); /* warm sepia modal backdrop */
 
   /* Neon halos turn muddy on parchment: glows become soft colored drop shadows. */
-  --glow-strength: 0.8;
-  --shadow-fire: 0 4px 16px rgb(var(--fire-500-rgb) / 0.2), 0 12px 40px rgb(var(--fire-500-rgb) / 0.12);
-  --shadow-water: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12);
-  --shadow-earth: 0 4px 16px rgb(var(--earth-500-rgb) / 0.2), 0 12px 40px rgb(var(--earth-500-rgb) / 0.12);
-  --shadow-air: 0 4px 16px rgb(var(--air-500-rgb) / 0.22), 0 12px 40px rgb(var(--air-500-rgb) / 0.14);
-  --shadow-avatar: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12);
+  --glow-strength: 0.8; /* reduced glow multiplier on parchment */
+  --shadow-fire: 0 4px 16px rgb(var(--fire-500-rgb) / 0.2), 0 12px 40px rgb(var(--fire-500-rgb) / 0.12); /* light-mode fire drop shadow */
+  --shadow-water: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode water drop shadow */
+  --shadow-earth: 0 4px 16px rgb(var(--earth-500-rgb) / 0.2), 0 12px 40px rgb(var(--earth-500-rgb) / 0.12); /* light-mode earth drop shadow */
+  --shadow-air: 0 4px 16px rgb(var(--air-500-rgb) / 0.22), 0 12px 40px rgb(var(--air-500-rgb) / 0.14); /* light-mode air drop shadow */
+  --shadow-avatar: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode avatar drop shadow */
 }
 
 /* Base element styles sit in the base layer so component classes
@@ -80,7 +94,9 @@
     background-color: var(--color-surface-void);
     color: var(--color-text-primary);
     font-family: var(--font-body);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
   }
 
   a {

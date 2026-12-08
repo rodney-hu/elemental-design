@@ -20,7 +20,7 @@
    --field-rgb tints the bloom, underline, checkbox and toggle; --field-text is
    the focused label's text step. Both inherit, so .field-<el> works on the
    control or any parent. .input-<el> is the old name, kept as an alias. */
-:root{--field-rgb:var(--fire-500-rgb)}
+:root{--field-rgb:var(--fire-500-rgb); /* active focus halo channel for form controls */}
 .field-fire{--field-rgb:var(--fire-500-rgb);--field-text:var(--fire-text)}
 .field-water,.input-water{--field-rgb:var(--water-500-rgb);--field-text:var(--water-text)}
 .field-earth,.input-earth{--field-rgb:var(--earth-500-rgb);--field-text:var(--earth-text)}

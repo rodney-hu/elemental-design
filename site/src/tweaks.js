@@ -33,6 +33,7 @@ export const glowCss = (s) => {
 };
 
 export const brandCss = (key) => {
+  if (key === 'fire') return '';
   const b = BRANDS[key];
   let css = ':root{';
   STEPS.forEach((step, i) => { css += `--color-fire-${step}:${b.ramp[i]};`; });

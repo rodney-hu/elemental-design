@@ -1,11 +1,14 @@
-/* Fails when a component prop is undocumented: every prop in a component's
-   .d.ts needs a /** doc comment *\/ and a mention in its .prompt.md. Runs
-   before every build. */
+/* Fails when:
+   1. A component prop is undocumented (missing /** doc comment *\/ or .prompt.md mention),
+   2. Root `decisions.md` is missing or has no dated entries,
+   3. `README.md` or `design-system/readme.md` repeats raw `#hex` token values (DESIGN.md is the single source).
+   Runs before every build. */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dir = fileURLToPath(new URL('../design-system/components/', import.meta.url));
+const root = fileURLToPath(new URL('..', import.meta.url));
+const dir = join(root, 'design-system/components/');
 // Plain-language props that read naturally without a mention.
 const SKIP = new Set(['children', 'value', 'label', 'header']);
 const problems = [];
@@ -26,8 +29,26 @@ for (const group of readdirSync(dir, { withFileTypes: true }).filter((d) => d.is
   }
 }
 
+const decisionsPath = join(root, 'decisions.md');
+if (!existsSync(decisionsPath)) {
+  problems.push('decisions.md missing at repo root');
+} else {
+  const dec = readFileSync(decisionsPath, 'utf8');
+  if (!/^##\s+\d{4}-\d{2}-\d{2}\b/m.test(dec)) {
+    problems.push('decisions.md must contain at least one dated `## YYYY-MM-DD` entry');
+  }
+}
+
+for (const rel of ['README.md', 'design-system/readme.md']) {
+  const txt = readFileSync(join(root, rel), 'utf8');
+  const hexes = txt.match(/#[0-9a-fA-F]{3,6}\b/g);
+  if (hexes) {
+    problems.push(`${rel}: repeats ${hexes.length} raw hex literal(s) (${[...new Set(hexes)].join(', ')}); reference DESIGN.md tokens instead`);
+  }
+}
+
 if (problems.length) {
   console.error(`Docs: ${problems.length} gap(s)\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log('Docs complete: every prop has a doc comment and usage notes.');
+console.log('Docs complete: props, decisions.md, and hex-free READMEs verified.');

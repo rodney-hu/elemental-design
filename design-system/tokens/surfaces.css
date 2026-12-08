@@ -1,44 +1,105 @@
-/* Layered surface depth. Dark-first; .light is the warm parchment variant. */
-:root{
-  --color-surface-void:#0a0a0a;
-  --color-surface-base:#0d0d0d;
-  --color-surface-raised:#1a1a1a;
-  --color-surface-elevated:#252525;
-  --color-surface-overlay:#2f2f2f;
+/* Layered surface depth — single-source RGB triplets, stepped in luminance.
+   Dark-first (:root); .light flips to 5-tier warm parchment. */
+:root {
+  /* Stepped 5-tier dark surface channels (>= 1.10:1 adjacent separation) */
+  --surface-void-rgb: 6 6 6; /* @kind color · Tier 0 page canvas background */
+  --surface-base-rgb: 20 20 20; /* @kind color · Tier 1 resting cards, navbar, sidebar */
+  --surface-raised-rgb: 30 30 30; /* @kind color · Tier 2 inputs, table headers, raised cards */
+  --surface-elevated-rgb: 39 39 39; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
+  --surface-overlay-rgb: 47 47 47; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
 
-  --color-surface-light-void:#f5f0eb;
-  --color-surface-light-base:#faf7f4;
-  --color-surface-light-raised:#ffffff;
-  --color-surface-light-elevated:#ffffff;
-  --color-surface-light-overlay:#ffffff;
+  /* Stepped 5-tier light parchment channels (>= 1.05:1 adjacent separation) */
+  --surface-light-void-rgb: 228 220 210; /* @kind color · light mode page canvas */
+  --surface-light-base-rgb: 238 232 224; /* @kind color · light mode resting cards & navbar */
+  --surface-light-raised-rgb: 246 242 236; /* @kind color · light mode inputs & raised cards */
+  --surface-light-elevated-rgb: 251 249 246; /* @kind color · light mode modals & elevated panels */
+  --surface-light-overlay-rgb: 255 255 255; /* @kind color · light mode tooltips & popovers */
 
-  /* Alpha-composited surfaces. Upstream hardcodes these as dark rgba() values
-     inside the component rules, so they never flip in light mode — these
-     tokens close that hole (see readme.md). */
-  --surface-nav:rgba(13,13,13,0.85);
-  --surface-glass:rgba(26,26,26,0.65);
-  --surface-glass-border:rgba(255,255,255,0.08);
-  --surface-scrim:rgba(0,0,0,0.8);
+  /* Derived active surfaces */
+  --color-surface-void: rgb(var(--surface-void-rgb)); /* page canvas background */
+  --color-surface-base: rgb(var(--surface-base-rgb)); /* resting cards, navbar, sidebar */
+  --color-surface-raised: rgb(var(--surface-raised-rgb)); /* inputs, table headers, featured cards */
+  --color-surface-elevated: rgb(var(--surface-elevated-rgb)); /* modals, toggle tracks, toasts */
+  --color-surface-overlay: rgb(var(--surface-overlay-rgb)); /* tooltips, popovers, mobile drawer */
+
+  /* Derived light surface reference tokens */
+  --color-surface-light-void: rgb(var(--surface-light-void-rgb)); /* parchment canvas reference token */
+  --color-surface-light-base: rgb(var(--surface-light-base-rgb)); /* parchment resting card reference */
+  --color-surface-light-raised: rgb(var(--surface-light-raised-rgb)); /* parchment raised card reference */
+  --color-surface-light-elevated: rgb(var(--surface-light-elevated-rgb)); /* parchment modal reference */
+  --color-surface-light-overlay: rgb(var(--surface-light-overlay-rgb)); /* pure white popover reference */
+
+  /* Alpha-composited surfaces (derived from active surface & neutral channels) */
+  --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* sticky navbar translucent backing */
+  --surface-glass: rgb(var(--surface-raised-rgb) / 0.65); /* resting translucent card surface */
+  --surface-glass-border: rgb(var(--white-rgb) / 0.08); /* subtle 1px edge on glass surfaces */
+  --surface-scrim: rgb(var(--black-rgb) / 0.8); /* modal backdrop dimmer */
 }
-.light{
-  --color-surface-void:#f5f0eb;--color-surface-base:#faf7f4;--color-surface-raised:#ffffff;--color-surface-elevated:#ffffff;--color-surface-overlay:#ffffff;
-  --color-text-primary:#1a1a1a;--color-text-secondary:#555555;--color-text-muted:#666666;--color-text-disabled:#bbbbbb;
-  --color-border-subtle:#e5e0db;--color-border-default:#d4cec8;--color-border-strong:#b0a99f;
-  /* fire-500 reads 6.9:1 on parchment and 5.2:1 on its badge tint */
-  --fire-text:var(--color-fire-500);
-  --fire-link:var(--color-fire-500);
-  --danger-text:var(--color-danger-500);
-  --danger-link:var(--color-danger-500);
-  --surface-nav:rgba(250,247,244,0.85);
-  --surface-glass:rgba(255,255,255,0.7);
-  --surface-glass-border:rgba(26,26,26,0.08);
-  --surface-scrim:rgba(40,32,26,0.6);
-  --water-text:var(--color-water-700);
-  --earth-text:var(--color-earth-700);
-  --air-text:#7d6600;
-  --avatar-text:var(--color-water-700);
+
+.light {
+  /* Light mode overrides: update triplets AND derived tokens so cascade re-evaluates */
+  --surface-void-rgb: var(--surface-light-void-rgb); /* parchment page canvas channel */
+  --surface-base-rgb: var(--surface-light-base-rgb); /* parchment resting card channel */
+  --surface-raised-rgb: var(--surface-light-raised-rgb); /* parchment raised surface channel */
+  --surface-elevated-rgb: var(--surface-light-elevated-rgb); /* parchment elevated modal channel */
+  --surface-overlay-rgb: var(--surface-light-overlay-rgb); /* white overlay surface channel */
+
+  --color-surface-void: rgb(var(--surface-void-rgb)); /* parchment page canvas */
+  --color-surface-base: rgb(var(--surface-base-rgb)); /* parchment resting cards & navbar */
+  --color-surface-raised: rgb(var(--surface-raised-rgb)); /* parchment inputs & raised cards */
+  --color-surface-elevated: rgb(var(--surface-elevated-rgb)); /* parchment modals & elevated surfaces */
+  --color-surface-overlay: rgb(var(--surface-overlay-rgb)); /* light tooltips & popovers */
+
+  --text-primary-rgb: 26 26 26; /* @kind color · dark charcoal primary ink on parchment */
+  --text-secondary-rgb: 80 80 80; /* @kind color · secondary ink (>= 5.9:1 on light void) */
+  --text-muted-rgb: 92 92 92; /* @kind color · muted metadata ink (>= 4.9:1 on light void) */
+  --text-disabled-rgb: 187 187 187; /* @kind color · disabled control ink on light */
+  --color-text-primary: rgb(var(--text-primary-rgb)); /* primary body ink on parchment */
+  --color-text-secondary: rgb(var(--text-secondary-rgb)); /* secondary descriptions on parchment */
+  --color-text-muted: rgb(var(--text-muted-rgb)); /* captions & placeholders on parchment */
+  --color-text-disabled: rgb(var(--text-disabled-rgb)); /* disabled text on parchment */
+
+  --border-subtle-rgb: 217 209 199; /* @kind color · light hairline divider channel */
+  --border-default-rgb: 197 187 176; /* @kind color · light input & container border channel */
+  --border-strong-rgb: 158 148 136; /* @kind color · light prominent border channel */
+  --color-border-subtle: rgb(var(--border-subtle-rgb)); /* subtle parchment divider */
+  --color-border-default: rgb(var(--border-default-rgb)); /* default parchment border */
+  --color-border-strong: rgb(var(--border-strong-rgb)); /* prominent parchment border */
+
+  --air-text-light-rgb: 110 89 0; /* @kind color · ochre text clearing >= 4.7:1 on all parchment tints */
+  --light-scrim-rgb: 40 32 26; /* @kind color · warm sepia backdrop scrim channel */
+
+  --fire-text: var(--color-fire-500); /* deep fire-500 reads >= 5.7:1 on parchment */
+  --fire-link: var(--color-fire-500); /* link color on parchment */
+  --danger-text: var(--color-danger-500); /* danger text on parchment */
+  --danger-link: var(--color-danger-500); /* danger link on parchment */
+  --water-text: var(--color-water-700); /* deep ocean blue text on parchment */
+  --earth-text: var(--color-earth-700); /* deep forest green text on parchment */
+  --air-text: rgb(var(--air-text-light-rgb)); /* deep ochre text on parchment */
+  --avatar-text: var(--color-water-700); /* accessible cyan-substitute on parchment */
+
+  --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent parchment navbar */
+  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.7); /* translucent light glass card */
+  --surface-glass-border: rgb(var(--text-primary-rgb) / 0.08); /* dark hairline on light glass */
+  --surface-scrim: rgb(var(--light-scrim-rgb) / 0.6); /* warm sepia modal backdrop */
 }
-body{background-color:var(--color-surface-void);color:var(--color-text-primary);font-family:var(--font-body);transition:background-color .3s ease,color .3s ease}
-a{color:var(--fire-link);text-decoration:none}
-a:hover{color:var(--color-text-primary)}
-:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--focus-ring,var(--color-fire-400));outline-offset:2px}
+
+body {
+  background-color: var(--color-surface-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+a {
+  color: var(--fire-link);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-text-primary);
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring, var(--color-fire-400));
+  outline-offset: 2px;
+}

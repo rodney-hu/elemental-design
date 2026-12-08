@@ -64,7 +64,7 @@ export default function ComponentsScreen({ onModal }) {
         <div className="sec-head" data-reveal>
           <Badge element="earth" style={{ width: 'fit-content' }}>04. Cards &amp; Containers</Badge>
           <h2>Layered Surfaces &amp; Glass</h2>
-          <p>Depth layers from #0a0a0a to elevated cards with glowing borders.</p>
+          <p>Depth layers from void to elevated cards with glowing borders.</p>
         </div>
         <div className="grid3" data-stagger>
           <Card element="fire" elevation={2} data-tilt style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

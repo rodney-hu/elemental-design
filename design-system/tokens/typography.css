@@ -1,46 +1,60 @@
 /* Type system — three faces plus mono.
+   Keep in exact 1:1 sync with src/elemental-preset.css. */
+:root {
+  --font-brush: "Elemental Brush", "Brush Script MT", cursive; /* standalone element headings >= 1.75rem */
+  --font-hero: "Cinzel", Georgia, serif; /* Display XL hero title only */
+  --font-display: "Inter", system-ui, -apple-system, sans-serif; /* all section, card, and UI headings */
+  --font-body: "Inter", system-ui, -apple-system, sans-serif; /* interface & editorial body copy */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif; /* default Tailwind sans utility mapping */
+  --font-mono: "JetBrains Mono", monospace; /* token keys, tabular metrics, code blocks */
 
-   CINZEL (--font-hero, 800) is the Display XL hero title ONLY.
-   INTER (--font-display, 700-800 with negative tracking) is every other
-   headline tier: section h2, card titles, stat values, prices, the brand
-   lockup.
-   BRUSH (--font-brush, Elemental Brush) appears ONLY where it is specifically
-   referenced — as its own standalone heading or section (e.g. an element
-   name heading a block). Never mixed inline into an Inter line as an accent,
-   and never a subhead, label, number or body string. One weight, no bold;
-   1.75rem and up.
-   BODY (--font-body, Inter 300-700) is all interface copy.
-   MONO (--font-mono) is code, token names and numeric keys. */
-:root{
-  --font-brush:"Elemental Brush","Brush Script MT",cursive;
-  --font-hero:"Cinzel",Georgia,serif;
-  --font-display:"Inter",system-ui,-apple-system,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,sans-serif;
-  --font-sans:"Inter",system-ui,-apple-system,sans-serif;
-  --font-mono:"JetBrains Mono",monospace;
+  /* Type scale */
+  --text-xs: 0.75rem; /* 12px field labels, badges, captions */
+  --text-sm: 0.8125rem; /* 13px secondary metadata, table headers, code */
+  --text-base: 1rem; /* 16px body prose and default control copy */
+  --text-md: 1.0625rem; /* 17px lead paragraphs, large buttons, quotes */
+  --text-lg: 1.125rem; /* 18px emphasized lead text & alert close icon */
+  --text-xl: 1.35rem; /* 21.6px modal titles & navbar brand */
+  --text-2xl: 1.5rem; /* 24px pricing names & subheadings */
+  --text-3xl: 2rem; /* 32px section h2 & stat card figures */
+  --text-display: 3rem; /* 48px large display & pricing figures */
+  --text-hero: clamp(2.75rem, 6.5vw, 5rem); /* fluid 44px–80px Display XL hero title */
 
-  /* Sizes as used across the source components */
-  --text-xs:0.75rem;--text-sm:0.8125rem;--text-base:0.9375rem;--text-md:1.0625rem;--text-lg:1.125rem;--text-xl:1.35rem;--text-2xl:1.5rem;--text-3xl:2rem;--text-display:3rem;
-  --text-hero:clamp(2.75rem,6.5vw,5rem);
+  /* Line heights */
+  --leading-tight: 1.1; /* hero & display line-height */
+  --leading-snug: 1.25; /* headings, buttons, labels line-height */
+  --leading-normal: 1.5; /* compact metadata & code line-height */
+  --leading-relaxed: 1.6; /* body copy comfortable reading rhythm */
+  --leading-brush: 1.18; /* breathing room for overhanging brush strokes */
 
-  --leading-tight:1.1;--leading-snug:1.25;--leading-normal:1.5;--leading-relaxed:1.6;
-  /* The brush face needs more air than a serif did — its strokes overhang. */
-  --leading-brush:1.18;
-  --weight-light:300;--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--weight-extrabold:800;--weight-black:900;
+  /* Weights */
+  --weight-light: 300; /* delicate supporting weights */
+  --weight-regular: 400; /* body prose and brush accent face */
+  --weight-medium: 500; /* nav links, medium labels */
+  --weight-semibold: 600; /* buttons, badges, table headers */
+  --weight-bold: 700; /* section subheadings, stat values, modal titles */
+  --weight-extrabold: 800; /* hero Cinzel display & section h2 */
+  --weight-black: 900; /* optional ultra-heavy display emphasis */
 
-  /* Uppercase label treatment used on stat labels, badges, table headers */
-  --tracking-label:0.05em;--tracking-badge:0.02em;--tracking-brand:0.05em;
-  /* Display headings in Inter need negative tracking to read as display type */
-  --tracking-display:-0.02em;
-  --tracking-brush:0.01em;
+  /* Letter spacing */
+  --tracking-label: 0.05em; /* uppercase stat labels & table headers */
+  --tracking-badge: 0.02em; /* uppercase badge pills */
+  --tracking-brand: 0.05em; /* navbar wordmark tracking */
+  --tracking-display: -0.02em; /* tight display tracking for Inter & Cinzel headings */
+  --tracking-brush: 0.01em; /* subtle positive spacing for Elemental Brush */
 
   /* Semantic roles */
-  --type-hero:var(--weight-extrabold) var(--text-hero)/var(--leading-tight) var(--font-hero);
-  --type-heading:var(--weight-bold) var(--text-3xl)/var(--leading-snug) var(--font-display);
-  --type-body:var(--weight-regular) var(--text-base)/var(--leading-relaxed) var(--font-body);
-  --type-code:var(--weight-regular) var(--text-sm)/var(--leading-normal) var(--font-mono);
+  --type-hero: var(--weight-extrabold) var(--text-hero) / var(--leading-tight) var(--font-hero); /* Display XL hero shorthand */
+  --type-heading: var(--weight-bold) var(--text-3xl) / var(--leading-snug) var(--font-display); /* section heading shorthand */
+  --type-body: var(--weight-regular) var(--text-base) / var(--leading-relaxed) var(--font-body); /* default interface copy shorthand */
+  --type-code: var(--weight-regular) var(--text-sm) / var(--leading-normal) var(--font-mono); /* code block & token key shorthand */
 }
 
 /* Standalone utility: apply to a whole heading element, never a span inside
    an Inter line. 1.75rem and up only. */
-.brush{font-family:var(--font-brush);font-weight:400;letter-spacing:var(--tracking-brush);line-height:var(--leading-brush)}
+.brush {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  letter-spacing: var(--tracking-brush);
+  line-height: var(--leading-brush);
+}

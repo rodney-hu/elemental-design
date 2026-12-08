@@ -1,22 +1,21 @@
 /* Glows do the work shadows normally would. Each element has a two-stop halo:
    a 20px core in the glow step and a 60px ambient bloom in the 500 step.
-   Static tokens for component rules; for scoped/sized glows use .glow-* classes. */
-:root{
-  --glow-strength:1; /* @kind other */
-  --shadow-fire:0 0 20px rgb(var(--fire-glow-rgb) / calc(0.35 * var(--glow-strength))),0 0 60px rgb(var(--fire-500-rgb) / calc(0.18 * var(--glow-strength)));
-  --shadow-water:0 0 20px rgb(var(--water-glow-rgb) / calc(0.35 * var(--glow-strength))),0 0 60px rgb(var(--water-500-rgb) / calc(0.18 * var(--glow-strength)));
-  --shadow-earth:0 0 20px rgb(var(--earth-glow-rgb) / calc(0.35 * var(--glow-strength))),0 0 60px rgb(var(--earth-500-rgb) / calc(0.18 * var(--glow-strength)));
-  --shadow-air:0 0 20px rgb(var(--air-glow-rgb) / calc(0.35 * var(--glow-strength))),0 0 60px rgb(var(--air-500-rgb) / calc(0.18 * var(--glow-strength)));
-  --shadow-avatar:0 0 25px rgb(var(--avatar-glow-rgb) / calc(0.5 * var(--glow-strength))),0 0 70px rgb(var(--avatar-glow-rgb) / calc(0.25 * var(--glow-strength)));
-  /* Depth shadow used on hovered cards (see materials.css for the full elevation scale) */
-  --shadow-depth:0 8px 30px rgba(0,0,0,0.5);
-  --shadow-popover:0 12px 32px rgba(0,0,0,0.45);
+   Keep in exact 1:1 sync with src/elemental-preset.css + src/index.css. */
+:root {
+  --glow-strength: 1; /* @kind other · global intensity scale for all element glows */
+  --shadow-fire: 0 0 20px rgb(var(--fire-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--fire-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop fire halo */
+  --shadow-water: 0 0 20px rgb(var(--water-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--water-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop water halo */
+  --shadow-earth: 0 0 20px rgb(var(--earth-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--earth-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop earth halo */
+  --shadow-air: 0 0 20px rgb(var(--air-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--air-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop air halo */
+  --shadow-avatar: 0 0 25px rgb(var(--avatar-glow-rgb) / calc(0.5 * var(--glow-strength))), 0 0 70px rgb(var(--avatar-glow-rgb) / calc(0.25 * var(--glow-strength))); /* hero-only Elemental State halo */
+  --shadow-depth: 0 8px 30px rgb(var(--black-rgb) / 0.5); /* dark depth layer beneath hovered element cards */
+  --shadow-popover: 0 12px 32px rgb(var(--black-rgb) / 0.45); /* floating menus and popovers */
 }
-.light{
-  --glow-strength:0.8; /* @kind other */
-  --shadow-fire:0 4px 16px rgb(var(--fire-500-rgb) / 0.2),0 12px 40px rgb(var(--fire-500-rgb) / 0.12);
-  --shadow-water:0 4px 16px rgb(var(--water-500-rgb) / 0.2),0 12px 40px rgb(var(--water-500-rgb) / 0.12);
-  --shadow-earth:0 4px 16px rgb(var(--earth-500-rgb) / 0.2),0 12px 40px rgb(var(--earth-500-rgb) / 0.12);
-  --shadow-air:0 4px 16px rgb(var(--air-500-rgb) / 0.22),0 12px 40px rgb(var(--air-500-rgb) / 0.14);
-  --shadow-avatar:0 4px 16px rgb(var(--water-500-rgb) / 0.2),0 12px 40px rgb(var(--water-500-rgb) / 0.12);
+.light {
+  --glow-strength: 0.8; /* @kind other · reduced glow multiplier on parchment */
+  --shadow-fire: 0 4px 16px rgb(var(--fire-500-rgb) / 0.2), 0 12px 40px rgb(var(--fire-500-rgb) / 0.12); /* light-mode fire drop shadow */
+  --shadow-water: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode water drop shadow */
+  --shadow-earth: 0 4px 16px rgb(var(--earth-500-rgb) / 0.2), 0 12px 40px rgb(var(--earth-500-rgb) / 0.12); /* light-mode earth drop shadow */
+  --shadow-air: 0 4px 16px rgb(var(--air-500-rgb) / 0.22), 0 12px 40px rgb(var(--air-500-rgb) / 0.14); /* light-mode air drop shadow */
+  --shadow-avatar: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode avatar drop shadow */
 }

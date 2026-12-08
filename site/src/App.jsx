@@ -26,6 +26,7 @@ export default function App() {
   const navigate = useNavigate();
   const [light, setLight] = React.useState(false);
   const [modal, setModal] = React.useState(false);
+  const [tweaksOpen, setTweaksOpen] = React.useState(false);
   const { toasts, push, dismiss } = useToasts({ duration: 3500 });
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -64,6 +65,7 @@ export default function App() {
         brand={<span style={{ letterSpacing: 'var(--tracking-brand)' }}>ELEMENTAL <span className="brand-wordmark" style={{ color: 'var(--fire-link)', fontWeight: 800 }}>DESIGN</span></span>}
         actions={<>
           <Button variant="outline" size="sm" onClick={() => setLight(!light)}>{light ? 'Dark Mode' : 'Light Mode'}</Button>
+          <Button variant="outline" size="sm" burst={false} aria-expanded={tweaksOpen} aria-controls="tweaks" onClick={() => setTweaksOpen(!tweaksOpen)}>Tweaks</Button>
           <Button size="sm" onClick={() => go('/landing')}>Get Presets</Button>
         </>}
       >
@@ -85,7 +87,7 @@ export default function App() {
 
       <footer className="footer">Elemental Design — dark-first, token-driven, four elements.</footer>
 
-      <TweaksPanel />
+      <TweaksPanel open={tweaksOpen} onClose={() => setTweaksOpen(false)} />
 
       <Modal open={modal} title="Fire Scroll" onClose={() => setModal(false)}
         footer={<>

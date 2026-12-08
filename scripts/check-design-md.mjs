@@ -2,7 +2,7 @@
    from the CSS source of truth in design-system/tokens/*.css, or from
    WCAG 2.1 AA text contrast rules. Zero external dependencies; runs before
    every build via `npm run build` or standalone via `npm run check:design-md`. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -227,12 +227,23 @@ const cssMaps = loadCssVars([
   'design-system/tokens/spacing.css',
 ]);
 
+function rgbTripletToHex(triplet) {
+  const nums = triplet.trim().split(/\s+/).map(Number);
+  if (nums.length !== 3 || nums.some((n) => Number.isNaN(n) || n < 0 || n > 255)) return undefined;
+  return '#' + nums.map((n) => n.toString(16).padStart(2, '0')).join('');
+}
+
 function resolveCssVar(scope, name, depth = 0) {
-  if (depth > 8) return undefined;
+  if (depth > 10) return undefined;
   const rawVal = cssMaps[scope].get(name) ?? (scope === '.light' ? cssMaps[':root'].get(name) : undefined);
   if (!rawVal) return undefined;
-  const m = rawVal.match(/^var\((--[a-zA-Z0-9-]+)\)$/);
-  if (m) return resolveCssVar(scope, m[1], depth + 1);
+  const varOnly = rawVal.match(/^var\((--[a-zA-Z0-9-]+)\)$/);
+  if (varOnly) return resolveCssVar(scope, varOnly[1], depth + 1);
+  const rgbVar = rawVal.match(/^rgb\(\s*var\((--[a-zA-Z0-9-]+)\)\s*\)$/);
+  if (rgbVar) {
+    const triplet = resolveCssVar(scope, rgbVar[1], depth + 1);
+    return triplet ? rgbTripletToHex(triplet) : undefined;
+  }
   return rawVal;
 }
 
@@ -266,12 +277,15 @@ const COLOR_MAP = [
   ['light-surface-void', '.light', '--color-surface-void'],
   ['light-surface-base', '.light', '--color-surface-base'],
   ['light-surface-raised', '.light', '--color-surface-raised'],
+  ['light-surface-elevated', '.light', '--color-surface-elevated'],
+  ['light-surface-overlay', '.light', '--color-surface-overlay'],
   ['light-text-primary', '.light', '--color-text-primary'],
   ['light-text-secondary', '.light', '--color-text-secondary'],
   ['light-text-muted', '.light', '--color-text-muted'],
   ['light-border-subtle', '.light', '--color-border-subtle'],
   ['light-border-default', '.light', '--color-border-default'],
   ['light-border-strong', '.light', '--color-border-strong'],
+  ['light-air-text', '.light', '--air-text'],
   ['text-primary', ':root', '--color-text-primary'],
   ['text-secondary', ':root', '--color-text-secondary'],
   ['text-muted', ':root', '--color-text-muted'],
@@ -298,6 +312,7 @@ const COLOR_MAP = [
   ['earth-500', ':root', '--color-earth-500'],
   ['earth-600', ':root', '--color-earth-600'],
   ['earth-700', ':root', '--color-earth-700'],
+  ['earth-800', ':root', '--color-earth-800'],
   ['earth-glow', ':root', '--color-earth-glow'],
   ['earth-text', ':root', '--earth-text'],
   ['air-400', ':root', '--color-air-400'],
@@ -374,7 +389,7 @@ const contrast = (h1, h2) => {
 };
 
 const DARK_TEXT_KEYS = ['text-primary', 'text-secondary', 'text-muted', 'fire-text', 'fire-link', 'danger-text', 'water-text', 'earth-text', 'air-text', 'avatar-text'];
-const DARK_SURFACES = ['surface-base', 'surface-raised', 'surface-elevated'];
+const DARK_SURFACES = ['surface-void', 'surface-base', 'surface-raised', 'surface-elevated', 'surface-overlay'];
 let contrastChecks = 0;
 for (const tk of DARK_TEXT_KEYS) {
   const fg = fm.colors?.[tk];
@@ -388,14 +403,142 @@ for (const tk of DARK_TEXT_KEYS) {
   }
 }
 
-const LIGHT_TEXT_KEYS = ['light-text-primary', 'light-text-secondary', 'light-text-muted', 'fire-500'];
+const LIGHT_TEXT_KEYS = ['light-text-primary', 'light-text-secondary', 'light-text-muted', 'fire-500', 'water-700', 'earth-700', 'light-air-text'];
+const LIGHT_SURFACES = ['light-surface-void', 'light-surface-base', 'light-surface-raised', 'light-surface-elevated', 'light-surface-overlay'];
 for (const tk of LIGHT_TEXT_KEYS) {
   const fg = fm.colors?.[tk];
-  const bg = fm.colors?.['light-surface-base'];
+  if (!isHex(fg)) continue;
+  for (const sk of LIGHT_SURFACES) {
+    const bg = fm.colors?.[sk];
+    if (!isHex(bg)) continue;
+    contrastChecks++;
+    const cr = contrast(fg, bg);
+    if (cr < 4.5) problems.push(`WCAG AA contrast fail (light): colors.${tk} (${fg}) on ${sk} (${bg}) is ${cr.toFixed(2)}:1 (< 4.5:1)`);
+  }
+}
+
+// 4b. Surface tier luminance separation gate
+const DARK_TIERS = ['surface-void', 'surface-base', 'surface-raised', 'surface-elevated', 'surface-overlay'];
+for (let i = 0; i < DARK_TIERS.length - 1; i++) {
+  const a = fm.colors?.[DARK_TIERS[i]];
+  const b = fm.colors?.[DARK_TIERS[i + 1]];
+  if (!isHex(a) || !isHex(b)) continue;
+  const sep = contrast(a, b);
+  if (sep < 1.08) problems.push(`Surface separation too narrow (dark): ${DARK_TIERS[i]} (${a}) -> ${DARK_TIERS[i + 1]} (${b}) is ${sep.toFixed(2)}:1 (< 1.08:1)`);
+}
+for (let i = 0; i < LIGHT_SURFACES.length - 1; i++) {
+  const a = fm.colors?.[LIGHT_SURFACES[i]];
+  const b = fm.colors?.[LIGHT_SURFACES[i + 1]];
+  if (!isHex(a) || !isHex(b)) continue;
+  const sep = contrast(a, b);
+  if (sep < 1.05) problems.push(`Surface separation too narrow (light): ${LIGHT_SURFACES[i]} (${a}) -> ${LIGHT_SURFACES[i + 1]} (${b}) is ${sep.toFixed(2)}:1 (< 1.05:1)`);
+}
+
+// 5. Provenance & SKILL.md parity check (awesome-design-skills format)
+if (!seenHeadings.has('Source & Provenance')) {
+  problems.push('DESIGN.md missing required `## Source & Provenance` section');
+}
+
+const skillPath = join(root, 'skills/elemental-design/SKILL.md');
+if (!existsSync(skillPath)) {
+  problems.push('Missing universal skill file: skills/elemental-design/SKILL.md');
+} else {
+  const skillRaw = readFileSync(skillPath, 'utf8').replace(/\r\n/g, '\n');
+  const sLines = skillRaw.split('\n');
+  const sEnd = sLines[0]?.trim() === '---' ? sLines.indexOf('---', 1) : -1;
+  if (sEnd < 0) {
+    problems.push('skills/elemental-design/SKILL.md: missing YAML front matter');
+  } else {
+    const sFm = parseFrontMatter(sLines.slice(1, sEnd));
+    for (const req of ['name', 'description', 'license', 'metadata']) {
+      if (!(req in sFm)) problems.push(`SKILL.md front matter missing required key \`${req}\``);
+    }
+    if (!sFm.metadata?.author || !sFm.metadata?.source) {
+      problems.push('SKILL.md front matter `metadata` must include `author` and `source`');
+    }
+    if (!skillRaw.includes('<!-- TYPEUI_SH_MANAGED_START -->') || !skillRaw.includes('<!-- TYPEUI_SH_MANAGED_END -->')) {
+      problems.push('SKILL.md missing TYPEUI_SH_MANAGED_START / TYPEUI_SH_MANAGED_END markers');
+    }
+    const SKILL_SECTIONS = ['Mission', 'Brand', 'Style Foundations', 'Accessibility', 'Writing Tone', 'Rules: Do', "Rules: Don't", 'Expected Behavior', 'Quality Gates'];
+    for (const sec of SKILL_SECTIONS) {
+      if (!new RegExp(`^##\\s+${sec.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm').test(skillRaw)) {
+        problems.push(`SKILL.md missing required section \`## ${sec}\``);
+      }
+    }
+    const tokMatch = skillRaw.match(/Tokens:\s*([^\n]+)/);
+    if (!tokMatch) {
+      problems.push('SKILL.md `## Style Foundations` missing `Tokens:` hex mapping line');
+    } else {
+      const pairs = Object.fromEntries([...tokMatch[1].matchAll(/([a-z]+)=(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2].toLowerCase()]));
+      const expectedSkillMap = [
+        ['primary', 'primary'],
+        ['secondary', 'secondary'],
+        ['success', 'tertiary'],
+        ['warning', 'air-500'],
+        ['danger', 'error'],
+        ['surface', 'surface'],
+        ['text', 'on-surface'],
+      ];
+      for (const [sKey, dKey] of expectedSkillMap) {
+        const dVal = fm.colors?.[dKey]?.toLowerCase();
+        if (!pairs[sKey]) problems.push(`SKILL.md Tokens line missing \`${sKey}=\``);
+        else if (pairs[sKey] !== dVal) problems.push(`SKILL.md drift: ${sKey}=${pairs[sKey]} !== DESIGN.md colors.${dKey}=${dVal}`);
+      }
+    }
+
+    // Validate SKILL.md typography scale, fonts, weights, and spacing scale against DESIGN.md
+    const toPx = (dim) => {
+      const m = String(dim).match(/^(-?\d+(?:\.\d+)?)(rem|px)$/);
+      if (!m) return null;
+      const n = Number(m[1]);
+      return m[2] === 'rem' ? Number((n * 16).toFixed(2)) : n;
+    };
+    const expectedTypePx = [...new Set(Object.values(fm.typography || {}).map((t) => toPx(t.fontSize)).filter((n) => n !== null))].sort((a, b) => a - b).join('/');
+    const typeLine = skillRaw.match(/Typography scale:\s*([0-9./]+)/);
+    if (!typeLine) problems.push('SKILL.md missing `Typography scale:`');
+    else if (typeLine[1] !== expectedTypePx) problems.push(`SKILL.md drift: Typography scale ${typeLine[1]} !== DESIGN.md ${expectedTypePx}`);
+
+    const fontsLine = skillRaw.match(/Fonts:\s*([^\n|]+)/);
+    if (!fontsLine) {
+      problems.push('SKILL.md missing `Fonts:`');
+    } else {
+      const fontMap = Object.fromEntries([...fontsLine[1].matchAll(/([a-z]+)=([^,|]+)/g)].map((m) => [m[1].trim(), m[2].trim()]));
+      for (const [fKey, role] of [['primary', 'body-md'], ['display', 'headline-display'], ['brush', 'brush-heading'], ['mono', 'code']]) {
+        const expFont = fm.typography?.[role]?.fontFamily;
+        if (!fontMap[fKey]) problems.push(`SKILL.md Fonts missing \`${fKey}=\``);
+        else if (fontMap[fKey] !== expFont) problems.push(`SKILL.md drift: Fonts.${fKey}=${fontMap[fKey]} !== DESIGN.md typography.${role}.fontFamily=${expFont}`);
+      }
+    }
+
+    const expectedWeights = [...new Set(Object.values(fm.typography || {}).map((t) => Number(t.fontWeight)).filter((n) => !Number.isNaN(n)))].sort((a, b) => a - b).join(', ');
+    const weightsLine = skillRaw.match(/weights=([^\n]+)/);
+    if (!weightsLine) problems.push('SKILL.md missing `weights=`');
+    else if (weightsLine[1].trim() !== expectedWeights) problems.push(`SKILL.md drift: weights=${weightsLine[1].trim()} !== DESIGN.md ${expectedWeights}`);
+
+    const expectedSpacePx = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', 'section'].map((k) => toPx(fm.spacing?.[k])).filter((n) => n !== null).join('/');
+    const spaceLine = skillRaw.match(/Spacing scale:[^\n|]*\|\s*([0-9./]+)/);
+    if (!spaceLine) problems.push('SKILL.md missing `Spacing scale:` numeric ladder');
+    else if (spaceLine[1] !== expectedSpacePx) problems.push(`SKILL.md drift: Spacing scale ${spaceLine[1]} !== DESIGN.md ${expectedSpacePx}`);
+  }
+}
+
+const BUTTON_FILL_CHECKS = [
+  ['on-fill', 'fire-500'],
+  ['on-fill', 'fire-400'],
+  ['on-fill', 'water-700'],
+  ['on-fill', 'water-600'],
+  ['on-fill', 'earth-800'],
+  ['on-fill', 'earth-700'],
+  ['ink', 'air-600'],
+  ['ink', 'air-500'],
+];
+for (const [fgKey, bgKey] of BUTTON_FILL_CHECKS) {
+  const fg = fm.colors?.[fgKey];
+  const bg = fm.colors?.[bgKey];
   if (!isHex(fg) || !isHex(bg)) continue;
   contrastChecks++;
   const cr = contrast(fg, bg);
-  if (cr < 4.5) problems.push(`WCAG AA contrast fail (light): colors.${tk} (${fg}) on light-surface-base (${bg}) is ${cr.toFixed(2)}:1 (< 4.5:1)`);
+  if (cr < 4.5) problems.push(`WCAG AA button contrast fail: colors.${fgKey} (${fg}) on colors.${bgKey} (${bg}) is ${cr.toFixed(2)}:1 (< 4.5:1)`);
 }
 
 if (problems.length) {

@@ -1,63 +1,178 @@
-/* Elemental color system — four element ramps + Elemental State + neutrals.
-   Ported verbatim from src/elemental-preset.css (cardinal-red fire variant). */
-:root{
-  /* FIRE — primary brand. Anchored at #aa0000. */
-  --color-fire-50:#fff2f2;--color-fire-100:#ffd6d6;--color-fire-200:#ffa3a3;--color-fire-300:#f76d6d;--color-fire-400:#dd3333;--color-fire-500:#aa0000;--color-fire-600:#8f0000;--color-fire-700:#6e0000;--color-fire-800:#4d0000;--color-fire-900:#2e0000;--color-fire-glow:#e01010;
+/* Elemental color system — single-source RGB triplets + derived color tokens.
+   Keep in exact 1:1 sync with src/elemental-preset.css (enforced by check-tokens). */
+:root {
+  /* FIRE — primary brand. Anchored at 500 (170 0 0). */
+  --fire-50-rgb: 255 242 242; /* @kind color · faintest fire tint */
+  --fire-100-rgb: 255 214 214; /* @kind color · soft fire highlight */
+  --fire-200-rgb: 255 163 163; /* @kind color · light fire accent */
+  --fire-300-rgb: 247 109 109; /* @kind color · warm coral-red step */
+  --fire-400-rgb: 221 51 51; /* @kind color · hovered primary button stop */
+  --fire-500-rgb: 170 0 0; /* @kind color · primary CTA fill, active borders, light-mode red text */
+  --fire-600-rgb: 143 0 0; /* @kind color · deep fire hover/active step */
+  --fire-700-rgb: 110 0 0; /* @kind color · dark crimson gradient anchor */
+  --fire-800-rgb: 77 0 0; /* @kind color · deep ember shade */
+  --fire-900-rgb: 46 0 0; /* @kind color · darkest fire shadow step */
+  --fire-glow-rgb: 224 16 16; /* @kind color · core neon halo for fire elements */
+  --fire-text-rgb: 255 96 96; /* @kind color · darkest pure crimson passing WCAG AA across all 5 dark tiers */
+
+  /* WATER — secondary & informational accent. */
+  --water-50-rgb: 240 249 255; /* @kind color · faintest water wash */
+  --water-100-rgb: 204 232 255; /* @kind color · pale water highlight */
+  --water-200-rgb: 142 207 255; /* @kind color · light water tint */
+  --water-300-rgb: 77 184 255; /* @kind color · dark-mode accessible water text & links */
+  --water-400-rgb: 26 163 255; /* @kind color · mid-bright water gradient stop */
+  --water-500-rgb: 0 136 224; /* @kind color · canonical water accent & borders */
+  --water-600-rgb: 0 109 179; /* @kind color · AA-safe filled water button stop */
+  --water-700-rgb: 0 82 137; /* @kind color · AA-safe water button anchor & light-mode water text */
+  --water-800-rgb: 0 58 99; /* @kind color · deep ocean gradient stop */
+  --water-900-rgb: 0 36 61; /* @kind color · darkest abyssal water step */
+  --water-glow-rgb: 0 191 255; /* @kind color · core halo for water elements */
+
+  /* EARTH — success & positive delta accent. */
+  --earth-50-rgb: 240 255 244; /* @kind color · faintest earth tint */
+  --earth-100-rgb: 198 246 213; /* @kind color · pale sage highlight */
+  --earth-200-rgb: 136 232 160; /* @kind color · soft earth tint */
+  --earth-300-rgb: 76 217 100; /* @kind color · dark-mode accessible earth text */
+  --earth-400-rgb: 46 204 64; /* @kind color · mid earth highlight */
+  --earth-500-rgb: 39 174 52; /* @kind color · canonical earth accent, borders, glows */
+  --earth-600-rgb: 31 140 42; /* @kind color · earth hover border & badge step */
+  --earth-700-rgb: 24 107 32; /* @kind color · AA-safe filled earth button stop & light-mode earth text */
+  --earth-800-rgb: 17 78 24; /* @kind color · AA-safe deep earth button stop */
+  --earth-900-rgb: 10 48 16; /* @kind color · darkest forest shade */
+  --earth-glow-rgb: 57 255 20; /* @kind color · core halo for earth elements */
+
+  /* AIR — warning & highlight accent. */
+  --air-50-rgb: 255 254 245; /* @kind color · faintest air tint */
+  --air-100-rgb: 255 248 204; /* @kind color · pale gold wash */
+  --air-200-rgb: 255 237 138; /* @kind color · soft air highlight */
+  --air-300-rgb: 255 224 72; /* @kind color · bright air accent */
+  --air-400-rgb: 255 215 0; /* @kind color · dark-mode accessible air text */
+  --air-500-rgb: 230 191 0; /* @kind color · canonical air accent & dark-ink button stop */
+  --air-600-rgb: 184 151 0; /* @kind color · dark-ink filled air button stop */
+  --air-700-rgb: 138 113 0; /* @kind color · muted gold border/active step */
+  --air-800-rgb: 92 75 0; /* @kind color · deep ochre gradient stop */
+  --air-900-rgb: 58 48 0; /* @kind color · darkest bronze shade */
+  --air-glow-rgb: 255 215 0; /* @kind color · core halo for air elements */
+
+  /* ELEMENTAL STATE & DANGER CHANNELS */
+  --avatar-glow-rgb: 0 255 255; /* @kind color · hero-only cyan Elemental State highlight */
+  --avatar-amber-rgb: 255 204 0; /* @kind color · secondary warm spark in Elemental State */
+  --danger-500-rgb: var(--fire-500-rgb); /* @kind color · danger fill channel aliased to fire-500 */
+  --danger-glow-rgb: var(--fire-glow-rgb); /* @kind color · danger halo channel aliased to fire-glow */
+
+  /* NEUTRALS & INK CHANNELS */
+  --white-rgb: 255 255 255; /* @kind color · pure white channel for fill labels and specular edges */
+  --black-rgb: 0 0 0; /* @kind color · pure black channel for depth shadows and scrims */
+  --ink-rgb: 13 13 13; /* @kind color · dark ink on bright fills such as Air buttons */
+  --text-primary-rgb: 240 240 240; /* @kind color · primary headings and body copy on dark */
+  --text-secondary-rgb: 160 160 160; /* @kind color · subtitles and secondary labels on dark */
+  --text-muted-rgb: 150 150 150; /* @kind color · captions and metadata (>= 4.5:1 on overlay) */
+  --text-disabled-rgb: 68 68 68; /* @kind color · inactive controls and disabled state text */
+  --border-subtle-rgb: 31 31 31; /* @kind color · resting card & divider 1px hairlines */
+  --border-default-rgb: 42 42 42; /* @kind color · default input and container borders */
+  --border-strong-rgb: 58 58 58; /* @kind color · hovered outlines, focusable boundaries, popovers */
+
+  /* DERIVED FIRE TOKENS */
+  --color-fire-50: rgb(var(--fire-50-rgb)); /* fire ramp step 50 */
+  --color-fire-100: rgb(var(--fire-100-rgb)); /* fire ramp step 100 */
+  --color-fire-200: rgb(var(--fire-200-rgb)); /* fire ramp step 200 */
+  --color-fire-300: rgb(var(--fire-300-rgb)); /* fire ramp step 300 */
+  --color-fire-400: rgb(var(--fire-400-rgb)); /* hovered CTA fill & focus ring */
+  --color-fire-500: rgb(var(--fire-500-rgb)); /* primary CTA fill, active borders, light red text */
+  --color-fire-600: rgb(var(--fire-600-rgb)); /* deep fire hover state */
+  --color-fire-700: rgb(var(--fire-700-rgb)); /* dark crimson gradient stop */
+  --color-fire-800: rgb(var(--fire-800-rgb)); /* fire ramp step 800 */
+  --color-fire-900: rgb(var(--fire-900-rgb)); /* fire ramp step 900 */
+  --color-fire-glow: rgb(var(--fire-glow-rgb)); /* fire core halo color */
 
   /* Primary aliases -> fire */
-  --color-primary-50:var(--color-fire-50);--color-primary-100:var(--color-fire-100);--color-primary-200:var(--color-fire-200);--color-primary-300:var(--color-fire-300);--color-primary-400:var(--color-fire-400);--color-primary-500:var(--color-fire-500);--color-primary-600:var(--color-fire-600);--color-primary-700:var(--color-fire-700);--color-primary-800:var(--color-fire-800);--color-primary-900:var(--color-fire-900);--color-primary-glow:var(--color-fire-glow);
+  --color-primary-50: var(--color-fire-50); /* primary alias 50 */
+  --color-primary-100: var(--color-fire-100); /* primary alias 100 */
+  --color-primary-200: var(--color-fire-200); /* primary alias 200 */
+  --color-primary-300: var(--color-fire-300); /* primary alias 300 */
+  --color-primary-400: var(--color-fire-400); /* primary alias 400 */
+  --color-primary-500: var(--color-fire-500); /* primary alias 500 */
+  --color-primary-600: var(--color-fire-600); /* primary alias 600 */
+  --color-primary-700: var(--color-fire-700); /* primary alias 700 */
+  --color-primary-800: var(--color-fire-800); /* primary alias 800 */
+  --color-primary-900: var(--color-fire-900); /* primary alias 900 */
+  --color-primary-glow: var(--color-fire-glow); /* primary alias glow */
 
-  /* WATER */
-  --color-water-50:#f0f9ff;--color-water-100:#cce8ff;--color-water-200:#8ecfff;--color-water-300:#4db8ff;--color-water-400:#1aa3ff;--color-water-500:#0088e0;--color-water-600:#006db3;--color-water-700:#005289;--color-water-800:#003a63;--color-water-900:#00243d;--color-water-glow:#00bfff;
+  /* DERIVED WATER TOKENS */
+  --color-water-50: rgb(var(--water-50-rgb)); /* water ramp step 50 */
+  --color-water-100: rgb(var(--water-100-rgb)); /* water ramp step 100 */
+  --color-water-200: rgb(var(--water-200-rgb)); /* water ramp step 200 */
+  --color-water-300: rgb(var(--water-300-rgb)); /* dark-mode water text & links */
+  --color-water-400: rgb(var(--water-400-rgb)); /* mid-bright water gradient stop */
+  --color-water-500: rgb(var(--water-500-rgb)); /* canonical water accent & borders */
+  --color-water-600: rgb(var(--water-600-rgb)); /* AA-safe water button stop */
+  --color-water-700: rgb(var(--water-700-rgb)); /* AA-safe water button & light text */
+  --color-water-800: rgb(var(--water-800-rgb)); /* deep water gradient stop */
+  --color-water-900: rgb(var(--water-900-rgb)); /* water ramp step 900 */
+  --color-water-glow: rgb(var(--water-glow-rgb)); /* water core halo color */
 
-  /* EARTH */
-  --color-earth-50:#f0fff4;--color-earth-100:#c6f6d5;--color-earth-200:#88e8a0;--color-earth-300:#4cd964;--color-earth-400:#2ecc40;--color-earth-500:#27ae34;--color-earth-600:#1f8c2a;--color-earth-700:#186b20;--color-earth-800:#114e18;--color-earth-900:#0a3010;--color-earth-glow:#39ff14;
+  /* DERIVED EARTH TOKENS */
+  --color-earth-50: rgb(var(--earth-50-rgb)); /* earth ramp step 50 */
+  --color-earth-100: rgb(var(--earth-100-rgb)); /* earth ramp step 100 */
+  --color-earth-200: rgb(var(--earth-200-rgb)); /* earth ramp step 200 */
+  --color-earth-300: rgb(var(--earth-300-rgb)); /* dark-mode earth text */
+  --color-earth-400: rgb(var(--earth-400-rgb)); /* earth ramp step 400 */
+  --color-earth-500: rgb(var(--earth-500-rgb)); /* canonical earth accent & borders */
+  --color-earth-600: rgb(var(--earth-600-rgb)); /* earth hover border & badge step */
+  --color-earth-700: rgb(var(--earth-700-rgb)); /* AA-safe earth button & light text */
+  --color-earth-800: rgb(var(--earth-800-rgb)); /* AA-safe deep earth button stop */
+  --color-earth-900: rgb(var(--earth-900-rgb)); /* earth ramp step 900 */
+  --color-earth-glow: rgb(var(--earth-glow-rgb)); /* earth core halo color */
 
-  /* AIR */
-  --color-air-50:#fffef5;--color-air-100:#fff8cc;--color-air-200:#ffed8a;--color-air-300:#ffe048;--color-air-400:#ffd700;--color-air-500:#e6bf00;--color-air-600:#b89700;--color-air-700:#8a7100;--color-air-800:#5c4b00;--color-air-900:#3a3000;--color-air-glow:#ffd700;
+  /* DERIVED AIR TOKENS */
+  --color-air-50: rgb(var(--air-50-rgb)); /* air ramp step 50 */
+  --color-air-100: rgb(var(--air-100-rgb)); /* air ramp step 100 */
+  --color-air-200: rgb(var(--air-200-rgb)); /* air ramp step 200 */
+  --color-air-300: rgb(var(--air-300-rgb)); /* air ramp step 300 */
+  --color-air-400: rgb(var(--air-400-rgb)); /* dark-mode air text */
+  --color-air-500: rgb(var(--air-500-rgb)); /* canonical air accent & dark-ink button */
+  --color-air-600: rgb(var(--air-600-rgb)); /* dark-ink air button anchor */
+  --color-air-700: rgb(var(--air-700-rgb)); /* air active border step */
+  --color-air-800: rgb(var(--air-800-rgb)); /* air deep gradient stop */
+  --color-air-900: rgb(var(--air-900-rgb)); /* air ramp step 900 */
+  --color-air-glow: rgb(var(--air-glow-rgb)); /* air core halo color */
 
-  /* ELEMENTAL STATE */
-  --color-danger-50:var(--color-fire-50);--color-danger-100:var(--color-fire-100);--color-danger-200:var(--color-fire-200);--color-danger-300:var(--color-fire-300);--color-danger-400:var(--color-fire-400);--color-danger-500:var(--color-fire-500);--color-danger-600:var(--color-fire-600);--color-danger-700:var(--color-fire-700);--color-danger-800:var(--color-fire-800);--color-danger-900:var(--color-fire-900);--color-danger-glow:var(--color-fire-glow);
-  --color-avatar-glow:#00ffff;--color-avatar-white:#ffffff;--color-avatar-amber:#ffcc00;
+  /* DERIVED ELEMENTAL STATE & DANGER TOKENS */
+  --color-danger-50: var(--color-fire-50); /* danger alias 50 */
+  --color-danger-100: var(--color-fire-100); /* danger alias 100 */
+  --color-danger-200: var(--color-fire-200); /* danger alias 200 */
+  --color-danger-300: var(--color-fire-300); /* danger alias 300 */
+  --color-danger-400: var(--color-fire-400); /* invalid field border & danger hover */
+  --color-danger-500: var(--color-fire-500); /* destructive button fill */
+  --color-danger-600: var(--color-fire-600); /* danger alias 600 */
+  --color-danger-700: var(--color-fire-700); /* danger alias 700 */
+  --color-danger-800: var(--color-fire-800); /* danger alias 800 */
+  --color-danger-900: var(--color-fire-900); /* danger alias 900 */
+  --color-danger-glow: var(--color-fire-glow); /* danger core halo */
+  --color-avatar-glow: rgb(var(--avatar-glow-rgb)); /* hero-only cyan Elemental State highlight */
+  --color-avatar-white: rgb(var(--white-rgb)); /* white flash point in Elemental State */
+  --color-avatar-amber: rgb(var(--avatar-amber-rgb)); /* warm amber accent in Elemental State */
 
-  /* TEXT & BORDER (dark mode) */
-  --color-text-primary:#f0f0f0;--color-text-secondary:#a0a0a0;--color-text-muted:#8c8c8c;--color-text-disabled:#444444;
-  --color-border-subtle:#1f1f1f;--color-border-default:#2a2a2a;--color-border-strong:#3a3a3a;
+  /* DERIVED TEXT, BORDER & FILL TOKENS */
+  --color-text-primary: rgb(var(--text-primary-rgb)); /* primary headings and body copy */
+  --color-text-secondary: rgb(var(--text-secondary-rgb)); /* secondary descriptions and labels */
+  --color-text-muted: rgb(var(--text-muted-rgb)); /* captions, hints, placeholders */
+  --color-text-disabled: rgb(var(--text-disabled-rgb)); /* disabled text only */
+  --color-border-subtle: rgb(var(--border-subtle-rgb)); /* resting cards and hairlines */
+  --color-border-default: rgb(var(--border-default-rgb)); /* default form control borders */
+  --color-border-strong: rgb(var(--border-strong-rgb)); /* outline buttons, tooltips, popovers */
+  --color-on-fill: rgb(var(--white-rgb)); /* text and marks on filled dark controls */
+  --color-ink: rgb(var(--ink-rgb)); /* dark ink on light fills (Air buttons) */
+  --fill-edge: rgb(var(--white-rgb) / 0.15); /* 1px top/inner specular edge on solid buttons */
+  --fill-edge-strong: rgb(var(--white-rgb) / 0.2); /* stronger specular edge on bright Air fills */
 
-  /* RGB channels for alpha compositing: rgb(var(--fire-500-rgb) / 0.4).
-     Keep in sync with the hex steps above. */
-  --fire-500-rgb:170 0 0; /* @kind color */
-  --fire-400-rgb:221 51 51; /* @kind color */
-  --fire-glow-rgb:224 16 16; /* @kind color */
-  --water-500-rgb:0 136 224; /* @kind color */
-  --water-glow-rgb:0 191 255; /* @kind color */
-  --earth-500-rgb:39 174 52; /* @kind color */
-  --earth-glow-rgb:57 255 20; /* @kind color */
-  --air-500-rgb:230 191 0; /* @kind color */
-  --air-glow-rgb:255 215 0; /* @kind color */
-  --avatar-glow-rgb:0 255 255; /* @kind color */
-  --danger-500-rgb:var(--fire-500-rgb); /* @kind color */
-  --danger-glow-rgb:var(--fire-glow-rgb); /* @kind color */
-  --white-rgb:255 255 255; /* @kind color */
-  --black-rgb:0 0 0; /* @kind color */
-  --color-on-fill:#ffffff;
-  --color-ink:#0d0d0d;
-  --fill-edge:rgb(var(--white-rgb) / 0.15);
-  --fill-edge-strong:rgb(var(--white-rgb) / 0.2);
-
-  /* Fire used as TEXT: #ff4a4a — the darkest pure-red crimson clearing
-     WCAG 2.1 AA (>= 4.5:1) across all dark surface tiers (#0a0a0a–#252525,
-     including badge/alert tints). fire-500 (#aa0000) stays on fills,
-     borders, glows, and .light parchment text (6.9:1). */
-  --fire-text:#ff4a4a;
-  /* Links and hover text: #ff4a4a, matching --fire-text (flips to fire-500 on .light). */
-  --fire-link:#ff4a4a;
-  /* Companion text steps for the other elements, used by badges and alerts.
-     These flip to dark steps on parchment — see .light in surfaces.css. */
-  --water-text:#4db8ff;
-  --earth-text:#4cd964;
-  --air-text:#ffd700;
-  --avatar-text:#00ffff;
-  --danger-text:#ff4a4a;
-  --danger-link:#ff4a4a;
+  /* DEDICATED TEXT-SAFE ELEMENT VARIANTS (dark defaults; flipped in .light) */
+  --fire-text: rgb(var(--fire-text-rgb)); /* AA-safe red text across all 5 dark tiers */
+  --fire-link: var(--fire-text); /* AA-safe red link text (flips to fire-500 on .light) */
+  --water-text: var(--color-water-300); /* AA-safe blue text for dark badges & alerts */
+  --earth-text: var(--color-earth-300); /* AA-safe green text for dark badges & alerts */
+  --air-text: var(--color-air-400); /* AA-safe gold text for dark badges & alerts */
+  --avatar-text: var(--color-avatar-glow); /* hero-only cyan text accent */
+  --danger-text: var(--fire-text); /* AA-safe danger text aliased to fire-text */
+  --danger-link: var(--fire-text); /* AA-safe danger link aliased to fire-link */
 }
