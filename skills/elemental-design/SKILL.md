@@ -43,7 +43,7 @@ direct, imperative, systems-first, restrained-theatrical, zero-filler
 - avoid inconsistent spacing outside the baseline scale
 - avoid decorative motion without functional purpose
 - avoid ambiguous labels or inaccessible hit areas (<44px)
-- avoid using `fire-500` (`#aa0000`, `2.51:1` on dark) as dark-mode text, or mixing `.brush` inline inside an `Inter` heading
+- avoid using `fire-500` (`#aa0000`, `2.38:1` on dark `base`) as dark-mode text, or mixing `.brush` inline inside an `Inter` heading
 - avoid combining `.border-gradient`, `.edge-light`, and `[data-spotlight]` on one element (`::before` collision), applying `[data-spotlight]` to `.gradient-*` surfaces, or introducing icon packs or emojis
 
 ## Expected Behavior

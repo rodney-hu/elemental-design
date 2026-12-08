@@ -26,6 +26,16 @@
   --duration-slower: 1100ms; /* hero entrances */
   --duration-ambient: 6000ms; /* idle loops (edge light, drift) */
   --duration-exit-ratio: 0.7; /* exits run at 0.7x enter duration */
+  --dur-fire-burst: 560ms; /* fire click burst base duration */
+  --dur-water-burst: 900ms; /* water ripple and droplet burst duration */
+  --dur-earth-burst: 620ms; /* earth chunk burst duration */
+  --dur-air-burst: 900ms; /* air mote burst duration */
+  --dur-avatar-burst: 800ms; /* Elemental State ring burst duration */
+  --ease-fire: cubic-bezier(0.2, 0.9, 0.1, 1); /* sharp fire UI and burst curve */
+  --ease-water: cubic-bezier(0.37, 0, 0.63, 1); /* smooth sine water UI and burst curve */
+  --ease-earth: cubic-bezier(0.25, 1, 0.5, 1); /* heavy quart-out earth UI and burst curve */
+  --ease-earth-rise: cubic-bezier(0.5, 0, 0.75, 0); /* upward earth arc before gravity drop */
+  --ease-air: var(--ease-enter); /* expo-out air burst curve */
   /* Legacy motion aliases (used by reveal/bloom/tilt) */
   --motion-duration: var(--duration-slow); /* default scroll reveal duration */
   --motion-duration-fast: var(--duration-base); /* fast reveal & tilt recovery duration */
@@ -516,19 +526,19 @@ html:not(.vt-supported) [data-page] {
 }
 
 [data-halo-bloom="water"] {
-  --bloom-rgb: 0 136 224;
+  --bloom-rgb: var(--water-500-rgb);
 }
 
 [data-halo-bloom="earth"] {
-  --bloom-rgb: 39 174 52;
+  --bloom-rgb: var(--earth-500-rgb);
 }
 
 [data-halo-bloom="air"] {
-  --bloom-rgb: 230 191 0;
+  --bloom-rgb: var(--air-500-rgb);
 }
 
 [data-halo-bloom="avatar"] {
-  --bloom-rgb: 0 255 255;
+  --bloom-rgb: var(--avatar-glow-rgb);
 }
 
 /* ---- Parallax halo layers ---- */
@@ -606,7 +616,7 @@ html:not(.vt-supported) [data-page] {
   --motion-rise: 28px;
   --motion-stagger: 60ms;
   --ui-duration: 160ms;
-  --ui-ease: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --ui-ease: var(--ease-fire);
   --ui-lift: -1px;
   --ui-press: 0px;
   --ui-press-scale: 0.97;
@@ -615,24 +625,24 @@ html:not(.vt-supported) [data-page] {
 
 .element-water, .btn-water, .card-water {
   --motion-duration: 950ms;
-  --motion-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --motion-ease: var(--ease-water);
   --motion-rise: 44px;
   --motion-stagger: 120ms;
   --ui-duration: 420ms;
-  --ui-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --ui-ease: var(--ease-water);
   --ui-lift: -2px;
   --ui-press: 1px;
   --ui-press-scale: 0.99;
-  --element-idle: tide 7s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  --element-idle: tide 7s var(--ease-water) infinite;
 }
 
 .element-earth, .btn-earth, .card-earth {
   --motion-duration: 620ms;
-  --motion-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-ease: var(--ease-earth);
   --motion-rise: 14px;
   --motion-stagger: 70ms;
   --ui-duration: 260ms;
-  --ui-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --ui-ease: var(--ease-earth);
   --ui-lift: 0px;
   --ui-press: 2px;
   --ui-press-scale: 0.985;
@@ -649,7 +659,7 @@ html:not(.vt-supported) [data-page] {
   --ui-lift: -4px;
   --ui-press: -1px;
   --ui-press-scale: 0.97;
-  --element-idle: air-float 4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  --element-idle: air-float 4s var(--ease-water) infinite;
 }
 
 /* Idle signatures — opt in with .element-idle on a hero mark or featured surface. */

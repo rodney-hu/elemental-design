@@ -3,13 +3,15 @@
    2. A raw `#hex` literal appears in color/surface token CSS (colors must be authored once as `--*-rgb` triplets),
    3. A literal color (hex, rgb(), rgba()) is used directly in a property in `src/*.css`,
    4. Raw transition/animation durations or `ease` keywords appear outside `var()` in `src/elemental-components.css` or `src/index.css`,
-   5. Any component in `design-system/components/` uses literal colors, arbitrary Tailwind utilities, icon-pack imports, emojis, inline `.brush` spans, or static `::before` conflicts.
+   5. Any component in `design-system/components/` uses literal colors, arbitrary Tailwind utilities, icon-pack imports, emojis, inline `.brush` spans, or static `::before` conflicts,
+   6. `design-system/assets/motion.js` MOTION_TOKENS drift from CSS tokens in `motion.css` / `elemental-motion.css`, or BURST hardcodes raw curves,
+   7. Glow/shadow blur radii, glow alphas, halo alphas, or gradient stops exceed system ceilings.
    Runs before every build. */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+const root = process.env.ELEMENTAL_ROOT || fileURLToPath(new URL('..', import.meta.url));
 const cssIn = (dir) => readdirSync(join(root, dir)).filter((f) => f.endsWith('.css')).map((f) => join(root, dir, f));
 const walk = (dir, exts) => {
   const out = [];
@@ -120,8 +122,194 @@ for (const file of [...compJsx, ...walk(join(root, 'site/src'), ['.jsx'])]) {
   });
 }
 
+// 5. JS / CSS Motion Token Parity (motion.js MOTION_TOKENS <-> motion.css + elemental-motion.css)
+function resolveCssToken(map, name, depth = 0) {
+  if (depth > 8) return undefined;
+  const val = map.get(`:root { ${name} }`);
+  if (!val) return undefined;
+  const m = val.match(/^var\((--[a-zA-Z0-9-]+)\)$/);
+  return m ? resolveCssToken(map, m[1], depth + 1) : val;
+}
+
+const motionJsPath = join(root, 'design-system/assets/motion.js');
+if (!existsSync(motionJsPath)) {
+  problems.push('design-system/assets/motion.js not found');
+} else {
+  const mjs = readFileSync(motionJsPath, 'utf8');
+  const mtMatch = mjs.match(/var\s+MOTION_TOKENS\s*=\s*\{([\s\S]*?)\};/);
+  if (!mtMatch) {
+    problems.push('design-system/assets/motion.js: missing `MOTION_TOKENS` table');
+  } else {
+    const jsTokens = {};
+    for (const line of mtMatch[1].split('\n')) {
+      const m = line.match(/^\s*([a-zA-Z0-9_]+)\s*:\s*(.+?)\s*,?\s*$/);
+      if (!m) continue;
+      jsTokens[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+    }
+    const MOTION_PARITY = [
+      ['durFireBurst', '--dur-fire-burst', (v) => `${v}ms`],
+      ['durWaterBurst', '--dur-water-burst', (v) => `${v}ms`],
+      ['durEarthBurst', '--dur-earth-burst', (v) => `${v}ms`],
+      ['durAirBurst', '--dur-air-burst', (v) => `${v}ms`],
+      ['durAvatarBurst', '--dur-avatar-burst', (v) => `${v}ms`],
+      ['durInstant', '--duration-instant', (v) => `${v}ms`],
+      ['easeEnter', '--ease-enter', (v) => v],
+      ['easeFire', '--ease-fire', (v) => v],
+      ['easeWater', '--ease-water', (v) => v],
+      ['easeEarth', '--ease-earth', (v) => v],
+      ['easeEarthRise', '--ease-earth-rise', (v) => v],
+      ['easeAir', '--ease-air', (v) => v],
+    ];
+    for (const [jsKey, cssVar, fmt] of MOTION_PARITY) {
+      if (!(jsKey in jsTokens)) {
+        problems.push(`design-system/assets/motion.js: MOTION_TOKENS missing \`${jsKey}\``);
+        continue;
+      }
+      const expected = fmt(jsTokens[jsKey]).replace(/\s+/g, '');
+      const srcVal = resolveCssToken(src, cssVar)?.replace(/\s+/g, '');
+      const dsVal = resolveCssToken(ds, cssVar)?.replace(/\s+/g, '');
+      if (srcVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== src ${cssVar}=${srcVal}`);
+      if (dsVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== design-system ${cssVar}=${dsVal}`);
+    }
+  }
+  const burstSection = mjs.match(/var\s+BURST\s*=\s*\{([\s\S]*?)\n\s*\};/);
+  if (burstSection && /cubic-bezier\(/.test(burstSection[1])) {
+    problems.push('design-system/assets/motion.js: raw cubic-bezier() found in BURST; read from CSS vars / MOTION_TOKENS');
+  }
+}
+
+// 6. Numeric Glow & Gradient Caps across shipped CSS
+const CAPS = {
+  maxBlurPx: 70,
+  maxGlowSize: 2.4,
+  maxGlowStrength: 1.0,
+  maxCoreAlpha: 0.50,
+  maxAmbientAlpha: 0.28,
+  maxTextGlowAlpha: 0.70,
+  maxHaloAlpha: 0.26,
+  maxLinearStops: 4,
+  maxConicStops: 5,
+};
+
+function splitTopLevelCommas(str) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      parts.push(str.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(str.slice(start).trim());
+  return parts.filter(Boolean);
+}
+
+function extractBalancedCalls(text, fnName) {
+  const out = [];
+  const re = new RegExp(`\\b${fnName}\\(`, 'g');
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    let depth = 1;
+    let i = m.index + m[0].length;
+    while (i < text.length && depth > 0) {
+      if (text[i] === '(') depth++;
+      else if (text[i] === ')') depth--;
+      i++;
+    }
+    if (depth === 0) out.push(text.slice(m.index + m[0].length, i - 1));
+  }
+  return out;
+}
+
+const CAP_FILES = [
+  'src/elemental-preset.css',
+  'src/elemental-utilities.css',
+  'src/elemental-materials.css',
+  'src/elemental-components.css',
+  'src/elemental-motion.css',
+  'design-system/tokens/shadows.css',
+  'design-system/tokens/effects.css',
+  'design-system/tokens/materials.css',
+  'design-system/tokens/motion.css',
+];
+
+for (const rel of CAP_FILES) {
+  const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  // --glow-size / --glow-strength caps
+  for (const [, v] of css.matchAll(/--glow-size\s*:\s*(\d+(?:\.\d+)?)\s*;/g)) {
+    if (Number(v) > CAPS.maxGlowSize) problems.push(`${rel}: --glow-size ${v} exceeds ceiling ${CAPS.maxGlowSize}`);
+  }
+  for (const [, v] of css.matchAll(/--glow-strength\s*:\s*(\d+(?:\.\d+)?)\s*;/g)) {
+    if (Number(v) > CAPS.maxGlowStrength) problems.push(`${rel}: --glow-strength ${v} exceeds ceiling ${CAPS.maxGlowStrength}`);
+  }
+
+  // Declaration-level blur, glow alpha, and radial halo checks
+  for (const [, prop, val] of css.matchAll(/(?<=[{;\n])\s*([a-zA-Z_-]+)\s*:\s*([^;{}]+)/g)) {
+    if (/^(?:--shadow-(?:fire|water|earth|air|avatar|depth|popover)|--_glow(?:-hot)?|box-shadow)$/.test(prop)) {
+      if (prop === 'box-shadow' && val.includes('var(--elevation')) continue;
+      for (const [, px] of val.matchAll(/(?:0\s+0\s+|0\s+\d+px\s+)(?:calc\(\s*)?(\d+(?:\.\d+)?)px/g)) {
+        if (Number(px) > CAPS.maxBlurPx) problems.push(`${rel}: ${prop} blur radius ${px}px exceeds ceiling ${CAPS.maxBlurPx}px`);
+      }
+      const isGlowToken = /^--shadow-(?:fire|water|earth|air|avatar)$|^--_glow(?:-hot)?$/.test(prop);
+      if (isGlowToken) {
+        const layers = splitTopLevelCommas(val);
+        layers.forEach((layer, idx) => {
+          for (const [, a] of layer.matchAll(/\/\s*(?:calc\(\s*)?(0?\.\d+|\d+(?:\.\d+)?)/g)) {
+            const limit = idx === 0 ? CAPS.maxCoreAlpha : CAPS.maxAmbientAlpha;
+            if (Number(a) > limit) problems.push(`${rel}: ${prop} layer ${idx + 1} alpha ${a} exceeds ceiling ${limit}`);
+          }
+        });
+      } else if (prop === 'box-shadow') {
+        for (const layer of splitTopLevelCommas(val)) {
+          if (/\binset\b/.test(layer)) continue;
+          const blurMatch = layer.match(/(?:0\s+0\s+|0\s+\d+px\s+)(?:calc\(\s*)?(\d+(?:\.\d+)?)px/);
+          const blur = blurMatch ? Number(blurMatch[1]) : 0;
+          const limit = blur > 30 ? 0.30 : blur > 12 ? 0.55 : 0.60;
+          for (const [, a] of layer.matchAll(/\/\s*(?:calc\(\s*)?(0?\.\d+|\d+(?:\.\d+)?)/g)) {
+            if (Number(a) > limit) problems.push(`${rel}: box-shadow (blur ${blur}px) alpha ${a} exceeds ceiling ${limit}`);
+          }
+        }
+      }
+    }
+    if (prop === 'text-shadow') {
+      for (const [, px] of val.matchAll(/\b\d+px\s+\d+px\s+(\d+(?:\.\d+)?)px/g)) {
+        if (Number(px) > CAPS.maxBlurPx) problems.push(`${rel}: text-shadow blur ${px}px exceeds ceiling ${CAPS.maxBlurPx}px`);
+      }
+      for (const [, a] of val.matchAll(/\/\s*(?:calc\(\s*)?(0?\.\d+|\d+(?:\.\d+)?)/g)) {
+        if (Number(a) > CAPS.maxTextGlowAlpha) problems.push(`${rel}: text-shadow alpha ${a} exceeds ceiling ${CAPS.maxTextGlowAlpha}`);
+      }
+    }
+    if ((prop === 'background' || prop === 'background-image') && val.includes('radial-gradient')
+      && (val.includes('-rgb') || val.includes('--bloom')) && !val.includes('--spotlight-size')) {
+      for (const [, a] of val.matchAll(/\/\s*(?:calc\(\s*)?(0?\.\d+|\d+(?:\.\d+)?)/g)) {
+        if (Number(a) > CAPS.maxHaloAlpha) problems.push(`${rel}: radial halo alpha ${a} exceeds ceiling ${CAPS.maxHaloAlpha}`);
+      }
+    }
+    if (prop.includes('mask') || val.includes('data:image/svg+xml')) continue;
+    for (const args of extractBalancedCalls(val, 'linear-gradient')) {
+      const parts = splitTopLevelCommas(args);
+      const stops = /^(?:\d+deg|to\s)/.test(parts[0]) ? parts.length - 1 : parts.length;
+      if (stops > CAPS.maxLinearStops) problems.push(`${rel}: linear-gradient has ${stops} stops (max ${CAPS.maxLinearStops})`);
+    }
+    for (const args of extractBalancedCalls(val, 'radial-gradient')) {
+      const parts = splitTopLevelCommas(args);
+      const stops = /(?:circle|ellipse|\bat\b)/.test(parts[0]) ? parts.length - 1 : parts.length;
+      if (stops > CAPS.maxLinearStops) problems.push(`${rel}: radial-gradient has ${stops} stops (max ${CAPS.maxLinearStops})`);
+    }
+    for (const args of extractBalancedCalls(val, 'conic-gradient')) {
+      const parts = splitTopLevelCommas(args);
+      const stops = /^(?:from\s|\bat\b)/.test(parts[0]) ? parts.length - 1 : parts.length;
+      if (stops > CAPS.maxConicStops) problems.push(`${rel}: conic-gradient has ${stops} stops (max ${CAPS.maxConicStops})`);
+    }
+  }
+}
+
 if (problems.length) {
   console.error(`Token check: ${problems.length} problem(s)\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Tokens in sync (${[...src.keys()].filter((k) => ds.has(k)).length} shared properties), single-source RGB, zero raw motion/component violations.`);
+console.log(`Tokens in sync (${[...src.keys()].filter((k) => ds.has(k)).length} shared properties), single-source RGB, motion JS/CSS parity, glow/gradient caps, zero raw motion/component violations.`);

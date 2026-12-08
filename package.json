@@ -2,21 +2,43 @@
   "name": "elemental-design",
   "version": "1.0.0",
   "description": "Elemental Design: a dark-first elemental design system for Tailwind CSS v4",
+  "type": "module",
   "main": "src/index.css",
   "style": "src/index.css",
+  "bin": {
+    "elemental-check": "./scripts/elemental-check.mjs"
+  },
   "exports": {
     ".": "./src/index.css",
+    "./preset.css": "./src/elemental-preset.css",
     "./tokens.css": "./design-system/styles.css",
     "./motion.js": "./design-system/assets/motion.js",
-    "./design-md": "./DESIGN.md"
+    "./components": {
+      "types": "./design-system/components/index.d.ts",
+      "import": "./design-system/components/index.mjs",
+      "default": "./design-system/components/index.mjs"
+    },
+    "./design-md": "./DESIGN.md",
+    "./skill-md": "./skills/elemental-design/SKILL.md"
   },
+  "files": [
+    "src/",
+    "design-system/",
+    "skills/",
+    "scripts/elemental-check.mjs",
+    "DESIGN.md",
+    "decisions.md",
+    "README.md"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "node scripts/check-tokens.mjs && node scripts/check-design-md.mjs && node scripts/check-docs.mjs && vite build",
     "preview": "vite preview",
     "build:ds": "node scripts/build-ds-bundle.mjs",
+    "check": "node scripts/check-tokens.mjs && node scripts/check-design-md.mjs && node scripts/check-docs.mjs && node scripts/test-guards.mjs",
     "check:design-md": "node scripts/check-design-md.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
+    "test:guards": "node scripts/test-guards.mjs",
     "sync:brand": "node scripts/sync-brand.mjs"
   },
   "keywords": [
@@ -29,17 +51,19 @@
   ],
   "author": "Rodney Hu",
   "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.2",
     "axe-core": "^4.10.2",
     "playwright": "^1.56.1",
-    "tailwindcss": "^4.0.0",
-    "vite": "^8.3.4"
-  },
-  "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.4",
+    "tailwindcss": "^4.0.0",
+    "vite": "^8.3.4"
   }
 }

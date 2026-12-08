@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+const root = process.env.ELEMENTAL_ROOT || fileURLToPath(new URL('..', import.meta.url));
 const targetPath = process.argv[2] ? process.argv[2] : join(root, 'DESIGN.md');
 const problems = [];
 

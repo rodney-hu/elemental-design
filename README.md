@@ -12,26 +12,35 @@ A dark-first design system for web apps, landing pages and SaaS tools, themed on
 - **Motion.** Scroll reveals, staggered entrances, page transitions and small touches like button sheens and click bursts.
 - **24 React components** across six groups. Every one takes its color the same way: `element="water"`, or a status name like `element="success"` or `element="danger"`.
 
-## Use it in your project
+## Install and use in your project
 
-Add two imports to your main stylesheet:
+Install a versioned release tag (never pin a moving branch):
+
+```bash
+npm install github:rodney-hu/elemental-design#v1.0.0
+```
+
+Import the stylesheet in your main CSS:
 
 ```css
 @import "tailwindcss";
-@import "./path/to/elemental-design/src/index.css";
+@import "elemental-design";
 ```
 
-Vite, webpack and Next.js load the brush font automatically. With the Tailwind CLI, copy `src/fonts/` next to your compiled CSS as `fonts/`.
+Import React primitives from `elemental-design/components` and, optionally, the scroll and pointer runtime:
 
-### Motion (optional)
-
-The scroll and pointer effects need a small script. Load it in `<head>`:
-
-```html
-<script src="./path/to/elemental-design/design-system/assets/motion.js"></script>
+```js
+import { Button, Card, Badge } from "elemental-design/components";
+import "elemental-design/motion.js";
 ```
 
-Turn effects on per element with data attributes such as `data-reveal`, `data-stagger`, `data-tilt` and `data-spotlight`. Without the script, nothing is hidden.
+Non-Tailwind projects can import plain CSS tokens via `import "elemental-design/tokens.css";`. Turn motion effects on per element with `data-reveal`, `data-stagger`, `data-tilt`, and `data-spotlight`. Without `motion.js`, nothing is hidden.
+
+Validate your consuming app's source tree against Elemental Design rules at any time:
+
+```bash
+npx elemental-check ./src
+```
 
 ## Run the site
 
@@ -39,15 +48,17 @@ The site shows every part of the system. It is a Vite + React app.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # builds into dist/
-npm run preview    # serves dist/ at http://localhost:4173
-npm run build:ds   # rebuilds the bundle the component preview cards use
-npm run check:a11y # accessibility scan of every page (run after build)
-npm run sync:brand # copy web-ready brand files from ../../05 Brand assets into site/src/brand (commit the result)
+npm run dev         # http://localhost:5173
+npm run build       # builds into dist/
+npm run preview     # serves dist/ at http://localhost:4173
+npm run build:ds    # rebuilds _ds_bundle.js + components/index.mjs
+npm run test:guards # runs negative tests across all guards & consumer CLI
+npm run check       # runs all static guards + negative test suite
+npm run check:a11y  # accessibility scan of every page (run after build)
+npm run sync:brand  # copy web-ready brand files from ../../05 Brand assets into site/src/brand (commit the result)
 ```
 
-`npm run build` first validates single-source RGB token authoring and `src/` ↔ `design-system/tokens/` sync (`check-tokens`), `DESIGN.md` ↔ `skills/elemental-design/SKILL.md` parity, surface separation, and WCAG AA contrast (`check-design-md`), plus prop/README doc rules (`check-docs`), and stops on any failure. GitHub Actions runs the build and accessibility scan on every push and pull request.
+`npm run build` first validates single-source RGB token authoring, `src/` ↔ `design-system/tokens/` sync, JS/CSS motion parity, and glow/gradient ceilings (`check-tokens`), `DESIGN.md` ↔ [`skills/elemental-design/SKILL.md`](skills/elemental-design/SKILL.md) parity, surface separation, and WCAG AA contrast (`check-design-md`), plus prop docs, [`decisions.md`](decisions.md), and hex-free README rules (`check-docs`). GitHub Actions runs `npm run test:guards`, `npm run build`, bundle freshness, and `npm run check:a11y` on every push and pull request.
 
 | Page | What it shows |
 | --- | --- |
@@ -63,13 +74,14 @@ The site deploys to Vercel with `npm run build`.
 
 | Path | What it is |
 | --- | --- |
-| `DESIGN.md` | Single source of truth for Stitch YAML tokens, provenance, and system rules. |
-| `decisions.md` | Newest-first architectural decision log and superseded patterns. |
-| `skills/elemental-design/SKILL.md` | Universal Agent Skill (`awesome-design-skills` / TypeUI format) synced to `DESIGN.md`. |
-| `src/` | The Tailwind v4 stylesheets. `index.css` is the one file to import. |
+| [`DESIGN.md`](DESIGN.md) | Single source of truth for Stitch YAML tokens, provenance, and system rules. |
+| [`decisions.md`](decisions.md) | Newest-first architectural decision log and superseded patterns. |
+| [`skills/elemental-design/SKILL.md`](skills/elemental-design/SKILL.md) | Universal Agent Skill (`awesome-design-skills` / TypeUI format) synced to `DESIGN.md`. |
+| `src/` | The Tailwind v4 stylesheets. `index.css` is the exported `.` entry. |
 | `src/fonts/` | The vendored `Cinzel` and `Elemental Brush` fonts and their licences. |
 | `site/` | The React site. |
-| `design-system/` | React components, plain-CSS tokens, guideline pages and `motion.js`. |
+| `design-system/` | React components (`./components` ESM + `.d.ts`), plain-CSS tokens, guidelines, and `motion.js`. |
+| `scripts/` | Build guards, consumer CLI (`elemental-check`), negative test suite (`test-guards`), and a11y runner. |
 
 ## Components
 
@@ -91,7 +103,7 @@ All colors are authored once as space-separated RGB channel triplets (`--fire-50
 When you change a color triplet:
 
 1. Update the `--*-rgb` channel in `src/elemental-preset.css` (or `.light` in `src/index.css`) and mirror it in `design-system/tokens/`.
-2. Update the matching hex in [`DESIGN.md`](DESIGN.md) and [`skills/elemental-design/SKILL.md`](skills/elemental-design/SKILL.md), then run `npm run build` to verify parity and WCAG AA contrast.
+2. Update the matching hex in [`DESIGN.md`](DESIGN.md) and [`skills/elemental-design/SKILL.md`](skills/elemental-design/SKILL.md), then run `npm run check` and `npm run build` to verify parity and WCAG AA contrast.
 
 ## Good to know
 

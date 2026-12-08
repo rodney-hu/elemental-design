@@ -15,10 +15,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Token drift and missing prop docs fail the build.
+      # Negative-test all guards, verify token/DESIGN.md/doc parity, and build.
+      - run: npm run test:guards
       - run: npm run build
       - run: npm run build:ds
-      - name: Preview bundle is up to date
-        run: git diff --exit-code -- design-system/_ds_bundle.js
+      - name: Preview & ESM component bundles are up to date
+        run: git diff --exit-code -- design-system/_ds_bundle.js design-system/components/index.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run check:a11y

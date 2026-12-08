@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+/* Elemental Design Consumer Guard CLI
+   Scans a consuming project's source tree (`npx elemental-check ./src`) for
+   token drift, literal colors, arbitrary Tailwind values, raw motion literals,
+   disallowed icon/emoji usage, inline .brush spans, and ::before conflicts.
+   Zero external dependencies. Scoped escape hatch:
+     // elemental-check-allow: <rule> (<reason>)
+*/
+import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+if (args.includes('--help') || args.includes('-h')) {
+  console.log('Usage: elemental-check [targetDir]\nScans consumer source files (default: ./src) against Elemental Design rules.');
+  process.exit(0);
+}
+
+const pkgRoot = fileURLToPath(new URL('..', import.meta.url));
+const targetDir = resolve(process.cwd(), args[0] || 'src');
+if (!existsSync(targetDir) || !statSync(targetDir).isDirectory()) {
+  console.error(`elemental-check: target directory not found: ${targetDir}`);
+  process.exit(1);
+}
+
+const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.next', 'build', 'coverage']);
+function walk(dir, exts) {
+  const out = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (!SKIP_DIRS.has(e.name)) out.push(...walk(p, exts));
+    } else if (exts.some((ext) => e.name.endsWith(ext))) {
+      out.push(p);
+    }
+  }
+  return out;
+}
+
+function collectDeclaredVars(files) {
+  const set = new Set();
+  for (const f of files) {
+    const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, name] of css.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)) set.add(name);
+  }
+  return set;
+}
+
+// Known tokens from Elemental Design package + any consumer-declared tokens
+const elementalTokens = collectDeclaredVars(
+  readdirSync(join(pkgRoot, 'design-system/tokens')).filter((f) => f.endsWith('.css')).map((f) => join(pkgRoot, 'design-system/tokens', f))
+);
+const sourceFiles = walk(targetDir, ['.css', '.js', '.jsx', '.ts', '.tsx']);
+const consumerCssFiles = sourceFiles.filter((f) => f.endsWith('.css'));
+const consumerDeclared = collectDeclaredVars(consumerCssFiles);
+const knownTokens = new Set([...elementalTokens, ...consumerDeclared]);
+
+const ELEMENTAL_PREFIX_RE = /^--(?:color|space|radius|duration|dur|ease|text|font|shadow|surface|fire|water|earth|air|avatar|danger|leading|tracking|weight|gutter|max-width|glow|elevation|glass|grain|edge-light|spotlight|fill|ui|motion|travel|choreo|field)-/;
+
+function parseAllow(line) {
+  if (!line) return new Set();
+  const m = line.match(/elemental-check-allow:\s*([a-z0-9,-]+)\s*\([^)]+\)/);
+  return m ? new Set(m[1].split(',').map((s) => s.trim())) : new Set();
+}
+
+function isAllowed(rawLines, idx, rule) {
+  return parseAllow(rawLines[idx]).has(rule) || parseAllow(rawLines[idx - 1]).has(rule);
+}
+
+const problems = [];
+function report(rel, ln, rule, msg, rawLines) {
+  if (isAllowed(rawLines, ln - 1, rule)) return;
+  problems.push(`${rel}:${ln} [${rule}]: ${msg}`);
+}
+
+for (const file of sourceFiles) {
+  const rel = relative(process.cwd(), file);
+  const raw = readFileSync(file, 'utf8');
+  const rawLines = raw.split('\n');
+  const isCss = file.endsWith('.css');
+
+  if (isCss) {
+    // Strip CSS block comments preserving line numbers
+    const stripped = raw.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
+    const lines = stripped.split('\n');
+    lines.forEach((line, i) => {
+      const ln = i + 1;
+      for (const [, prop, val] of line.matchAll(/(?:^|[;{])\s*([a-zA-Z_-]+)\s*:\s*([^;{}]+)/g)) {
+        if (prop.startsWith('--') || prop.includes('mask')) continue;
+        if (/#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/.test(val)) {
+          report(rel, ln, 'no-hex', `literal hex color in \`${prop}\``, rawLines);
+        }
+        if (/rgba?\((?!\s*var\()[^)]*\)/.test(val)) {
+          report(rel, ln, 'no-rgba', `literal rgb/rgba color in \`${prop}\``, rawLines);
+        }
+        if (/^(?:transition|animation)$/.test(prop)) {
+          const cleaned = val.replace(/var\([^)]*\)/g, '');
+          if (/\b0?\.\d+s\b|\b\d+ms\b|\bease(?:-in|-out|-in-out)?\b/.test(cleaned)) {
+            report(rel, ln, 'no-raw-motion', `raw motion literal in \`${prop}\``, rawLines);
+          }
+        }
+        for (const [, tok] of val.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*[,)]/g)) {
+          if (ELEMENTAL_PREFIX_RE.test(tok) && !knownTokens.has(tok)) {
+            report(rel, ln, 'known-token', `unknown Elemental token \`${tok}\``, rawLines);
+          }
+        }
+      }
+    });
+  } else {
+    // Strip JS/JSX block + single-line comments preserving line numbers
+    const stripped = raw
+      .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
+      .replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+    const lines = stripped.split('\n');
+    lines.forEach((line, i) => {
+      const ln = i + 1;
+      if (!/\b(?:href|to|id)\s*=/.test(line) && /(?:^|[\s:'"`(,])#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/.test(line)) {
+        report(rel, ln, 'no-hex', 'hand-typed hex color literal', rawLines);
+      }
+      if (/rgba?\((?!\s*var\()[^)]*\)/.test(line)) {
+        report(rel, ln, 'no-rgba', 'hand-typed rgb/rgba literal', rawLines);
+      }
+      if (/\b(?:bg|text|border|p|px|py|m|mx|my|w|h|gap|rounded|shadow)-\[[^\]]+\]/.test(line) || /\b(?:white|black)\/\d+/.test(line)) {
+        report(rel, ln, 'no-arbitrary', 'arbitrary Tailwind value or white/black opacity literal', rawLines);
+      }
+      for (const [, tok] of line.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*[,)]/g)) {
+        if (ELEMENTAL_PREFIX_RE.test(tok) && !knownTokens.has(tok)) {
+          report(rel, ln, 'known-token', `unknown Elemental token \`${tok}\``, rawLines);
+        }
+      }
+      if (/from\s+['"](?:lucide-react|react-icons|@heroicons|@fortawesome|react-feather)/.test(line)) {
+        report(rel, ln, 'no-icons-emoji', 'external icon library import is disallowed', rawLines);
+      }
+      if (/\p{Extended_Pictographic}/u.test(line)) {
+        report(rel, ln, 'no-icons-emoji', 'emoji glyph in UI source is disallowed', rawLines);
+      }
+      if (/<span\b[^>]*\bclassName\s*=\s*["'][^"']*\bbrush\b/.test(line)) {
+        report(rel, ln, 'no-inline-brush', 'inline <span className="...brush..."> breaks standalone .brush rule', rawLines);
+      }
+      const staticCls = line.match(/className\s*=\s*["']([^"']+)["']/);
+      if (staticCls) {
+        const tokens = new Set(staticCls[1].split(/\s+/));
+        const beforeMix = ['border-gradient', 'edge-light'].filter((k) => tokens.has(k));
+        if (beforeMix.length > 1 || (beforeMix.length >= 1 && /\bdata-spotlight\b/.test(line) && !/\?/.test(line))) {
+          report(rel, ln, 'no-before-conflict', 'combines ::before pseudo-element materials on one element', rawLines);
+        }
+      }
+    });
+  }
+}
+
+if (problems.length) {
+  console.error(`elemental-check: ${problems.length} problem(s) in ${relative(process.cwd(), targetDir) || '.'}\n  ${problems.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`elemental-check: ${sourceFiles.length} file(s) scanned in ${relative(process.cwd(), targetDir) || '.'}, 0 violations.`);

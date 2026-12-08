@@ -52,10 +52,11 @@ export default function LandingBlocksScreen() {
           <p>One CSS file unlocks the entire elemental system.</p>
         </div>
         <Card style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }} data-reveal>
-          <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Add this import to your project's main stylesheet:</p>
-          <CodeBlock>{'@import "tailwindcss";\n@import "./path/to/elemental-design/src/index.css";'}</CodeBlock>
-          <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>For reveal, tilt, spotlight, edge light, click bursts and page transitions, also load the motion runtime:</p>
-          <CodeBlock>{'<script src="./path/to/elemental-design/design-system/assets/motion.js"></script>'}</CodeBlock>
+          <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Install the tagged release and import the Tailwind v4 preset:</p>
+          <CodeBlock>{'npm install github:rodney-hu/elemental-design#v1.0.0'}</CodeBlock>
+          <CodeBlock>{'@import "tailwindcss";\n@import "elemental-design";'}</CodeBlock>
+          <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Import the 24 React primitives and optional motion runtime directly from package exports:</p>
+          <CodeBlock>{'import { Button, Card, Badge } from "elemental-design/components";\nimport "elemental-design/motion.js";'}</CodeBlock>
         </Card>
       </section>
     </main>

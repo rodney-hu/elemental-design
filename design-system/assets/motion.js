@@ -191,8 +191,34 @@
      fall under gravity · .btn-air motes spiral out · .btn-avatar cyan ring.
      .btn-danger uses the fire embers.
      Opt out per button with data-burst="off". */
+  /* Canonical JS motion fallback constants: kept in 1:1 parity with tokens/motion.css by check-tokens.mjs. */
+  var MOTION_TOKENS = {
+    durFireBurst: 560,
+    durWaterBurst: 900,
+    durEarthBurst: 620,
+    durAirBurst: 900,
+    durAvatarBurst: 800,
+    durInstant: 120,
+    easeEnter: 'cubic-bezier(0.16,1,0.3,1)',
+    easeFire: 'cubic-bezier(0.2,0.9,0.1,1)',
+    easeWater: 'cubic-bezier(0.37,0,0.63,1)',
+    easeEarth: 'cubic-bezier(0.25,1,0.5,1)',
+    easeEarthRise: 'cubic-bezier(0.5,0,0.75,0)',
+    easeAir: 'cubic-bezier(0.16,1,0.3,1)'
+  };
   var layer = null;
   function rgbVar(name) { return getComputedStyle(root).getPropertyValue(name).trim() || '224 16 16'; }
+  function cssStr(name, fallback) {
+    var v = getComputedStyle(root).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+  function cssMs(name, fallback) {
+    var v = getComputedStyle(root).getPropertyValue(name).trim();
+    if (!v) return fallback;
+    if (v.endsWith('ms')) return parseFloat(v) || fallback;
+    if (v.endsWith('s')) return (parseFloat(v) * 1000) || fallback;
+    return parseFloat(v) || fallback;
+  }
   function dot(x, y, size, color, glow) {
     if (!layer) { layer = document.createElement('div'); layer.className = 'em-burst-layer'; document.body.appendChild(layer); }
     var d = document.createElement('i');
@@ -208,6 +234,8 @@
   var BURST = {
     fire: function (x, y) {
       var core = rgbVar('--fire-glow-rgb'), warm = rgbVar('--fire-400-rgb');
+      var base = cssMs('--dur-fire-burst', MOTION_TOKENS.durFireBurst);
+      var ease = cssStr('--ease-fire', MOTION_TOKENS.easeFire);
       for (var i = 0; i < 12; i++) {
         var ang = R(-160, -20) * Math.PI / 180, dist = R(18, 46), dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
         var col = 'rgb(' + (i % 3 ? warm : core) + ')';
@@ -215,35 +243,42 @@
           { transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 1 },
           { transform: 'translate(' + (x + dx) + 'px,' + (y + dy) + 'px) scale(.9)', opacity: 1, offset: .35 },
           { transform: 'translate(' + (x + dx * 1.3 + R(-8, 8)) + 'px,' + (y + dy - R(24, 48)) + 'px) scale(.2)', opacity: 0 }
-        ], R(560, 820), 'cubic-bezier(0.2,0.9,0.1,1)');
+        ], R(base, Math.round(base * 1.46)), ease);
       }
     },
     water: function (x, y) {
       var c = rgbVar('--water-glow-rgb');
+      var base = cssMs('--dur-water-burst', MOTION_TOKENS.durWaterBurst);
+      var ease = cssStr('--ease-water', MOTION_TOKENS.easeWater);
       var ring = dot(x, y, 10, 'transparent', 0); ring.style.border = '1.5px solid rgb(' + c + ')'; ring.style.boxShadow = '0 0 10px rgb(' + c + ' / .6)';
-      fly(ring, [{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.4)', opacity: .9 }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(7)', opacity: 0 }], 900, 'cubic-bezier(0.37,0,0.63,1)');
+      fly(ring, [{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.4)', opacity: .9 }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(7)', opacity: 0 }], base, ease);
       for (var i = 0; i < 9; i++) {
         var ang = (i / 9) * Math.PI * 2 + R(-.2, .2), dist = R(26, 42);
         fly(dot(x, y, R(3, 5), 'rgb(' + c + ')', 6), [
           { transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 1 },
           { transform: 'translate(' + (x + Math.cos(ang) * dist) + 'px,' + (y + Math.sin(ang) * dist + 14) + 'px) scale(.3)', opacity: 0 }
-        ], R(760, 980), 'cubic-bezier(0.37,0,0.63,1)', 60);
+        ], R(Math.round(base * 0.84), Math.round(base * 1.09)), ease, Math.round(cssMs('--duration-instant', MOTION_TOKENS.durInstant) * 0.5));
       }
     },
     earth: function (x, y) {
       var c = rgbVar('--earth-500-rgb'), g = rgbVar('--earth-glow-rgb');
+      var base = cssMs('--dur-earth-burst', MOTION_TOKENS.durEarthBurst);
+      var ease = cssStr('--ease-earth', MOTION_TOKENS.easeEarth);
+      var easeRise = cssStr('--ease-earth-rise', MOTION_TOKENS.easeEarthRise);
       for (var i = 0; i < 8; i++) {
         var dx = R(-38, 38), up = R(16, 34), s = R(3.5, 6.5), rot = R(-200, 200);
         var d = dot(x, y, s, 'rgb(' + (i % 3 ? c : g) + ')', 3); d.style.borderRadius = '1px';
         fly(d, [
           { transform: 'translate(' + x + 'px,' + y + 'px) rotate(0deg)', opacity: 1 },
-          { transform: 'translate(' + (x + dx * .55) + 'px,' + (y - up) + 'px) rotate(' + rot * .5 + 'deg)', opacity: 1, offset: .32, easing: 'cubic-bezier(0.5,0,0.75,0)' },
+          { transform: 'translate(' + (x + dx * .55) + 'px,' + (y - up) + 'px) rotate(' + rot * .5 + 'deg)', opacity: 1, offset: .32, easing: easeRise },
           { transform: 'translate(' + (x + dx) + 'px,' + (y + R(30, 50)) + 'px) rotate(' + rot + 'deg)', opacity: 0 }
-        ], R(620, 760), 'cubic-bezier(0.25,1,0.5,1)');
+        ], R(base, Math.round(base * 1.23)), ease);
       }
     },
     air: function (x, y) {
       var c = rgbVar('--air-glow-rgb');
+      var base = cssMs('--dur-air-burst', MOTION_TOKENS.durAirBurst);
+      var ease = cssStr('--ease-air', MOTION_TOKENS.easeAir);
       for (var i = 0; i < 10; i++) {
         var a0 = (i / 10) * 360, sweep = R(80, 140), r = R(28, 46), s = R(2.5, 4.5);
         var frames = [];
@@ -251,14 +286,17 @@
           var t = k / 6, ang = (a0 + sweep * t) * Math.PI / 180, rr = r * t;
           frames.push({ transform: 'translate(' + (x + Math.cos(ang) * rr) + 'px,' + (y + Math.sin(ang) * rr - 10 * t) + 'px) scale(' + (1 - t * .7) + ')', opacity: k === 6 ? 0 : 1 });
         }
-        fly(dot(x, y, s, 'rgb(' + c + ')', 6), frames, R(820, 1000), 'cubic-bezier(0.16,1,0.3,1)');
+        fly(dot(x, y, s, 'rgb(' + c + ')', 6), frames, R(Math.round(base * 0.91), Math.round(base * 1.11)), ease);
       }
     },
     avatar: function (x, y) {
       var c = rgbVar('--avatar-glow-rgb');
-      [0, 120].forEach(function (delay) {
+      var base = cssMs('--dur-avatar-burst', MOTION_TOKENS.durAvatarBurst);
+      var delayStep = cssMs('--duration-instant', MOTION_TOKENS.durInstant);
+      var ease = cssStr('--ease-enter', MOTION_TOKENS.easeEnter);
+      [0, delayStep].forEach(function (delay) {
         var ring = dot(x, y, 12, 'transparent', 0); ring.style.border = '1.5px solid rgb(' + c + ')'; ring.style.boxShadow = '0 0 14px rgb(' + c + ' / .7)';
-        fly(ring, [{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.3)', opacity: 1 }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(6)', opacity: 0 }], 800, 'cubic-bezier(0.16,1,0.3,1)', delay);
+        fly(ring, [{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.3)', opacity: 1 }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(6)', opacity: 0 }], base, ease, delay);
       });
     }
   };
@@ -281,5 +319,5 @@
     return document.startViewTransition(run).finished.catch(function () {});
   }
 
-  window.ElementalMotion = { scan: scan, transition: transition, burst: function (kind, x, y) { (BURST[kind] || BURST.fire)(x, y); } };
+  window.ElementalMotion = { TOKENS: MOTION_TOKENS, scan: scan, transition: transition, burst: function (kind, x, y) { (BURST[kind] || BURST.fire)(x, y); } };
 })();

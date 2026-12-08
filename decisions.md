@@ -2,6 +2,12 @@
 
 Newest-first record of design system decisions. Superseded entries stay in place with their reasoning so future audits do not re-introduce old trade-offs.
 
+## 2026-12-08 — Motion JS/CSS parity, numeric glow caps, consumer CLI, negative tests & v1.0.0 packaging (P2)
+- **Decision:** Extract all burst durations and curves in `design-system/assets/motion.js` into a canonical `MOTION_TOKENS` table backed by runtime CSS custom properties in `motion.css`; replace inline `[data-halo-bloom]` RGBs with `var(--*-500-rgb)`; enforce numeric glow/gradient ceilings (`<= 70px` base blur, `<= 2.4` `--glow-size`, `<= 1.0` `--glow-strength`, bounded core/ambient/text/halo alphas, `<= 4` linear/radial stops, `<= 5` conic stops); ship `npx elemental-check` CLI + `scripts/test-guards.mjs` negative tests; publish `elemental-design/components` ESM + `.d.ts` exports and tag `v1.0.0`.
+- **Why:** Prevents silent JS/CSS motion drift, glow inflation, and unguarded consumer overrides, and removes relative-path / branch-pinned installation fragility.
+- **Supersedes:** Inline timing literals in `motion.js` `BURST`, inline `[data-halo-bloom]` RGB values, and relative-path install docs pinned to `main`.
+- **Enforced by:** `scripts/check-tokens.mjs`, `scripts/elemental-check.mjs`, `scripts/test-guards.mjs` (`npm run test:guards` in CI).
+
 ## 2026-12-08 — Single-source RGB triplets & stepped 5-tier surfaces (P1)
 - **Decision:** Author every color once as a space-separated `--<name>-rgb` channel triplet in `:root`, derive all `--color-*`, `-text`, and translucent surface tokens (`rgb(var(--*-rgb))`), widen dark surfaces to `#060606 -> #141414 -> #1e1e1e -> #272727 -> #2f2f2f` (`>= 1.10:1` adjacent steps), and step all 5 `.light` parchment tiers (`#e4dcd2 -> #eee8e0 -> #f6f2ec -> #fbf9f6 -> #ffffff`, `>= 1.05:1`) with rebalanced light text/borders.
 - **Why:** Dual hex + RGB authoring risks silent drift and breaks Tailwind opacity compositing; the prior dark `void -> base` step (`1.02:1`) and collapsed light tiers (`#ffffff` on `raised`/`elevated`/`overlay`) flattened elevation cues. Because CSS `var()` resolves on the declaring selector, `.light` re-declares both overridden `--*-rgb` triplets and derived `--color-*`/`--surface-*` tokens.

@@ -13,6 +13,11 @@
   --duration-slower:1100ms; /* @kind other · hero entrances */
   --duration-ambient:6000ms; /* @kind other · idle loops (edge light, drift) */
   --duration-exit-ratio:0.7; /* @kind other · exits run at 0.7x enter duration */
+  --dur-fire-burst:560ms; /* @kind other · fire click burst base duration */
+  --dur-water-burst:900ms; /* @kind other · water ripple and droplet burst duration */
+  --dur-earth-burst:620ms; /* @kind other · earth chunk burst duration */
+  --dur-air-burst:900ms; /* @kind other · air mote burst duration */
+  --dur-avatar-burst:800ms; /* @kind other · Elemental State ring burst duration */
 
   /* EASING FAMILY */
   --ease-enter:cubic-bezier(0.16,1,0.3,1); /* @kind other · expo-out for arriving UI */
@@ -20,6 +25,11 @@
   --ease-standard:cubic-bezier(0.65,0,0.35,1); /* @kind other · in-out for on-screen moves */
   --ease-spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1); /* @kind other · overshoot and settle */
   --ease-out-expo:var(--ease-enter); /* @kind other · legacy alias for --ease-enter */
+  --ease-fire:cubic-bezier(0.2,0.9,0.1,1); /* @kind other · sharp fire UI and burst curve */
+  --ease-water:cubic-bezier(0.37,0,0.63,1); /* @kind other · smooth sine water UI and burst curve */
+  --ease-earth:cubic-bezier(0.25,1,0.5,1); /* @kind other · heavy quart-out earth UI and burst curve */
+  --ease-earth-rise:cubic-bezier(0.5,0,0.75,0); /* @kind other · upward earth arc before gravity drop */
+  --ease-air:var(--ease-enter); /* @kind other · expo-out air burst curve */
 
   /* Legacy motion aliases (used by reveal/bloom/tilt) */
   --motion-duration:var(--duration-slow); /* @kind other · default scroll reveal duration */
@@ -67,10 +77,10 @@
    spread both ride it, so a section ignites as it arrives. */
 [data-halo-bloom]{position:relative;isolation:isolate}
 [data-halo-bloom]::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;z-index:-1;pointer-events:none;opacity:var(--bloom);transform:scale(calc(0.86 + var(--bloom) * 0.14));transition:opacity 120ms linear,transform 240ms var(--motion-ease);background:radial-gradient(circle at 50% 0%,rgb(var(--bloom-rgb,var(--fire-500-rgb)) / calc(0.26 * var(--bloom))) 0%,transparent 70%)}
-[data-halo-bloom="water"]{--bloom-rgb:0 136 224 /* @kind color */}
-[data-halo-bloom="earth"]{--bloom-rgb:39 174 52 /* @kind color */}
-[data-halo-bloom="air"]{--bloom-rgb:230 191 0 /* @kind color */}
-[data-halo-bloom="avatar"]{--bloom-rgb:0 255 255 /* @kind color */}
+[data-halo-bloom="water"]{--bloom-rgb:var(--water-500-rgb)}
+[data-halo-bloom="earth"]{--bloom-rgb:var(--earth-500-rgb)}
+[data-halo-bloom="air"]{--bloom-rgb:var(--air-500-rgb)}
+[data-halo-bloom="avatar"]{--bloom-rgb:var(--avatar-glow-rgb)}
 
 /* ---- Parallax halo layers ---- */
 [data-parallax]{transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));will-change:transform}
@@ -99,10 +109,10 @@
    Water — slow, continuous sine flow. Long travel, never stops abruptly.
    Earth — heavy. Short travel, decisive settle, presses sink deep, never floats.
    Air   — light, springy. Longest travel, overshoots and hangs. */
-.element-fire,.btn-fire,.card-fire,.element-danger,.btn-danger,.card-danger{--motion-duration:560ms /* @kind other */;--motion-ease:var(--ease-enter) /* @kind other */;--motion-rise:28px;--motion-stagger:60ms /* @kind other */;--ui-duration:160ms /* @kind other */;--ui-ease:cubic-bezier(0.2,0.9,0.1,1) /* @kind other */;--ui-lift:-1px;--ui-press:0px;--ui-press-scale:0.97 /* @kind other */;--element-idle:ember-flicker 2.4s steps(1,end) infinite /* @kind other */}
-.element-water,.btn-water,.card-water{--motion-duration:950ms /* @kind other */;--motion-ease:cubic-bezier(0.37,0,0.63,1) /* @kind other */;--motion-rise:44px;--motion-stagger:120ms /* @kind other */;--ui-duration:420ms /* @kind other */;--ui-ease:cubic-bezier(0.37,0,0.63,1) /* @kind other */;--ui-lift:-2px;--ui-press:1px;--ui-press-scale:0.99 /* @kind other */;--element-idle:tide 7s cubic-bezier(0.37,0,0.63,1) infinite /* @kind other */}
-.element-earth,.btn-earth,.card-earth{--motion-duration:620ms /* @kind other */;--motion-ease:cubic-bezier(0.25,1,0.5,1) /* @kind other */;--motion-rise:14px;--motion-stagger:70ms /* @kind other */;--ui-duration:260ms /* @kind other */;--ui-ease:cubic-bezier(0.25,1,0.5,1) /* @kind other */;--ui-lift:0px;--ui-press:2px;--ui-press-scale:0.985 /* @kind other */;--element-idle:none /* @kind other */}
-.element-air,.btn-air,.card-air{--motion-duration:900ms /* @kind other */;--motion-ease:var(--ease-spring) /* @kind other */;--motion-rise:56px;--motion-stagger:100ms /* @kind other */;--ui-duration:480ms /* @kind other */;--ui-ease:var(--ease-spring) /* @kind other */;--ui-lift:-4px;--ui-press:-1px;--ui-press-scale:0.97 /* @kind other */;--element-idle:air-float 4s cubic-bezier(0.37,0,0.63,1) infinite /* @kind other */}
+.element-fire,.btn-fire,.card-fire,.element-danger,.btn-danger,.card-danger{--motion-duration:560ms /* @kind other */;--motion-ease:var(--ease-enter) /* @kind other */;--motion-rise:28px;--motion-stagger:60ms /* @kind other */;--ui-duration:160ms /* @kind other */;--ui-ease:var(--ease-fire) /* @kind other */;--ui-lift:-1px;--ui-press:0px;--ui-press-scale:0.97 /* @kind other */;--element-idle:ember-flicker 2.4s steps(1,end) infinite /* @kind other */}
+.element-water,.btn-water,.card-water{--motion-duration:950ms /* @kind other */;--motion-ease:var(--ease-water) /* @kind other */;--motion-rise:44px;--motion-stagger:120ms /* @kind other */;--ui-duration:420ms /* @kind other */;--ui-ease:var(--ease-water) /* @kind other */;--ui-lift:-2px;--ui-press:1px;--ui-press-scale:0.99 /* @kind other */;--element-idle:tide 7s var(--ease-water) infinite /* @kind other */}
+.element-earth,.btn-earth,.card-earth{--motion-duration:620ms /* @kind other */;--motion-ease:var(--ease-earth) /* @kind other */;--motion-rise:14px;--motion-stagger:70ms /* @kind other */;--ui-duration:260ms /* @kind other */;--ui-ease:var(--ease-earth) /* @kind other */;--ui-lift:0px;--ui-press:2px;--ui-press-scale:0.985 /* @kind other */;--element-idle:none /* @kind other */}
+.element-air,.btn-air,.card-air{--motion-duration:900ms /* @kind other */;--motion-ease:var(--ease-spring) /* @kind other */;--motion-rise:56px;--motion-stagger:100ms /* @kind other */;--ui-duration:480ms /* @kind other */;--ui-ease:var(--ease-spring) /* @kind other */;--ui-lift:-4px;--ui-press:-1px;--ui-press-scale:0.97 /* @kind other */;--element-idle:air-float 4s var(--ease-water) infinite /* @kind other */}
 
 /* Idle signatures — opt in with .element-idle on a hero mark or featured surface. */
 @keyframes ember-flicker{0%{opacity:1}8%{opacity:.86}11%{opacity:1}37%{opacity:.93}40%{opacity:1}71%{opacity:.82}73%{opacity:.97}76%{opacity:1}}

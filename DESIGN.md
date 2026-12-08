@@ -273,7 +273,7 @@ All colors are authored ONCE as space-separated RGB channel triplets (`--fire-50
   - `elevated` `#272727` → `#fbf9f6` (modals, toggle tracks)
   - `overlay` `#2f2f2f` → `#ffffff` (tooltips, mobile nav drawer)
 - **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` derive from active surface triplets and flip automatically under `.light`.
-- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is `2.83:1` on dark `base` and is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** — the darkest pure-red crimson clearing WCAG 2.1 AA (`>= 4.5:1`) across all five dark surface tiers (`6.14:1` on base, `5.55:1` on raised, `5.04:1` on elevated, `4.52:1` on overlay, `4.55:1` on badge tints over overlay). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
+- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is `2.38:1` on dark `base` (`#141414`, `2.61:1` on `void`) and is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** — the darkest pure-red crimson clearing WCAG 2.1 AA (`>= 4.5:1`) across all five dark surface tiers (`6.14:1` on base, `5.55:1` on raised, `5.04:1` on elevated, `4.52:1` on overlay, `4.55:1` on badge tints over overlay). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
 
 ## Typography
 
@@ -359,20 +359,19 @@ All material utilities in `src/elemental-materials.css` (`design-system/tokens/m
 
 ## Agent Quick-Start
 
-Import in a Tailwind v4 project:
+Install via a versioned tag (`npm install github:rodney-hu/elemental-design#v1.0.0`), import the stylesheet in Tailwind v4, and import React primitives from `elemental-design/components`:
 
 ```css
 @import "tailwindcss";
 @import "elemental-design";
 ```
 
-Or link the plain-CSS tokens directly (`design-system/styles.css`) and optionally load scroll/pointer choreography in `<head>`:
-
-```html
-<script src="./path/to/elemental-design/design-system/assets/motion.js"></script>
+```js
+import { Button, Card, Badge } from "elemental-design/components";
+import "elemental-design/motion.js"; // optional scroll/pointer choreography
 ```
 
-For component props and state rules, read only the components you need in `design-system/components/<group>/<Component>.d.ts` and `.prompt.md`. Run `npm run build` before committing to validate token sync, single-source RGB authoring, `DESIGN.md` + `SKILL.md` parity, WCAG AA contrast, surface separation, and prop/doc checks.
+Or link the plain-CSS tokens (`elemental-design/tokens.css`) directly. Validate any consuming repo with `npx elemental-check ./src`. For component props and state rules, read only the components you need in `design-system/components/<group>/<Component>.d.ts` and `.prompt.md`. Run `npm run build` and `npm run test:guards` before committing to validate token sync, single-source RGB authoring, motion JS/CSS parity, glow/gradient caps, `DESIGN.md` + `SKILL.md` parity, WCAG AA contrast, surface separation, and prop/doc checks.
 
 ## Source & Provenance
 
