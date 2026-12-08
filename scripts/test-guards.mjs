@@ -97,6 +97,21 @@ try {
     assertFail('check-tokens catches JSX hex/icon/emoji/brush/before violations', res, 'external icon package');
   }
 
+  // 4b. TSX component/showcase scans & .d.ts declaration exclusion
+  {
+    const d = makeFixture('tsx-and-dts');
+    writeFileSync(join(d, 'design-system/components/core/SafeTypes.d.ts'), `/** Example #ff0000 */\nexport type SafeType = string;\n`);
+    assertPass('check-tokens ignores .d.ts declaration files', runNode(CHECK_TOKENS, { envRoot: d }));
+
+    const compTsx = join(d, 'design-system/components/core/BadTsx.tsx');
+    writeFileSync(compTsx, `export function BadTsx() { return <div style={{ color: '#ff0000' }}>Bad</div>; }\n`);
+    assertFail('check-tokens catches raw hex in component .tsx', runNode(CHECK_TOKENS, { envRoot: d }), 'BadTsx.tsx');
+    rmSync(compTsx);
+
+    writeFileSync(join(d, 'site/src/BadPage.tsx'), `export function BadPage() { return <span className="brush">Bad</span>; }\n`);
+    assertFail('check-tokens catches inline .brush in site/src .tsx', runNode(CHECK_TOKENS, { envRoot: d }), 'BadPage.tsx');
+  }
+
   // 5. JS/CSS motion parity drift
   {
     const d = makeFixture('motion-js-drift');
@@ -154,9 +169,15 @@ try {
   {
     const consumer = join(tmpRoot, 'consumer-app');
     mkdirSync(join(consumer, 'src'), { recursive: true });
+    writeFileSync(join(consumer, 'src/types.d.ts'), `/** Example #ff0000 */\nexport type Demo = string;\n`);
     writeFileSync(join(consumer, 'src/app.css'), `.panel { background: var(--color-surface-base); color: var(--color-text-primary); transition: opacity var(--duration-base) var(--ease-enter); }\n`);
     writeFileSync(join(consumer, 'src/App.jsx'), `export function App() { return <div className="card card-raised"><a href="#pricing">Go</a></div>; }\n`);
-    assertPass('elemental-check passes clean consumer src/', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+    assertPass('elemental-check passes clean consumer src/ and ignores .d.ts', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    const badTsx = join(consumer, 'src/BadTsx.tsx');
+    writeFileSync(badTsx, `export const BadTsx = (): JSX.Element => <div style={{ color: '#ff0000' }}>Bad</div>;\n`);
+    assertFail('elemental-check catches violations in consumer .tsx', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-hex');
+    rmSync(badTsx);
 
     writeFileSync(
       join(consumer, 'src/Bad.jsx'),

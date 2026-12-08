@@ -21,7 +21,7 @@ const walk = (dir, exts) => {
     if (e.isDirectory()) {
       if (['node_modules', '.git', 'dist'].includes(e.name)) continue;
       out.push(...walk(p, exts));
-    } else if (exts.some((ext) => e.name.endsWith(ext))) {
+    } else if (!e.name.endsWith('.d.ts') && exts.some((ext) => e.name.endsWith(ext))) {
       out.push(p);
     }
   }
@@ -88,7 +88,7 @@ for (const rel of ['src/elemental-components.css', 'src/index.css']) {
 }
 
 // 4. Component & showcase JSX checks: no literal colors, arbitrary Tailwind, icon packs, emojis, inline .brush, or static ::before conflicts.
-const compJsx = walk(join(root, 'design-system/components'), ['.jsx', '.js']);
+const compJsx = walk(join(root, 'design-system/components'), ['.jsx', '.js', '.tsx', '.ts']);
 for (const file of compJsx) {
   const rel = relative(root, file);
   const srcCode = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -103,7 +103,7 @@ for (const file of compJsx) {
   });
 }
 
-for (const file of [...compJsx, ...walk(join(root, 'site/src'), ['.jsx'])]) {
+for (const file of [...compJsx, ...walk(join(root, 'site/src'), ['.jsx', '.tsx'])]) {
   const rel = relative(root, file);
   const lines = readFileSync(file, 'utf8').split('\n');
   lines.forEach((line, i) => {

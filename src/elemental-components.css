@@ -1145,3 +1145,20 @@
   padding: var(--space-1) var(--space-2);
   font-size: var(--text-xs);
 }
+.code-block > pre {
+  margin: 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.code-block:has(.copy-btn) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-x: visible;
+  min-width: 0;
+}
+.code-block:has(.copy-btn) .copy-btn {
+  position: static;
+  align-self: flex-end;
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+}

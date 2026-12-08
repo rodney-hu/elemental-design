@@ -30,7 +30,7 @@ function walk(dir, exts) {
     const p = join(dir, e.name);
     if (e.isDirectory()) {
       if (!SKIP_DIRS.has(e.name)) out.push(...walk(p, exts));
-    } else if (exts.some((ext) => e.name.endsWith(ext))) {
+    } else if (!e.name.endsWith('.d.ts') && exts.some((ext) => e.name.endsWith(ext))) {
       out.push(p);
     }
   }
