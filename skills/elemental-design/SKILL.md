@@ -95,7 +95,7 @@ When generating design-system guidance, use this structure:
 ## Extension: Element Dominance & 90/8/2 Color Budget
 
 When composing any screen or section in Elemental Design:
-- **Single Dominant Element per View:** Default to **Fire** (`:root`). Switch an entire view or full-bleed section via `.element-water`, `.element-earth`, `.element-air`, or `.element-avatar` (`aether` in Phase 2).
+- **Single Dominant Element per View:** Default to **Fire** (`:root`). Switch an entire view or full-bleed section via `.element-water`, `.element-earth`, `.element-air`, or `.element-aether` (`avatar` alias supported).
 - **90% Obsidian & Neutral Ink:** Deep void canvas, floating open-space planes (`6px` controls, `10px` cards, `12px` modals), crisp `1px` top specular highlights, and neutral typography. Resting cards never take colored fills.
 - **8% Dominant Element:** Rising bottom-up thermal halo (`50% 104%`), one primary `solid` CTA, active kicker pill, and the single featured section's dual-layer light.
 - **2% Neutral-Backed Micro-Dots:** Cross-element status badges (`Earth` success, `Water` info, `Air` warning, `Fire` danger) must sit on neutral dark obsidian pills with a `6px` glowing semantic dot, and inline alerts must sit on neutral obsidian with a `2px` left semantic edge.
@@ -108,20 +108,20 @@ Standard pacing is **Fluid Luminous Energy** (always fail-open without JS; insta
 | :--- | :--- | :--- |
 | **Idle** | Smooth `6s` breathing bottom-up thermal halo; optional `7s` traveling `1px` outer rim + breathing external under-aura on max 1 featured section per view. | `steps(1)` `ember-flicker`, rainbow `avatar-state-cycle`, or multiple idle loops in one viewport. |
 | **Hover** | `240ms` expo-out (`--ease-enter`) `-2px` lift. **Standard interactive cards:** keep interior pure dark obsidian and light only the outer `1.5px` border nearest the pointer. **Featured section (max 1):** dual-layer external aura + subtle `8-11%` internal glass reflection. **Primary CTA:** diagonal specular sheen sweep. | Coloring the inside of standard cards on hover, lifting non-interactive cards, or `±7deg` 3D tilt on forms/tables. |
-| **Scroll** | Fluid upward reveal (`560ms` / `24px` target, `75ms` choreo cascade: `surface -> heading -> body/media -> action`) paired with rising `[data-halo-bloom]`. | Stacking `data-reveal` + `data-tilt` + `.motion-gradient-drift` on one element. |
+| **Scroll** | Fluid upward reveal (`560ms` / `24px`, `75ms` choreo cascade: `surface -> heading -> body/media -> action`) paired with rising `[data-halo-bloom]`. | Stacking `data-reveal` + `data-tilt` + `.motion-gradient-drift` on one element. |
 | **Press & Exits** | `120ms` `scale(0.975)` compression + brief luminous core pulse on primary CTA; exits run at `0.7x` enter duration with `--ease-exit` and zero stagger. | `earth-rumble` shake or particle bursts on standard controls. |
 
 ## Extension: Naming & Categorization
 
 - **5-Category Taxonomy:** `01 Foundations` (type, spacing, radii) | `02 Surfaces & Ink` (5-tier dark obsidian + 5-tier parchment) | `03 Elements` (fire, water, earth, air, aether/avatar) | `04 Materials & Light` (elevation, specular top edges, bottom-up halos, outer rims, glass) | `05 Motion & Interaction` (timings, curves, Idle/Hover/Scroll/Press).
-- **Core vs. Optional Fonts:** Core UI uses `Cinzel 800` (hero), `Inter 700/400` (headings, stats, body), and `JetBrains Mono` (uppercase labels, code). Treat `Elemental Brush` (`.brush`) as an optional expressive accent extension, never core SaaS UI.
-- **Canonical Alias (`avatar` -> `aether`):** Current shipped CSS uses `avatar` (`--avatar-glow-rgb`, `.element-avatar`); Phase 2 introduces `aether` as the canonical token/scope name while retaining `avatar` as a deprecated alias.
+- **Core vs. Optional Fonts:** Core UI uses `Cinzel 800` (hero), `Inter 700/400` (headings, stats, body), and `JetBrains Mono` (uppercase labels, code). `Elemental Brush` (`.brush`) is an optional expressive accent extension (`elemental-design/brush.css`), never core SaaS UI.
+- **Canonical Alias (`aether` / `avatar`):** Use `aether` (`--aether-glow-rgb`, `--aether-text`, `.element-aether`, `element="aether"`) as the canonical token and scope name; `avatar` remains synced as a backwards-compatible alias.
 
 ## Repository Reference
 
 Read only what the current task requires:
 - [`DESIGN.md`](../../DESIGN.md): single source of truth for Stitch YAML tokens, Luminous Obsidian rules, motion spec, provenance, and system governance.
-- [`decisions.md`](../../decisions.md): newest-first log of architectural decisions, locked 6-stage visual choices, and Phase 2 CSS backlog.
+- [`decisions.md`](../../decisions.md): newest-first log of architectural decisions, locked 6-stage visual choices, and shipped Phase 2 changes.
 - [`design-system/components/<group>/<Component>.d.ts`](../../design-system/components/) and `.prompt.md`: typed props contracts and usage examples for all 24 React primitives.
 - [`src/index.css`](../../src/index.css): Tailwind v4 bundle entry (`@import "tailwindcss"; @import "elemental-design";`).
 - [`design-system/styles.css`](../../design-system/styles.css) and `design-system/assets/motion.js`: plain-CSS tokens and fail-open motion runtime.

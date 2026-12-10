@@ -373,14 +373,14 @@ All material utilities in `src/elemental-materials.css` (`design-system/tokens/m
 
 ## Motion & Interaction States
 
-`design-system/tokens/motion.css`, `transitions.css`, `interactions.css`, and `design-system/assets/motion.js` follow **Fluid Luminous Energy** pacing. All motion fails open if JS is absent and resolves immediately under `prefers-reduced-motion: reduce`.
+`design-system/tokens/motion.css`, `design-system/tokens/materials.css`, and `design-system/assets/motion.js` follow **Fluid Luminous Energy** pacing. All motion fails open if JS is absent and resolves immediately under `prefers-reduced-motion: reduce`.
 
-| State | Default Luminous Behavior | Element & Timing Target | Guardrail / Avoid |
+| State | Default Luminous Behavior | Element & Timing | Guardrail / Avoid |
 | :--- | :--- | :--- | :--- |
-| **Idle** | Calm breathing bottom-up thermal halo (`6s` ease-in-out) plus optional subtle `7s` traveling `1px` rim + breathing external under-aura on the single featured section. | Smooth continuous curves only (`--duration-ambient: 6000ms`). Earth surfaces remain still (`none`). | Max 1 featured ambient loop per viewport. Deprecate `steps(1)` `ember-flicker` and rainbow `avatar-state-cycle`. |
+| **Idle** | Calm breathing bottom-up thermal halo (`6s` ease-in-out) plus optional subtle `7s` traveling `1px` rim + breathing external under-aura on the single featured section. | Smooth continuous curves only (`--duration-ambient: 6000ms`, `luminous-breathe`). Earth surfaces remain still (`none`). | Max 1 featured ambient loop per viewport. Deprecated `steps(1)` `ember-flicker` and rainbow `avatar-state-cycle` are blocked on default rules. |
 | **Hover** | Smooth `240ms` expo-out (`--ease-enter`) `-2px` vertical lift. Standard interactive cards illuminate only their outer `1.5px` perimeter border toward the pointer; solid CTAs run a diagonal specular sheen sweep. | Modulated cleanly by active element scope (`--ui-duration`, `--ui-ease`, `--ui-lift`). | Non-interactive cards never lift or show pointer cursor. Avoid `±7deg` 3D `[data-tilt]` on forms, tables, or dense grids. |
-| **Scroll** | Fluid upward reveal (`560ms` expo-out target, `24px` rise) with `75ms` choreographed cascade (`data-choreo`: `surface -> heading -> body/media -> action`) and scroll-linked `[data-halo-bloom]` rising behind active sections. | Current shipped tokens (`700ms` / `40px` / `90ms`) retune to `560ms` / `24px` / `75ms` in Phase 2. | Never stack `data-reveal` + `data-tilt` + `.motion-gradient-drift` on one element. Keep `[data-parallax]` subtle (`<= 0.15` depth). |
-| **Press & Transitions** | Crisp `120ms` tactile compression (`scale(0.975)`) plus a brief luminous core release pulse on primary CTAs. Exits run at `0.7x` enter duration (`--ease-exit`, zero stagger). Cross-page View Transitions crossfade smoothly. | Fire snaps crisp; Earth settles heavier (`2px` sink); Water flows smoothly. | Remove `earth-rumble` shake and click particle bursts from default controls (opt-in easter-egg only in Phase 2). |
+| **Scroll** | Fluid upward reveal (`560ms` expo-out, `24px` rise) with `75ms` choreographed cascade (`data-choreo`: `surface -> heading -> body/media -> action`) and scroll-linked `[data-halo-bloom]` rising behind active sections. | Shipped defaults: `--duration-slow: 560ms`, `--motion-rise: 24px`, `--motion-stagger: 75ms`. | Never stack `data-reveal` + `data-tilt` + `.motion-gradient-drift` on one element. Keep `[data-parallax]` subtle (`<= 0.15` depth). |
+| **Press & Transitions** | Crisp `120ms` tactile compression (`scale(0.975)`) plus a brief luminous core release pulse on primary CTAs. Exits run at `0.7x` enter duration (`--ease-exit`, zero stagger). Cross-page View Transitions crossfade smoothly. | Fire snaps crisp; Earth settles heavier (`2px` sink); Water flows smoothly. | `earth-rumble` shake and click particle bursts are banned from default controls (`no-legacy-animation` guard). |
 
 ## Naming & Categorization
 
@@ -388,14 +388,14 @@ Tokens and stylesheets organize into five clear architectural categories:
 
 1. **01 Foundations:** Typography scale, 3-font core (`Cinzel`, `Inter`, `JetBrains Mono`), spacing ladder (`4px` baseline), radii (`4px`-`12px` + `9999px` pills).
 2. **02 Surfaces & Ink:** 5-tier dark obsidian ladder (`void` to `overlay`), 5-tier `.light` parchment ladder, neutral text & border steps.
-3. **03 Elements:** Single-source RGB triplets for `fire` (default), `water`, `earth`, `air`, and `aether` (currently `avatar`).
-4. **04 Materials & Light:** Elevation shadows, `1px` top specular highlights, bottom-up halos, external perimeter rims, glass tiers, grain.
-5. **05 Motion & Interaction:** Duration/easing tokens, Idle/Hover/Scroll/Press choreography, element pacing channels.
+3. **03 Elements:** Single-source RGB triplets for `fire` (default), `water`, `earth`, `air`, and `aether` (with `avatar` retained as a backwards-compatible alias).
+4. **04 Materials & Light:** Elevation shadows, `1px` top specular highlights, bottom-up halos, external perimeter rims, dual-layer `.surface-featured`, glass tiers, grain (`design-system/tokens/materials.css`).
+5. **05 Motion & Interaction:** Duration/easing tokens, Idle/Hover/Scroll/Press choreography, element pacing channels (`design-system/tokens/motion.css`).
 
-**Phase 2 Naming & Module Consolidation Map (logged in `decisions.md`):**
-- `avatar` tokens and scopes (`--avatar-glow-rgb`, `.element-avatar`, `element="avatar"`) rename to canonical **`aether`** (`--aether-glow-rgb`, `.element-aether`, `element="aether"`), keeping `avatar` as a deprecated alias for backwards compatibility.
-- `Elemental Brush` (`--font-brush`, `.brush`) moves to an optional expressive extension import outside the core 3-font bundle.
-- Seven overlapping effect/motion token files (`animations.css`, `motion.css`, `transitions.css`, `interactions.css`, `materials.css`, `effects.css`, `shadows.css`) consolidate into two clear modules (`materials.css` and `motion.css`), retiring legacy aliases (`.input-<el>`, `--motion-duration`).
+**Shipped Packaging & Module Layout:**
+- Canonical **`aether`** tokens and scopes (`--aether-glow-rgb`, `--aether-text`, `.element-aether`, `element="aether"`) are synced 1:1 with backwards-compatible `avatar` aliases and enforced by `scripts/check-tokens.mjs`.
+- `Elemental Brush` (`--font-brush`, `.brush`) ships as an optional accent export (`elemental-design/brush.css` / `src/elemental-brush.css`) outside the core 3-font bundle.
+- Effect and motion plain-CSS tokens are consolidated into `design-system/tokens/materials.css` and `design-system/tokens/motion.css` with legacy `.input-<el>` and `--motion-duration*` aliases retired.
 
 ## Iconography & Voice
 
