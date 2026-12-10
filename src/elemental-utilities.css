@@ -243,26 +243,27 @@
   background: linear-gradient(135deg, var(--color-fire-500) 0%, var(--color-water-500) 33%, var(--color-earth-500) 66%, var(--color-air-500) 100%);
 }
 
-/* Elemental Surface Backdrop Halos */
+/* Elemental Surface Backdrop Halos (Bottom-Up Rising Thermal Light) */
 
 .bg-halo-fire {
-  background: radial-gradient(circle at 50% 0%, rgb(var(--fire-500-rgb) / 0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--fire-glow-rgb) / 0.24) 0%, rgb(var(--fire-500-rgb) / 0.1) 44%, transparent 74%);
 }
 
 .bg-halo-water {
-  background: radial-gradient(circle at 50% 0%, rgb(var(--water-500-rgb) / 0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--water-glow-rgb) / 0.24) 0%, rgb(var(--water-500-rgb) / 0.1) 44%, transparent 74%);
 }
 
 .bg-halo-earth {
-  background: radial-gradient(circle at 50% 0%, rgb(var(--earth-500-rgb) / 0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--earth-glow-rgb) / 0.24) 0%, rgb(var(--earth-500-rgb) / 0.1) 44%, transparent 74%);
 }
 
 .bg-halo-air {
-  background: radial-gradient(circle at 50% 0%, rgb(var(--air-500-rgb) / 0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--air-glow-rgb) / 0.24) 0%, rgb(var(--air-500-rgb) / 0.1) 44%, transparent 74%);
 }
 
-.bg-halo-avatar {
-  background: radial-gradient(circle at 50% 0%, rgb(var(--avatar-glow-rgb) / 0.18) 0%, transparent 70%);
+.bg-halo-avatar,
+.bg-halo-aether {
+  background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--avatar-glow-rgb) / 0.24) 0%, rgb(var(--avatar-glow-rgb) / 0.1) 44%, transparent 74%);
 }
 
 /* Contextual Elemental Container Themes
@@ -320,7 +321,8 @@
   --element-text: var(--air-text);
 }
 
-.element-avatar {
+.element-avatar,
+.element-aether {
   --glow-rgb: var(--avatar-glow-rgb);
   --glow-ambient-rgb: var(--avatar-glow-rgb);
   --element-rgb: var(--avatar-glow-rgb);

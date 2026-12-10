@@ -1,5 +1,5 @@
-/** The five element colors. Fire is the brand color. */
-export type Element = 'fire' | 'water' | 'earth' | 'air' | 'avatar';
+/** The five element colors. Fire is the brand color; aether is the canonical alias for avatar. */
+export type Element = 'fire' | 'water' | 'earth' | 'air' | 'avatar' | 'aether';
 
 /**
  * Status names. success, warning and info are aliases for earth, air and water.
@@ -11,6 +11,6 @@ export type Status = 'success' | 'warning' | 'info' | 'danger';
 export type ElementProp = Element | Status;
 
 export declare const ELEMENTS: Element[];
-export declare const ALIASES: { success: 'earth'; warning: 'air'; info: 'water' };
+export declare const ALIASES: { success: 'earth'; warning: 'air'; info: 'water'; aether: 'avatar' };
 export declare function resolveElement(value?: string | null, fallback?: string | null, allowDanger?: boolean): Element | 'danger' | string | null;
 export declare function isColor(value?: string | null): boolean;

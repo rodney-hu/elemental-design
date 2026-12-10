@@ -1,12 +1,12 @@
 /* Layered surface depth — single-source RGB triplets, stepped in luminance.
    Dark-first (:root); .light flips to 5-tier warm parchment. */
 :root {
-  /* Stepped 5-tier dark surface channels (>= 1.10:1 adjacent separation) */
-  --surface-void-rgb: 6 6 6; /* @kind color · Tier 0 page canvas background */
-  --surface-base-rgb: 20 20 20; /* @kind color · Tier 1 resting cards, navbar, sidebar */
-  --surface-raised-rgb: 30 30 30; /* @kind color · Tier 2 inputs, table headers, raised cards */
-  --surface-elevated-rgb: 39 39 39; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
-  --surface-overlay-rgb: 47 47 47; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
+  /* Stepped 5-tier Deep Void Specular Obsidian channels (>= 1.08:1 adjacent separation) */
+  --surface-void-rgb: 3 3 4; /* @kind color · Tier 0 deep void page canvas background */
+  --surface-base-rgb: 15 16 20; /* @kind color · Tier 1 resting cards, navbar, sidebar */
+  --surface-raised-rgb: 24 26 32; /* @kind color · Tier 2 inputs, table headers, raised cards */
+  --surface-elevated-rgb: 33 36 44; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
+  --surface-overlay-rgb: 42 46 56; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
 
   /* Stepped 5-tier light parchment channels (>= 1.05:1 adjacent separation) */
   --surface-light-void-rgb: 228 220 210; /* @kind color · light mode page canvas */
@@ -77,6 +77,7 @@
   --earth-text: var(--color-earth-700); /* deep forest green text on parchment */
   --air-text: rgb(var(--air-text-light-rgb)); /* deep ochre text on parchment */
   --avatar-text: var(--color-water-700); /* accessible cyan-substitute on parchment */
+  --aether-text: var(--avatar-text); /* canonical Aether text on parchment */
 
   --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent parchment navbar */
   --surface-glass: rgb(var(--surface-overlay-rgb) / 0.7); /* translucent light glass card */

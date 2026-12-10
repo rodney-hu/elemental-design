@@ -7,14 +7,14 @@ colors:
   secondary: "#0088e0"
   tertiary: "#27ae34"
   neutral: "#969696"
-  surface: "#141414"
-  on-surface: "#f0f0f0"
+  surface: "#0f1014"
+  on-surface: "#f3f4f6"
   error: "#aa0000"
-  surface-void: "#060606"
-  surface-base: "#141414"
-  surface-raised: "#1e1e1e"
-  surface-elevated: "#272727"
-  surface-overlay: "#2f2f2f"
+  surface-void: "#030304"
+  surface-base: "#0f1014"
+  surface-raised: "#181a20"
+  surface-elevated: "#21242c"
+  surface-overlay: "#2a2e38"
   light-surface-void: "#e4dcd2"
   light-surface-base: "#eee8e0"
   light-surface-raised: "#f6f2ec"
@@ -27,13 +27,13 @@ colors:
   light-border-default: "#c5bbb0"
   light-border-strong: "#9e9488"
   light-air-text: "#6e5900"
-  text-primary: "#f0f0f0"
-  text-secondary: "#a0a0a0"
+  text-primary: "#f3f4f6"
+  text-secondary: "#9ca3af"
   text-muted: "#969696"
   text-disabled: "#444444"
-  border-subtle: "#1f1f1f"
-  border-default: "#2a2a2a"
-  border-strong: "#3a3a3a"
+  border-subtle: "#1a1c22"
+  border-default: "#282b34"
+  border-strong: "#3a3e4a"
   on-fill: "#ffffff"
   ink: "#0d0d0d"
   fire-300: "#f76d6d"
@@ -146,7 +146,7 @@ rounded:
   none: 0px
   sm: 4px
   md: 6px
-  lg: 8px
+  lg: 10px
   xl: 12px
   full: 9999px
 spacing:
@@ -276,15 +276,14 @@ All colors are authored ONCE as space-separated RGB channel triplets (`--fire-50
 - **Air (`#e6bf00`, observed):** Warning and highlight states; filled Air buttons use dark ink (`#0d0d0d`) on `#b89700`–`#e6bf00` for contrast.
 - **Elemental State (`#00ffff`, Avatar, observed):** One animated cyan cycle (`avatar-state-cycle`) per view.
 - **Neutral & Registry Aliases (`neutral: #969696`, `error: #aa0000`, `success` → `earth`, `warning` → `air`, `info` → `water`, derived):** Registry aliases mapped from `text-muted`, `fire-500`, and element tokens.
-- **Surfaces (dark → `.light` parchment, observed 5-tier luminance scale):**
-  - `void` `#060606` → `#e4dcd2` (page canvas)
-  - `base` `#141414` → `#eee8e0` (resting cards, navbar, sidebar)
-  - `raised` `#1e1e1e` → `#f6f2ec` (inputs, table headers, hover surfaces)
-  - `elevated` `#272727` → `#fbf9f6` (modals, toggle tracks)
-  - `overlay` `#2f2f2f` → `#ffffff` (tooltips, mobile nav drawer)
+- **Surfaces (dark Deep Void Specular Obsidian → `.light` parchment, observed 5-tier luminance scale):**
+  - `void` `#030304` → `#e4dcd2` (page canvas)
+  - `base` `#0f1014` → `#eee8e0` (resting cards, navbar, sidebar)
+  - `raised` `#181a20` → `#f6f2ec` (inputs, table headers, hover surfaces)
+  - `elevated` `#21242c` → `#fbf9f6` (modals, toggle tracks)
+  - `overlay` `#2a2e38` → `#ffffff` (tooltips, mobile nav drawer)
 - **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` derive from active surface triplets and flip automatically under `.light`.
-- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is `2.38:1` on dark `base` (`#141414`, `2.61:1` on `void`) and is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** (the darkest pure-red crimson clearing WCAG 2.1 AA `>= 4.5:1` across all five dark surface tiers: `6.14:1` on base, `5.55:1` on raised, `5.04:1` on elevated, `4.52:1` on overlay, `4.55:1` on badge tints over overlay). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
-- **Phase 2 Surface Target (Deep Void Specular Obsidian):** The next CSS token pass deepens the dark obsidian ladder to cool-graphite volcanic glass (`#030304` void, `#0c0d10` base, `#15171c` raised, `#1f2229` elevated, `#2a2e38` overlay) with subtle vertical surface sheen and crisp `1px` top specular highlights (`rgba(255,255,255,0.09-0.18)`). Current front-matter values stay synced 1:1 with shipped CSS until Phase 2 lands.
+- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** (clearing WCAG 2.1 AA `>= 4.59:1` across all five dark Deep Void Specular tiers up to `surface-overlay` `#2a2e38`). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
 
 ## Element Scope & Color Budget
 
@@ -324,8 +323,8 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 
 ## Shapes
 
-- **Tight Radius Scale:** `4px` (`sm`, checkboxes/nav links/tooltips), `6px` (`md`, buttons/inputs), `8px` (`lg`, cards/stat cards/tables), `12px` (`xl`, modals/pricing cards). Only badges and toggle switches use `9999px` (`full`). Never round cards past `12px`.
-- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1f1f1f` dark / `#d9d1c7` light) to `default` (`#2a2a2a` / `#c5bbb0`) and `strong` (`#3a3a3a` / `#9e9488`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
+- **Tight Radius Scale:** `4px` (`sm`, checkboxes/nav links/tooltips), `6px` (`md`, buttons/inputs), `10px` (`lg`, cards/stat cards/tables), `12px` (`xl`, modals/pricing cards). Only badges and toggle switches use `9999px` (`full`). Never round cards past `12px`.
+- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1a1c22` dark / `#d9d1c7` light) to `default` (`#282b34` / `#c5bbb0`) and `strong` (`#3a3e4a` / `#9e9488`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
 - **Directional Accents:** Left-border accents appear in one place only — `.sidebar-item-active` (`3px solid var(--color-fire-500)`).
 
 ## Components

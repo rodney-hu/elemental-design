@@ -146,13 +146,31 @@ try {
     writeFileSync(
       dm,
       readFileSync(dm, 'utf8')
-        .replace('surface-void: "#060606"', 'surface-void: "#141414"')
+        .replace('surface-void: "#030304"', 'surface-void: "#0f1014"')
         .replace('## Source & Provenance', '## Notes')
     );
     const sk = join(d, 'skills/elemental-design/SKILL.md');
     writeFileSync(sk, readFileSync(sk, 'utf8').replace('primary=#aa0000', 'primary=#111111'));
     const res = runNode(CHECK_DESIGN_MD, { envRoot: d });
     assertFail('check-design-md catches surface separation, missing provenance, and SKILL.md drift', res, 'SKILL.md drift');
+  }
+
+  // 8b. check-tokens: aether token parity drift
+  {
+    const d = makeFixture('aether-drift');
+    const p = join(d, 'src/elemental-preset.css');
+    writeFileSync(p, readFileSync(p, 'utf8').replace('--aether-glow-rgb: var(--avatar-glow-rgb);', '--aether-glow-rgb: 10 20 30;'));
+    const ds = join(d, 'design-system/tokens/colors.css');
+    writeFileSync(ds, readFileSync(ds, 'utf8').replace('--aether-glow-rgb: var(--avatar-glow-rgb);', '--aether-glow-rgb: 10 20 30;'));
+    assertFail('check-tokens catches aether token parity drift', runNode(CHECK_TOKENS, { envRoot: d }), 'Aether token parity drift');
+  }
+
+  // 8c. check-tokens: legacy animation bound on default component/motion rule
+  {
+    const d = makeFixture('legacy-anim');
+    const p = join(d, 'src/elemental-components.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n.btn-bad { animation: earth-rumble var(--duration-base) var(--ease-standard); }\n');
+    assertFail('check-tokens catches legacy animation on default rule', runNode(CHECK_TOKENS, { envRoot: d }), 'deprecated legacy animation');
   }
 
   // 9. check-docs: missing decisions.md & raw hex in README
@@ -190,6 +208,18 @@ try {
       `// elemental-check-allow: no-hex (approved third-party chart palette)\nexport const CHART = '#ff0000';\n`
     );
     assertPass('elemental-check honors scoped escape hatch comment', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `export const Legacy = () => <div className="animate-avatar-state">Old</div>;\n`
+    );
+    assertFail('elemental-check catches deprecated legacy animation class', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-legacy-animation');
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `// elemental-check-allow: no-legacy-animation (intentional easter-egg)\nexport const Legacy = () => <div className="animate-avatar-state">Old</div>;\n`
+    );
+    assertPass('elemental-check honors no-legacy-animation escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
   }
 } finally {
   rmSync(tmpRoot, { recursive: true, force: true });

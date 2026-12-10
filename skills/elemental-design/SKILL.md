@@ -20,7 +20,7 @@ Elemental Design is a Luminous Obsidian Minimalism design system for web apps, S
 ## Style Foundations
 - Visual style: luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-element-scope, high-contrast, warm-parchment-light
 - Typography scale: 12/13/16/17/21.6/24/28/32/48/80 | Fonts: primary=Inter, display=Cinzel, brush=Elemental Brush, mono=JetBrains Mono | weights=400, 500, 600, 700, 800
-- Color palette: deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed micro-dot semantics | Tokens: primary=#aa0000, secondary=#0088e0, success=#27ae34, warning=#e6bf00, danger=#aa0000, surface=#141414, text=#f0f0f0
+- Color palette: deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed micro-dot semantics | Tokens: primary=#aa0000, secondary=#0088e0, success=#27ae34, warning=#e6bf00, danger=#aa0000, surface=#0f1014, text=#f3f4f6
 - Spacing scale: 4px baseline grid | 4/8/16/24/32/48/64/96
 
 ## Accessibility

@@ -12,7 +12,8 @@ var ELEMENTS = [
 var ALIASES = {
 	success: "earth",
 	warning: "air",
-	info: "water"
+	info: "water",
+	aether: "avatar"
 };
 function resolveElement(value, fallback = "fire", allowDanger = true) {
 	if (value == null) return fallback;
@@ -41,12 +42,13 @@ function colorFromVariant(component, variant, element) {
 }
 //#endregion
 //#region design-system/components/feedback/Alert.jsx
-function Alert({ element, variant, icon, title, role = "status", onDismiss, children, className = "", ...rest }) {
+function Alert({ element, variant, neutral = false, icon, title, role = "status", onDismiss, children, className = "", ...rest }) {
 	const el = resolveElement(colorFromVariant("Alert", variant, element).element, "fire");
 	return /* @__PURE__ */ jsxs("div", {
 		className: [
 			"alert",
 			"alert-" + el,
+			neutral && "alert-neutral",
 			className
 		].filter(Boolean).join(" "),
 		role,
@@ -75,12 +77,13 @@ function Alert({ element, variant, icon, title, role = "status", onDismiss, chil
 }
 //#endregion
 //#region design-system/components/core/Badge.jsx
-function Badge({ element, variant, children, className = "", ...rest }) {
+function Badge({ element, variant, dot = false, children, className = "", ...rest }) {
 	const el = resolveElement(colorFromVariant("Badge", variant, element).element, "fire");
 	return /* @__PURE__ */ jsx("span", {
 		className: [
 			"badge",
 			"badge-" + el,
+			dot && "badge-dot",
 			className
 		].filter(Boolean).join(" "),
 		...rest,
@@ -155,7 +158,7 @@ var VARIANTS = {
 	raised: "card-raised",
 	glass: "card-glass glass border-gradient"
 };
-function Card({ element, variant = "base", elevation = 1, lift = false, spotlight = false, edgeLight = false, grain = false, children, className = "", style, ...rest }) {
+function Card({ element, variant = "base", elevation = 1, lift = false, spotlight = false, edgeLight = false, featured = false, grain = false, children, className = "", style, ...rest }) {
 	const legacy = colorFromVariant("Card", variant, element);
 	const look = legacy.variant || "base";
 	const el = resolveElement(legacy.element, null);
@@ -167,6 +170,7 @@ function Card({ element, variant = "base", elevation = 1, lift = false, spotligh
 		el && "element-" + el,
 		"elevation-" + elevation,
 		lift && "elevation-lift",
+		featured && "surface-featured",
 		ring,
 		grain && "grain",
 		className

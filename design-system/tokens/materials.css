@@ -1,15 +1,26 @@
-/* MATERIALS — depth, glass, grain, edge light, spotlight.
-   Elevation = soft ambient shadow + sharper key shadow + 1px top highlight.
-   All classes compose with the element glows via --elevation-glow. */
+/* MATERIALS, GLOWS, SHADOWS & INTERACTIONS — consolidated plain-CSS module.
+   Consolidates former shadows.css, effects.css, materials.css, and interactions.css.
+   Keep in exact 1:1 token sync with src/elemental-preset.css, src/index.css,
+   src/elemental-utilities.css, and src/elemental-materials.css. */
 @property --edge-angle{syntax:"<angle>";inherits:true;initial-value:0deg}
 :root{
+  /* Glows & shadows */
+  --glow-strength: 1; /* @kind other · global intensity scale for all element glows */
+  --shadow-fire: 0 0 20px rgb(var(--fire-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--fire-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop fire halo */
+  --shadow-water: 0 0 20px rgb(var(--water-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--water-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop water halo */
+  --shadow-earth: 0 0 20px rgb(var(--earth-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--earth-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop earth halo */
+  --shadow-air: 0 0 20px rgb(var(--air-glow-rgb) / calc(0.35 * var(--glow-strength))), 0 0 60px rgb(var(--air-500-rgb) / calc(0.18 * var(--glow-strength))); /* two-stop air halo */
+  --shadow-avatar: 0 0 25px rgb(var(--avatar-glow-rgb) / calc(0.5 * var(--glow-strength))), 0 0 70px rgb(var(--avatar-glow-rgb) / calc(0.25 * var(--glow-strength))); /* hero-only Aether halo */
+  --shadow-depth: 0 8px 30px rgb(var(--black-rgb) / 0.5); /* dark depth layer beneath hovered element cards */
+  --shadow-popover: 0 12px 32px rgb(var(--black-rgb) / 0.45); /* floating menus and popovers */
+
   /* Elevation: 0 flat · 1 resting · 2 raised/hover · 3 popover · 4 modal */
-  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06); /* @kind shadow · 1px top inner specular edge */
+  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09); /* @kind shadow · 1px top inner specular edge */
   --elevation-0: none; /* flat surface with optional element glow */
-  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.25); /* resting cards */
-  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.38); /* raised or scrolled navbar */
-  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.42), 0 20px 52px rgba(0, 0, 0, 0.5); /* popovers, hovered cards, featured tier */
-  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 18px rgba(0, 0, 0, 0.45), 0 36px 90px rgba(0, 0, 0, 0.6); /* modal dialogs */
+  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 2px 6px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.65); /* resting volcanic glass cards */
+  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 4px 10px rgba(0, 0, 0, 0.58), 0 14px 36px rgba(0, 0, 0, 0.72); /* raised or scrolled navbar */
+  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.6), 0 20px 52px rgba(0, 0, 0, 0.78); /* popovers, hovered cards, featured tier */
+  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 22px rgba(0, 0, 0, 0.65), 0 32px 70px rgba(0, 0, 0, 0.85); /* modal dialogs */
 
   /* Glass tiers */
   --glass-thin-bg: rgb(var(--surface-raised-rgb) / 0.42); /* translucent backing for tooltips and chips */
@@ -24,14 +35,21 @@
   --grain-opacity: 0.07; /* @kind other · subtle film grain opacity on dark heroes */
   --grain-blend: overlay; /* @kind other · blend mode for dark film grain */
 
-  /* Edge light + spotlight */
+  /* Edge light, spotlight & field focus */
   --edge-light-duration: 6s; /* @kind other · full orbit period for .edge-light comet */
   --edge-light-rgb: var(--fire-500-rgb); /* active element RGB tint for edge light & spotlight */
   --spotlight-size: 420px; /* diameter of cursor spotlight pool */
   --spotlight-strength: 0.12; /* @kind other · peak spotlight fill opacity */
   --spot-on: 0; /* @kind other · runtime channel written by motion.js */
+  --field-rgb: var(--fire-500-rgb); /* active focus halo channel for form controls */
 }
 .light {
+  --glow-strength: 0.8; /* @kind other · reduced glow multiplier on parchment */
+  --shadow-fire: 0 4px 16px rgb(var(--fire-500-rgb) / 0.2), 0 12px 40px rgb(var(--fire-500-rgb) / 0.12); /* light-mode fire drop shadow */
+  --shadow-water: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode water drop shadow */
+  --shadow-earth: 0 4px 16px rgb(var(--earth-500-rgb) / 0.2), 0 12px 40px rgb(var(--earth-500-rgb) / 0.12); /* light-mode earth drop shadow */
+  --shadow-air: 0 4px 16px rgb(var(--air-500-rgb) / 0.22), 0 12px 40px rgb(var(--air-500-rgb) / 0.14); /* light-mode air drop shadow */
+  --shadow-avatar: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode avatar drop shadow */
   --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9); /* @kind shadow · crisp bright inner edge on parchment */
   --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(60, 40, 24, 0.08), 0 2px 8px rgba(60, 40, 24, 0.06); /* light resting shadow */
   --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(60, 40, 24, 0.08), 0 10px 28px rgba(60, 40, 24, 0.1); /* light raised shadow */
@@ -44,51 +62,133 @@
   --grain-opacity: 0.05; /* @kind other · subtle grain opacity on parchment */
   --grain-blend: multiply; /* @kind other · blend mode for light film grain */
 }
-.element-water{--edge-light-rgb:var(--water-500-rgb)}
-.element-earth{--edge-light-rgb:var(--earth-500-rgb)}
-.element-air{--edge-light-rgb:var(--air-500-rgb)}
-.element-avatar{--edge-light-rgb:var(--avatar-glow-rgb)}
-.element-danger{--edge-light-rgb:var(--danger-500-rgb)}
 
-/* Rings sit over the 1px border at inset:-1px; parents that clip (.card) must not. */
+/* ---- Glows, text glows, gradients, bottom-up halos & element scopes ---- */
+.glow,.glow-fire,.glow-water,.glow-earth,.glow-air,.glow-avatar,.glow-aether,
+.glow-hover,.glow-fire-hover,.glow-water-hover,.glow-earth-hover,.glow-air-hover{
+  --_g:var(--glow-size,1);--_s:var(--glow-strength,1);
+  --_glow:0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.4 * var(--_s))),0 0 calc(50px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.18 * var(--_s)));
+  --_glow-hot:0 0 calc(26px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.5 * var(--_s))),0 0 calc(64px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.24 * var(--_s)))}
+.glow-fire,.glow-fire-hover{--glow-rgb:var(--fire-glow-rgb);--glow-ambient-rgb:var(--fire-500-rgb)}
+.glow-water,.glow-water-hover{--glow-rgb:var(--water-glow-rgb);--glow-ambient-rgb:var(--water-500-rgb)}
+.glow-earth,.glow-earth-hover{--glow-rgb:var(--earth-glow-rgb);--glow-ambient-rgb:var(--earth-500-rgb)}
+.glow-air,.glow-air-hover{--glow-rgb:var(--air-glow-rgb);--glow-ambient-rgb:var(--air-500-rgb)}
+.glow-avatar,.glow-aether{--glow-rgb:var(--avatar-glow-rgb);--glow-ambient-rgb:var(--avatar-glow-rgb);--glow-size:1.25}
+.glow,.glow-fire,.glow-water,.glow-earth,.glow-air,.glow-avatar,.glow-aether{box-shadow:var(--_glow)}
+.glow-hover,.glow-fire-hover,.glow-water-hover,.glow-earth-hover,.glow-air-hover{transition:box-shadow var(--duration-base) var(--ease-enter),border-color var(--duration-base) var(--ease-enter),transform var(--duration-base) var(--ease-enter)}
+.glow-hover:hover,.glow-fire-hover:hover,.glow-water-hover:hover,.glow-earth-hover:hover,.glow-air-hover:hover{box-shadow:var(--_glow-hot);border-color:rgb(var(--glow-rgb,var(--fire-glow-rgb)) / 0.8)}
+.glow-sm{--glow-size:0.5}.glow-md{--glow-size:1}.glow-lg{--glow-size:1.6}.glow-xl{--glow-size:2.4}
+.light .glow,.light .glow-fire,.light .glow-water,.light .glow-earth,.light .glow-air,.light .glow-avatar,.light .glow-aether,.light.glow{box-shadow:0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.22 * var(--_s))),0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.12 * var(--_s)))}
+.light .glow-hover:hover,.light .glow-fire-hover:hover,.light .glow-water-hover:hover,.light .glow-earth-hover:hover,.light .glow-air-hover:hover{box-shadow:0 calc(6px * var(--_g)) calc(20px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.28 * var(--_s))),0 calc(16px * var(--_g)) calc(48px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.16 * var(--_s)))}
+
+.text-glow,.text-glow-fire,.text-glow-water,.text-glow-earth,.text-glow-air,.text-glow-avatar,.text-glow-aether{--_s:var(--glow-strength,1);text-shadow:0 0 12px rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.7 * var(--_s))),0 0 25px rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.45 * var(--_s)))}
+.text-glow-fire{--glow-rgb:var(--fire-glow-rgb);--glow-ambient-rgb:var(--fire-400-rgb)}
+.text-glow-water{--glow-rgb:var(--water-glow-rgb);--glow-ambient-rgb:var(--water-500-rgb)}
+.text-glow-earth{--glow-rgb:var(--earth-glow-rgb);--glow-ambient-rgb:var(--earth-500-rgb)}
+.text-glow-air{--glow-rgb:var(--air-glow-rgb);--glow-ambient-rgb:var(--air-500-rgb)}
+.text-glow-avatar,.text-glow-aether{--glow-rgb:var(--avatar-glow-rgb);--glow-ambient-rgb:var(--avatar-glow-rgb)}
+.light .text-glow,.light .text-glow-fire,.light .text-glow-water,.light .text-glow-earth,.light .text-glow-air,.light .text-glow-avatar,.light .text-glow-aether{text-shadow:0 1px 10px rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.25 * var(--_s)))}
+
+.gradient-fire{background:linear-gradient(135deg,var(--color-fire-500) 0%,var(--color-fire-400) 50%,var(--color-fire-700) 100%)}
+.gradient-water{background:linear-gradient(135deg,var(--color-water-500) 0%,var(--color-water-400) 50%,var(--color-water-800) 100%)}
+.gradient-earth{background:linear-gradient(135deg,var(--color-earth-500) 0%,var(--color-earth-300) 50%,var(--color-earth-800) 100%)}
+.gradient-air{background:linear-gradient(135deg,var(--color-air-500) 0%,var(--color-air-400) 50%,var(--color-air-800) 100%)}
+.gradient-avatar{background:linear-gradient(135deg,var(--color-fire-500) 0%,var(--color-water-500) 33%,var(--color-earth-500) 66%,var(--color-air-500) 100%)}
+
+.bg-halo-fire{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--fire-glow-rgb) / 0.24) 0%,rgb(var(--fire-500-rgb) / 0.1) 44%,transparent 74%)}
+.bg-halo-water{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--water-glow-rgb) / 0.24) 0%,rgb(var(--water-500-rgb) / 0.1) 44%,transparent 74%)}
+.bg-halo-earth{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--earth-glow-rgb) / 0.24) 0%,rgb(var(--earth-500-rgb) / 0.1) 44%,transparent 74%)}
+.bg-halo-air{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--air-glow-rgb) / 0.24) 0%,rgb(var(--air-500-rgb) / 0.1) 44%,transparent 74%)}
+.bg-halo-avatar,.bg-halo-aether{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--avatar-glow-rgb) / 0.24) 0%,rgb(var(--avatar-glow-rgb) / 0.1) 44%,transparent 74%)}
+
+.element-fire{--glow-rgb:var(--fire-glow-rgb);--glow-ambient-rgb:var(--fire-500-rgb);--element-rgb:var(--fire-500-rgb);--element-primary:var(--color-fire-500);--element-hover:var(--color-fire-600);--element-active:var(--color-fire-700);--element-glow:rgb(var(--fire-500-rgb) / 0.4);--element-bg:rgb(var(--fire-500-rgb) / 0.08);--element-border:rgb(var(--fire-500-rgb) / 0.3);--element-text:var(--fire-text)}
+.element-water{--edge-light-rgb:var(--water-500-rgb);--glow-rgb:var(--water-glow-rgb);--glow-ambient-rgb:var(--water-500-rgb);--element-rgb:var(--water-500-rgb);--element-primary:var(--color-water-500);--element-hover:var(--color-water-600);--element-active:var(--color-water-700);--element-glow:rgb(var(--water-glow-rgb) / 0.4);--element-bg:rgb(var(--water-500-rgb) / 0.08);--element-border:rgb(var(--water-500-rgb) / 0.3);--element-text:var(--water-text)}
+.element-earth{--edge-light-rgb:var(--earth-500-rgb);--glow-rgb:var(--earth-glow-rgb);--glow-ambient-rgb:var(--earth-500-rgb);--element-rgb:var(--earth-500-rgb);--element-primary:var(--color-earth-500);--element-hover:var(--color-earth-600);--element-active:var(--color-earth-700);--element-glow:rgb(var(--earth-glow-rgb) / 0.4);--element-bg:rgb(var(--earth-500-rgb) / 0.08);--element-border:rgb(var(--earth-500-rgb) / 0.3);--element-text:var(--earth-text)}
+.element-air{--edge-light-rgb:var(--air-500-rgb);--glow-rgb:var(--air-glow-rgb);--glow-ambient-rgb:var(--air-500-rgb);--element-rgb:var(--air-500-rgb);--element-primary:var(--color-air-500);--element-hover:var(--color-air-600);--element-active:var(--color-air-700);--element-glow:rgb(var(--air-glow-rgb) / 0.4);--element-bg:rgb(var(--air-500-rgb) / 0.08);--element-border:rgb(var(--air-500-rgb) / 0.3);--element-text:var(--air-text)}
+.element-avatar,.element-aether{--edge-light-rgb:var(--avatar-glow-rgb);--glow-rgb:var(--avatar-glow-rgb);--glow-ambient-rgb:var(--avatar-glow-rgb);--element-rgb:var(--avatar-glow-rgb);--element-primary:var(--color-avatar-glow);--element-hover:var(--color-avatar-glow);--element-active:var(--color-avatar-glow);--element-glow:rgb(var(--avatar-glow-rgb) / 0.4);--element-bg:rgb(var(--avatar-glow-rgb) / 0.08);--element-border:rgb(var(--avatar-glow-rgb) / 0.3);--element-text:var(--avatar-text)}
+.element-danger{--edge-light-rgb:var(--danger-500-rgb);--glow-rgb:var(--danger-glow-rgb);--glow-ambient-rgb:var(--danger-500-rgb);--element-rgb:var(--danger-500-rgb);--element-primary:var(--color-danger-500);--element-hover:var(--color-danger-600);--element-active:var(--color-danger-700);--element-glow:rgb(var(--danger-500-rgb) / 0.4);--element-bg:rgb(var(--danger-500-rgb) / 0.08);--element-border:rgb(var(--danger-500-rgb) / 0.3);--element-text:var(--danger-text)}
+
+/* ---- Materials: elevation, glass, grain, edge light, spotlight, featured ---- */
 .edge-light,.border-gradient,[data-spotlight]{overflow:visible}
 .navbar-edge{box-shadow:var(--edge-highlight)}
-.navbar.elevation-2{transition:box-shadow var(--motion-duration-fast) var(--motion-ease)}
-
-/* ---- Elevation ---- */
+.navbar.elevation-2{transition:box-shadow var(--duration-base) var(--motion-ease)}
 .elevation-0{box-shadow:var(--elevation-glow,0 0 transparent)}
 .elevation-1{box-shadow:var(--elevation-1),var(--elevation-glow,0 0 transparent)}
 .elevation-2{box-shadow:var(--elevation-2),var(--elevation-glow,0 0 transparent)}
 .elevation-3{box-shadow:var(--elevation-3),var(--elevation-glow,0 0 transparent)}
 .elevation-4{box-shadow:var(--elevation-4),var(--elevation-glow,0 0 transparent)}
-.elevation-lift{transition:box-shadow var(--motion-duration-fast) var(--motion-ease),transform var(--motion-duration-fast) var(--motion-ease)}
+.elevation-lift{transition:box-shadow var(--duration-base) var(--motion-ease),transform var(--duration-base) var(--motion-ease)}
 .elevation-lift:hover{box-shadow:var(--elevation-3),var(--elevation-glow,0 0 transparent);transform:translateY(-2px)}
 
-/* ---- Glass tiers ---- */
 :where(.glass-thin,.glass,.glass-thick){position:relative;isolation:isolate}
 .glass-thin{background:var(--glass-thin-bg);backdrop-filter:var(--glass-thin-blur);-webkit-backdrop-filter:var(--glass-thin-blur)}
 .glass{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
 .glass-thick{background:var(--glass-thick-bg);backdrop-filter:var(--glass-thick-blur);-webkit-backdrop-filter:var(--glass-thick-blur)}
 
-/* ---- Gradient border (1px lit edge, brightest on top) ---- */
 :where(.border-gradient){position:relative}.border-gradient{border-color:transparent!important}
 .border-gradient::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:var(--border-gradient,var(--glass-edge));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 
-/* ---- Grain overlay ---- */
 .grain{position:relative;isolation:isolate}
 .grain::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:var(--grain-opacity);mix-blend-mode:var(--grain-blend);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:160px 160px}
 .light .grain::after,.grain.light::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.14 0 0 0 0 0.08 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-/* ---- Edge light: a comet of element color orbiting the border ----
-   Reserve for ONE featured surface per view (pricing "popular", hero card).
-   The orbit is driven by assets/motion.js writing --edge-angle each frame. */
 .edge-light{position:relative;isolation:isolate;border-color:transparent!important}
 .edge-light::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--edge-angle),rgb(var(--edge-light-rgb) / 0.12) 0deg,rgb(var(--edge-light-rgb) / 0.12) 220deg,rgb(var(--edge-light-rgb) / 0.9) 300deg,rgb(var(--white-rgb) / 0.95) 320deg,rgb(var(--edge-light-rgb) / 0.12) 345deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .edge-light::after{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;pointer-events:none;background:conic-gradient(from var(--edge-angle),transparent 0deg,transparent 260deg,rgb(var(--edge-light-rgb) / 0.55) 315deg,transparent 350deg);filter:blur(14px);opacity:0.7}
 
-/* ---- Cursor spotlight (driven by assets/motion.js: [data-spotlight]) ----
-   Light pools under the pointer on the fill AND brightens the border nearest it. */
+/* Standard interactive planes: outer 1.5px perimeter rim only (Stage 6b-B). */
 [data-spotlight]{position:relative;isolation:isolate}
-[data-spotlight]>.spotlight-fill,[data-spotlight]::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;transition:opacity var(--motion-duration-fast) var(--motion-ease);opacity:var(--spot-on)}
-[data-spotlight]::before{padding:1px;background:radial-gradient(calc(var(--spotlight-size) * 0.6) circle at var(--pointer-x) var(--pointer-y),rgb(var(--edge-light-rgb) / 0.85),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2}
-[data-spotlight]{background-image:radial-gradient(var(--spotlight-size) circle at var(--pointer-x) var(--pointer-y),rgb(var(--edge-light-rgb) / calc(var(--spotlight-strength) * var(--spot-on))),transparent 60%)}
+[data-spotlight]>.spotlight-fill,[data-spotlight]::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;transition:opacity var(--duration-base) var(--motion-ease);opacity:var(--spot-on)}
+[data-spotlight]::before{padding:1.5px;background:radial-gradient(calc(var(--spotlight-size) * 0.55) circle at var(--pointer-x) var(--pointer-y),rgb(var(--edge-light-rgb) / 0.9),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2}
+
+/* Featured section (max 1 per view): dual-layer external aura + 10% inner warmth (Stage 6b-C). */
+.surface-featured{position:relative;isolation:isolate;background-image:radial-gradient(120% 80% at 50% 104%,rgb(var(--edge-light-rgb) / 0.1) 0%,transparent 58%);border-color:rgb(var(--edge-light-rgb) / 0.34);box-shadow:var(--elevation-3),0 8px 30px rgb(var(--edge-light-rgb) / calc(0.18 * var(--glow-strength,1)))}
+
+/* ---- Micro-interactions: button sheen, fields, checkboxes, toggles, stat flash ---- */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgb(var(--white-rgb) / var(--sheen-strength,0.26)) 48%,rgb(var(--white-rgb) / calc(var(--sheen-strength,0.26) * 0.4)) 54%,transparent 70%);transform:translateX(-110%);transition:transform 0s linear var(--duration-slow)}
+.btn:hover::after{transform:translateX(110%);transition:transform calc(var(--ui-duration) * 3.2) var(--ease-standard)}
+.btn-outline,.btn-ghost{--sheen-strength:0.08 /* @kind other */}
+.btn-air{--sheen-strength:0.3 /* @kind other */}
+.btn-no-sheen::after,.btn:disabled::after{display:none}
+.em-burst-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:visible}
+.em-burst-layer>i{position:absolute;left:0;top:0;display:block;border-radius:50%;will-change:transform,opacity}
+
+.field-fire{--field-rgb:var(--fire-500-rgb);--field-text:var(--fire-text)}
+.field-water{--field-rgb:var(--water-500-rgb);--field-text:var(--water-text)}
+.field-earth{--field-rgb:var(--earth-500-rgb);--field-text:var(--earth-text)}
+.field-air{--field-rgb:var(--air-500-rgb);--field-text:var(--air-text)}
+.field-avatar,.field-aether{--field-rgb:var(--avatar-glow-rgb);--field-text:var(--avatar-text)}
+.field-danger{--field-rgb:var(--danger-500-rgb);--field-text:var(--danger-text)}
+.input:focus,.select:focus,.textarea:focus{border-color:rgb(var(--field-rgb));box-shadow:0 0 0 3px rgb(var(--field-rgb) / 0.2),0 0 18px rgb(var(--field-rgb) / calc(0.16 * var(--glow-strength,1)));background:var(--color-surface-base);animation:field-bloom var(--duration-moderate) var(--ease-enter)}
+:is(.input,.select,.textarea)[aria-invalid="true"]{--field-rgb:var(--danger-500-rgb);border-color:var(--color-danger-400)}
+@keyframes field-bloom{0%{box-shadow:0 0 0 0 rgb(var(--field-rgb) / 0.55),0 0 0 rgb(var(--field-rgb) / 0)}45%{box-shadow:0 0 0 6px rgb(var(--field-rgb) / 0.18),0 0 30px rgb(var(--field-rgb) / calc(0.32 * var(--glow-strength,1)))}}
+.field{display:flex;flex-direction:column;gap:var(--space-1);width:100%}
+.field-control{position:relative;display:block}
+.field-line{position:absolute;left:10%;right:10%;bottom:0;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgb(var(--field-rgb)) 25%,rgb(var(--field-rgb)) 75%,transparent);box-shadow:0 0 10px rgb(var(--field-rgb) / 0.6);transform:scaleX(0);transform-origin:left center;opacity:0;transition:transform var(--duration-moderate) var(--ease-enter),opacity var(--duration-fast) var(--ease-enter)}
+.field-control:focus-within .field-line{transform:scaleX(1);opacity:1}
+.field-label{transition:color var(--duration-fast) var(--ease-enter)}
+.field:focus-within .field-label{color:var(--field-text,var(--fire-text))}
+
+.check{position:relative;display:inline-grid;place-items:center;flex:none}
+.check>.checkbox{appearance:none;-webkit-appearance:none;margin:0;grid-area:1/1;display:block;transition:background-color var(--duration-fast) var(--ease-enter),border-color var(--duration-fast) var(--ease-enter),box-shadow var(--duration-base) var(--ease-enter)}
+.check>.checkbox:hover{border-color:rgb(var(--field-rgb) / 0.7)}
+.check>.checkbox:focus-visible{outline:2px solid rgb(var(--field-rgb));outline-offset:2px}
+.check>.checkbox:checked{background:rgb(var(--field-rgb));border-color:rgb(var(--field-rgb));box-shadow:0 0 12px rgb(var(--field-rgb) / calc(0.45 * var(--glow-strength,1)));animation:check-pop var(--duration-moderate) var(--ease-spring)}
+.check-mark{grid-area:1/1;width:0.8rem;height:0.8rem;pointer-events:none;overflow:visible}
+.check-mark path{fill:none;stroke:var(--color-on-fill);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--duration-instant) var(--ease-exit)}
+.check>.checkbox:checked+.check-mark path{stroke-dashoffset:0;transition:stroke-dashoffset var(--duration-base) var(--ease-enter) 60ms}
+@keyframes check-pop{0%{transform:scale(0.8)}100%{transform:scale(1)}}
+
+.toggle-switch:active .toggle-slider:before{transform:scaleX(1.28);transform-origin:left center}
+.toggle-switch:active input:checked+.toggle-slider:before{transform:translateX(0.92rem) scaleX(1.28)}
+
+.stat-value{font-variant-numeric:tabular-nums}
+.stat-card[data-flash="up"]{animation:stat-flash-up var(--duration-slower) var(--ease-enter)}
+.stat-card[data-flash="down"]{animation:stat-flash-down var(--duration-slower) var(--ease-enter)}
+.stat-card[data-flash="up"] .stat-delta{animation:stat-nudge-up var(--duration-moderate) var(--ease-spring)}
+.stat-card[data-flash="down"] .stat-delta{animation:stat-nudge-down var(--duration-moderate) var(--ease-spring)}
+@keyframes stat-flash-up{0%{box-shadow:inset 0 0 0 1px rgb(var(--earth-500-rgb) / 0.9),0 0 26px rgb(var(--earth-glow-rgb) / calc(0.35 * var(--glow-strength,1)));background-color:rgb(var(--earth-500-rgb) / 0.1)}}
+@keyframes stat-flash-down{0%{box-shadow:inset 0 0 0 1px rgb(var(--fire-500-rgb) / 0.9),0 0 26px rgb(var(--fire-glow-rgb) / calc(0.35 * var(--glow-strength,1)));background-color:rgb(var(--fire-500-rgb) / 0.1)}}
+@keyframes stat-nudge-up{0%{transform:translateY(4px);opacity:.4}}
+@keyframes stat-nudge-down{0%{transform:translateY(-4px);opacity:.4}}

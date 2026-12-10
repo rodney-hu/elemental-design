@@ -3,7 +3,7 @@
 :root {
   --radius-sm: 4px; /* checkboxes, nav links, tooltips */
   --radius-md: 6px; /* buttons, inputs, selects, textareas */
-  --radius-lg: 8px; /* cards, stat cards, data tables */
+  --radius-lg: 10px; /* cards, stat cards, data tables */
   --radius-xl: 12px; /* modals, pricing cards (card ceiling) */
   --radius-full: 9999px; /* badges and toggle switches only */
 }

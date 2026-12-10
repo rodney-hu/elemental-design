@@ -38,7 +38,7 @@ function Ramp({ family }) {
 function PaletteBlock({ family, title }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }} data-reveal>
-      <h3 className="brush" style={{ margin: 0, fontSize: '1.75rem' }}>{title}</h3>
+      <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.25rem', letterSpacing: 'var(--tracking-display)' }}>{title}</h3>
       <Ramp family={family} />
     </div>
   );
@@ -58,15 +58,15 @@ export default function LandingScreen({ onToast, onModal }) {
         style={{ borderBottom: '1px solid var(--color-border-subtle)' }}
         eyebrow={<>
           <Badge element="fire">Fire Primary</Badge>
-          <Badge element="water">Water</Badge>
-          <Badge element="earth">Earth</Badge>
-          <Badge element="air">Air</Badge>
-          <Badge element="avatar">Elemental State</Badge>
+          <Badge element="water" dot>Water</Badge>
+          <Badge element="earth" dot>Earth</Badge>
+          <Badge element="air" dot>Air</Badge>
+          <Badge element="aether" dot>Aether</Badge>
         </>}
-        title={<>Harness the Elements<br />in Your UI</>}
-        subtitle="A complete dark-theme design system. Token-driven surfaces, elemental glows, and pre-built components for SaaS, landing pages, and web applications."
+        title={<>Luminous Obsidian<br />Energy System</>}
+        subtitle="Deep specular dark surfaces, generous negative space, and single-element bottom-up light for SaaS, landing pages, and web applications."
         actions={<>
-          <Button element={element} size="lg" className="motion-gradient-drift-slow" onClick={onToast}>Unleash Toast</Button>
+          <Button element={element} size="lg" className="motion-gradient-drift-slow" onClick={onToast}>Trigger Toast</Button>
           <Button variant="outline" size="lg" onClick={onModal}>Open Modal</Button>
         </>}
       >
@@ -99,28 +99,24 @@ export default function LandingScreen({ onToast, onModal }) {
           <div className="sec-head" data-reveal>
             <Badge element="air" style={{ width: 'fit-content' }}>02. Typography</Badge>
             <h2>Type Hierarchy</h2>
-            <p>Cinzel for the hero, Inter for body copy and headings, the Elemental Brush face for standalone single-line headings, JetBrains Mono for code.</p>
+            <p>Core 3-font architectural stack: Cinzel for hero authority, Inter for headings and body copy, JetBrains Mono for uppercase labels and code. Optional Elemental Brush loads via elemental-design/brush.css.</p>
           </div>
           <Card style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-stagger>
             <div style={{ borderBottom: '1px solid var(--color-border-subtle)', paddingBottom: '1rem' }}>
-              <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Display XL / Cinzel 800 / 72px</p>
-              <h1 style={{ margin: 0, fontFamily: 'var(--font-hero)', fontWeight: 800, fontSize: 'var(--text-hero)', lineHeight: 'var(--leading-tight)', letterSpacing: 'var(--tracking-display)', color: 'var(--fire-text)' }}>The Fire</h1>
-            </div>
-            <div style={{ borderBottom: '1px solid var(--color-border-subtle)', paddingBottom: '1rem' }}>
-              <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Brush heading / Elemental Brush / 40px</p>
-              <h2 className="brush" style={{ margin: 0, fontSize: '2.5rem', color: 'var(--color-water-500)' }}>Water</h2>
+              <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Display XL / Cinzel 800 / 80px</p>
+              <h1 style={{ margin: 0, fontFamily: 'var(--font-hero)', fontWeight: 800, fontSize: 'var(--text-hero)', lineHeight: 'var(--leading-tight)', letterSpacing: 'var(--tracking-display)', color: 'var(--fire-text)' }}>Clarity From The Void</h1>
             </div>
             <div style={{ borderBottom: '1px solid var(--color-border-subtle)', paddingBottom: '1rem' }}>
               <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Heading LG / Inter 800 / 32px</p>
-              <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '2rem', letterSpacing: 'var(--tracking-display)' }}>Master All Four Elements</h2>
+              <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '2rem', letterSpacing: 'var(--tracking-display)' }}>Single-Element Scope Discipline</h2>
             </div>
             <div style={{ borderBottom: '1px solid var(--color-border-subtle)', paddingBottom: '1rem' }}>
               <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Body LG / Inter / 18px</p>
-              <p style={{ margin: 0, fontSize: '1.125rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>Water is the element of change. Earth is the element of substance. Fire is the element of power. Air is the element of freedom.</p>
+              <p style={{ margin: 0, fontSize: '1.125rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>Energy is never created or destroyed. It shifts form across quiet obsidian planes built for focus and generous negative space.</p>
             </div>
             <div>
-              <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Code / JetBrains Mono / 14px</p>
-              <code className="code-block" style={{ display: 'block', width: 'fit-content' }}>const elementalMaster = new Elemental('Sky Drift');</code>
+              <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Code / JetBrains Mono / 13px</p>
+              <code className="code-block" style={{ display: 'block', width: 'fit-content' }}>import 'elemental-design'; // optional: import 'elemental-design/brush.css';</code>
             </div>
           </Card>
         </section>

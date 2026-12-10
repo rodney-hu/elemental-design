@@ -144,16 +144,18 @@
     transform: translateY(var(--ui-lift));
   }
 
-  .btn-avatar {
+  .btn-avatar,
+  .btn-aether {
     background: var(--color-ink);
     color: var(--color-on-fill);
     border: 1px solid rgb(var(--avatar-glow-rgb) / 0.6);
     box-shadow: 0 0 20px rgb(var(--avatar-glow-rgb) / 0.4);
-    animation: avatar-state-cycle 8s infinite linear;
   }
 
-  .btn-avatar:hover {
-    transform: translateY(-2px) scale(1.02);
+  .btn-avatar:hover,
+  .btn-aether:hover {
+    transform: translateY(var(--ui-lift));
+    box-shadow: 0 0 26px rgb(var(--avatar-glow-rgb) / 0.5), 0 0 50px rgb(var(--avatar-glow-rgb) / 0.22);
   }
 
   .btn-danger {
@@ -250,11 +252,13 @@
     box-shadow: var(--shadow-depth), 0 0 25px rgb(var(--air-glow-rgb) / 0.25);
   }
 
-  .card-avatar {
+  .card-avatar,
+  .card-aether {
     border: 1px solid rgb(var(--avatar-glow-rgb) / 0.3);
   }
 
-  .card-avatar:hover {
+  .card-avatar:hover,
+  .card-aether:hover {
     border-color: rgb(var(--avatar-glow-rgb) / 0.7);
     box-shadow: var(--shadow-depth), 0 0 25px rgb(var(--avatar-glow-rgb) / 0.25);
   }
@@ -681,7 +685,8 @@
     border: 1px solid rgb(var(--air-500-rgb) / 0.35);
   }
 
-  .badge-avatar {
+  .badge-avatar,
+  .badge-aether {
     background: rgb(var(--avatar-glow-rgb) / 0.15);
     color: var(--avatar-text);
     border: 1px solid rgb(var(--avatar-glow-rgb) / 0.4);
@@ -692,6 +697,50 @@
     background: rgb(var(--danger-500-rgb) / 0.15);
     color: var(--danger-text);
     border: 1px solid rgb(var(--danger-500-rgb) / 0.35);
+  }
+
+  /* 90/8/2 Neutral-Backed Micro-Dot Semantic Pills (Stage 5A) */
+  .badge-dot {
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-default);
+  }
+
+  .badge-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    flex: none;
+    background: var(--badge-dot-color, var(--fire-text));
+    box-shadow: 0 0 8px rgb(var(--badge-dot-rgb, var(--fire-glow-rgb)) / 0.6);
+  }
+
+  .badge-dot.badge-fire,
+  .badge-dot.badge-danger {
+    --badge-dot-color: var(--fire-text);
+    --badge-dot-rgb: var(--fire-glow-rgb);
+  }
+
+  .badge-dot.badge-water {
+    --badge-dot-color: var(--water-text);
+    --badge-dot-rgb: var(--water-glow-rgb);
+  }
+
+  .badge-dot.badge-earth {
+    --badge-dot-color: var(--earth-text);
+    --badge-dot-rgb: var(--earth-glow-rgb);
+  }
+
+  .badge-dot.badge-air {
+    --badge-dot-color: var(--air-text);
+    --badge-dot-rgb: var(--air-glow-rgb);
+  }
+
+  .badge-dot.badge-avatar,
+  .badge-dot.badge-aether {
+    --badge-dot-color: var(--avatar-text);
+    --badge-dot-rgb: var(--avatar-glow-rgb);
   }
 
   /* .table-elemental is the old name, kept as an alias. */
@@ -813,7 +862,8 @@
     color: var(--air-text);
   }
 
-  .alert-avatar {
+  .alert-avatar,
+  .alert-aether {
     background: rgb(var(--avatar-glow-rgb) / 0.1);
     border-color: rgb(var(--avatar-glow-rgb) / 0.4);
     color: var(--avatar-text);
@@ -823,6 +873,36 @@
     background: rgb(var(--danger-500-rgb) / 0.1);
     border-color: rgb(var(--danger-500-rgb) / 0.4);
     color: var(--danger-text);
+  }
+
+  /* 90/8/2 Neutral-Backed Inline Alert with 2px Left Semantic Edge (Stage 5A) */
+  .alert-neutral {
+    background: var(--color-surface-base);
+    border-color: var(--color-border-default);
+    border-left-width: 2px;
+    color: var(--color-text-primary);
+  }
+
+  .alert-neutral.alert-fire,
+  .alert-neutral.alert-danger {
+    border-left-color: var(--fire-text);
+  }
+
+  .alert-neutral.alert-water {
+    border-left-color: var(--water-text);
+  }
+
+  .alert-neutral.alert-earth {
+    border-left-color: var(--earth-text);
+  }
+
+  .alert-neutral.alert-air {
+    border-left-color: var(--air-text);
+  }
+
+  .alert-neutral.alert-avatar,
+  .alert-neutral.alert-aether {
+    border-left-color: var(--avatar-text);
   }
 
   /* ==========================================

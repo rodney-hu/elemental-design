@@ -1,13 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-/* Webfonts.
-
-   ELEMENTAL BRUSH (brush accent; released as Avatar Airbender by FontGet.com)
-   — vendored in assets/fonts/. Free for
-   personal and commercial use; credit FontGet.com if the font file is
-   redistributed (see assets/fonts/LICENSE-AvatarAirbender.txt).
-
-   Cinzel is vendored in assets/fonts/ (SIL OFL). Inter and JetBrains Mono load from the Google CDN
-   via the @import above — it must stay the first rule in this file or
-   browsers drop it. */
-@font-face{font-family:"Elemental Brush";src:url("../assets/fonts/AvatarAirbender.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+/* Core 3-font architectural stack: Cinzel (vendored, SIL OFL), Inter, and JetBrains Mono.
+   Optional Elemental Brush accent lives in ./brush.css (`elemental-design/brush.css`). */
 @font-face{font-family:"Cinzel";src:url("../assets/fonts/Cinzel.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}

@@ -1,0 +1,4 @@
+/* Optional Accent Extension: Elemental Brush (plain-CSS mirror of src/elemental-brush.css).
+   Released as Avatar Airbender by FontGet.com (see ../assets/fonts/LICENSE-AvatarAirbender.txt). */
+@font-face{font-family:"Elemental Brush";src:url("../assets/fonts/AvatarAirbender.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+.brush{font-family:var(--font-brush);font-weight:400;letter-spacing:var(--tracking-brush);line-height:var(--leading-brush)}

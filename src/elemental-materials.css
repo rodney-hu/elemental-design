@@ -23,12 +23,12 @@
 
 :root {
   /* Elevation: 0 flat · 1 resting · 2 raised/hover · 3 popover · 4 modal */
-  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06); /* 1px top inner specular edge */
+  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09); /* 1px top inner specular edge */
   --elevation-0: none; /* flat surface with optional element glow */
-  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.25); /* resting cards */
-  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.38); /* raised or scrolled navbar */
-  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.42), 0 20px 52px rgba(0, 0, 0, 0.5); /* popovers, hovered cards, featured tier */
-  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 18px rgba(0, 0, 0, 0.45), 0 36px 90px rgba(0, 0, 0, 0.6); /* modal dialogs */
+  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 2px 6px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.65); /* resting volcanic glass cards */
+  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 4px 10px rgba(0, 0, 0, 0.58), 0 14px 36px rgba(0, 0, 0, 0.72); /* raised or scrolled navbar */
+  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.6), 0 20px 52px rgba(0, 0, 0, 0.78); /* popovers, hovered cards, featured tier */
+  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 22px rgba(0, 0, 0, 0.65), 0 32px 70px rgba(0, 0, 0, 0.85); /* modal dialogs */
   /* Glass tiers */
   --glass-thin-bg: rgb(var(--surface-raised-rgb) / 0.42); /* translucent backing for tooltips and chips */
   --glass-thin-blur: blur(8px) saturate(140%); /* light backdrop blur for thin glass */
@@ -74,7 +74,8 @@
   --edge-light-rgb: var(--air-500-rgb);
 }
 
-.element-avatar {
+.element-avatar,
+.element-aether {
   --edge-light-rgb: var(--avatar-glow-rgb);
 }
 
@@ -93,7 +94,7 @@
   }
 
   .navbar.elevation-2 {
-    transition: box-shadow var(--motion-duration-fast) var(--motion-ease);
+    transition: box-shadow var(--duration-base) var(--motion-ease);
   }
 
   /* ---- Elevation ---- */
@@ -118,7 +119,7 @@
   }
 
   .elevation-lift {
-    transition: box-shadow var(--motion-duration-fast) var(--motion-ease), transform var(--motion-duration-fast) var(--motion-ease);
+    transition: box-shadow var(--duration-base) var(--motion-ease), transform var(--duration-base) var(--motion-ease);
   }
 
   .elevation-lift:hover {
@@ -232,7 +233,8 @@
   }
 
   /* ---- Cursor spotlight (driven by design-system/assets/motion.js: [data-spotlight]) ----
-     Light pools under the pointer on the fill AND brightens the border nearest it. */
+     Standard interactive planes keep a pure calm obsidian interior and illuminate
+     only the outer 1.5px perimeter rim nearest the pointer (Stage 6b-B). */
   [data-spotlight] {
     position: relative;
     isolation: isolate;
@@ -244,21 +246,27 @@
     inset: -1px;
     border-radius: inherit;
     pointer-events: none;
-    transition: opacity var(--motion-duration-fast) var(--motion-ease);
+    transition: opacity var(--duration-base) var(--motion-ease);
     opacity: var(--spot-on);
   }
 
   [data-spotlight]::before {
-    padding: 1px;
-    background: radial-gradient(calc(var(--spotlight-size) * 0.6) circle at var(--pointer-x) var(--pointer-y), rgb(var(--edge-light-rgb) / 0.85), transparent 70%);
+    padding: 1.5px;
+    background: radial-gradient(calc(var(--spotlight-size) * 0.55) circle at var(--pointer-x) var(--pointer-y), rgb(var(--edge-light-rgb) / 0.9), transparent 70%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     z-index: 2;
   }
 
-  [data-spotlight] {
-    background-image: radial-gradient(var(--spotlight-size) circle at var(--pointer-x) var(--pointer-y), rgb(var(--edge-light-rgb) / calc(var(--spotlight-strength) * var(--spot-on))), transparent 60%);
+  /* ---- Featured Section Dual-Layer Light (max 1 per view, Stage 6b-C) ----
+     Combines subtle 10% bottom-up internal warmth with a glowing external under-aura. */
+  .surface-featured {
+    position: relative;
+    isolation: isolate;
+    background-image: radial-gradient(120% 80% at 50% 104%, rgb(var(--edge-light-rgb) / 0.1) 0%, transparent 58%);
+    border-color: rgb(var(--edge-light-rgb) / 0.34);
+    box-shadow: var(--elevation-3), 0 8px 30px rgb(var(--edge-light-rgb) / calc(0.18 * var(--glow-strength, 1)));
   }
 
   /* ==========================================
@@ -332,27 +340,28 @@
     --field-text: var(--fire-text);
   }
 
-  .field-water, .input-water {
+  .field-water {
     --field-rgb: var(--water-500-rgb);
     --field-text: var(--water-text);
   }
 
-  .field-earth, .input-earth {
+  .field-earth {
     --field-rgb: var(--earth-500-rgb);
     --field-text: var(--earth-text);
   }
 
-  .field-air, .input-air {
+  .field-air {
     --field-rgb: var(--air-500-rgb);
     --field-text: var(--air-text);
   }
 
-  .field-avatar, .input-avatar {
+  .field-avatar,
+  .field-aether {
     --field-rgb: var(--avatar-glow-rgb);
     --field-text: var(--avatar-text);
   }
 
-  .field-danger, .input-danger {
+  .field-danger {
     --field-rgb: var(--danger-500-rgb);
     --field-text: var(--danger-text);
   }

@@ -3,7 +3,7 @@
    Status names are aliases: success -> earth, warning -> air, info -> water.
    danger has its own tokens (--color-danger-*), which point at fire for now. */
 export const ELEMENTS = ['fire', 'water', 'earth', 'air', 'avatar'];
-export const ALIASES = { success: 'earth', warning: 'air', info: 'water' };
+export const ALIASES = { success: 'earth', warning: 'air', info: 'water', aether: 'avatar' };
 
 /* Returns the canonical color name, or `fallback` for anything unknown.
    Pass allowDanger=false for components that have no danger style. */

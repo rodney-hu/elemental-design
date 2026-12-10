@@ -54,9 +54,11 @@
   --air-900-rgb: 58 48 0; /* @kind color · darkest bronze shade */
   --air-glow-rgb: 255 215 0; /* @kind color · core halo for air elements */
 
-  /* ELEMENTAL STATE & DANGER CHANNELS */
-  --avatar-glow-rgb: 0 255 255; /* @kind color · hero-only cyan Elemental State highlight */
-  --avatar-amber-rgb: 255 204 0; /* @kind color · secondary warm spark in Elemental State */
+  /* ELEMENTAL STATE (AETHER) & DANGER CHANNELS */
+  --avatar-glow-rgb: 0 255 255; /* @kind color · hero-only cyan Aether highlight */
+  --avatar-amber-rgb: 255 204 0; /* @kind color · secondary warm spark in Aether state */
+  --aether-glow-rgb: var(--avatar-glow-rgb); /* @kind color · canonical Aether glow channel */
+  --aether-amber-rgb: var(--avatar-amber-rgb); /* @kind color · canonical Aether amber channel */
   --danger-500-rgb: var(--fire-500-rgb); /* @kind color · danger fill channel aliased to fire-500 */
   --danger-glow-rgb: var(--fire-glow-rgb); /* @kind color · danger halo channel aliased to fire-glow */
 
@@ -64,13 +66,13 @@
   --white-rgb: 255 255 255; /* @kind color · pure white channel for fill labels and specular edges */
   --black-rgb: 0 0 0; /* @kind color · pure black channel for depth shadows and scrims */
   --ink-rgb: 13 13 13; /* @kind color · dark ink on bright fills such as Air buttons */
-  --text-primary-rgb: 240 240 240; /* @kind color · primary headings and body copy on dark */
-  --text-secondary-rgb: 160 160 160; /* @kind color · subtitles and secondary labels on dark */
+  --text-primary-rgb: 243 244 246; /* @kind color · primary headings and body copy on dark */
+  --text-secondary-rgb: 156 163 175; /* @kind color · subtitles and secondary labels on dark */
   --text-muted-rgb: 150 150 150; /* @kind color · captions and metadata (>= 4.5:1 on overlay) */
   --text-disabled-rgb: 68 68 68; /* @kind color · inactive controls and disabled state text */
-  --border-subtle-rgb: 31 31 31; /* @kind color · resting card & divider 1px hairlines */
-  --border-default-rgb: 42 42 42; /* @kind color · default input and container borders */
-  --border-strong-rgb: 58 58 58; /* @kind color · hovered outlines, focusable boundaries, popovers */
+  --border-subtle-rgb: 26 28 34; /* @kind color · resting card & divider 1px hairlines */
+  --border-default-rgb: 40 43 52; /* @kind color · default input and container borders */
+  --border-strong-rgb: 58 62 74; /* @kind color · hovered outlines, focusable boundaries, popovers */
 
   /* DERIVED FIRE TOKENS */
   --color-fire-50: rgb(var(--fire-50-rgb)); /* fire ramp step 50 */
@@ -149,9 +151,11 @@
   --color-danger-800: var(--color-fire-800); /* danger alias 800 */
   --color-danger-900: var(--color-fire-900); /* danger alias 900 */
   --color-danger-glow: var(--color-fire-glow); /* danger core halo */
-  --color-avatar-glow: rgb(var(--avatar-glow-rgb)); /* hero-only cyan Elemental State highlight */
-  --color-avatar-white: rgb(var(--white-rgb)); /* white flash point in Elemental State */
-  --color-avatar-amber: rgb(var(--avatar-amber-rgb)); /* warm amber accent in Elemental State */
+  --color-avatar-glow: rgb(var(--avatar-glow-rgb)); /* hero-only cyan Aether highlight */
+  --color-avatar-white: rgb(var(--white-rgb)); /* white flash point in Aether state */
+  --color-avatar-amber: rgb(var(--avatar-amber-rgb)); /* warm amber accent in Aether state */
+  --color-aether-glow: var(--color-avatar-glow); /* canonical Aether glow color */
+  --color-aether-amber: var(--color-avatar-amber); /* canonical Aether amber accent */
 
   /* DERIVED TEXT, BORDER & FILL TOKENS */
   --color-text-primary: rgb(var(--text-primary-rgb)); /* primary headings and body copy */
@@ -173,6 +177,7 @@
   --earth-text: var(--color-earth-300); /* AA-safe green text for dark badges & alerts */
   --air-text: var(--color-air-400); /* AA-safe gold text for dark badges & alerts */
   --avatar-text: var(--color-avatar-glow); /* hero-only cyan text accent */
+  --aether-text: var(--avatar-text); /* canonical Aether text accent */
   --danger-text: var(--fire-text); /* AA-safe danger text aliased to fire-text */
   --danger-link: var(--fire-text); /* AA-safe danger link aliased to fire-link */
 }

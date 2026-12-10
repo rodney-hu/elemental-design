@@ -61,9 +61,11 @@
   --air-900-rgb: 58 48 0; /* @kind color · darkest bronze shade */
   --air-glow-rgb: 255 215 0; /* @kind color · core halo for air elements */
 
-  /* Elemental State (avatar) & Danger channel aliases */
-  --avatar-glow-rgb: 0 255 255; /* @kind color · hero-only cyan Elemental State highlight */
-  --avatar-amber-rgb: 255 204 0; /* @kind color · secondary warm spark in Elemental State */
+  /* Elemental State (Aether / legacy avatar) & Danger channel aliases */
+  --avatar-glow-rgb: 0 255 255; /* @kind color · hero-only cyan Aether highlight */
+  --avatar-amber-rgb: 255 204 0; /* @kind color · secondary warm spark in Aether state */
+  --aether-glow-rgb: var(--avatar-glow-rgb); /* @kind color · canonical Aether glow channel */
+  --aether-amber-rgb: var(--avatar-amber-rgb); /* @kind color · canonical Aether amber channel */
   --danger-500-rgb: var(--fire-500-rgb); /* @kind color · danger fill channel aliased to fire-500 */
   --danger-glow-rgb: var(--fire-glow-rgb); /* @kind color · danger halo channel aliased to fire-glow */
 
@@ -72,12 +74,12 @@
   --black-rgb: 0 0 0; /* @kind color · pure black channel for depth shadows and scrims */
   --ink-rgb: 13 13 13; /* @kind color · dark ink on bright fills such as Air buttons */
 
-  /* Stepped 5-tier dark surfaces (>= 1.10:1 adjacent separation) */
-  --surface-void-rgb: 6 6 6; /* @kind color · Tier 0 page canvas background */
-  --surface-base-rgb: 20 20 20; /* @kind color · Tier 1 resting cards, navbar, sidebar */
-  --surface-raised-rgb: 30 30 30; /* @kind color · Tier 2 inputs, table headers, raised cards */
-  --surface-elevated-rgb: 39 39 39; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
-  --surface-overlay-rgb: 47 47 47; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
+  /* Stepped 5-tier Deep Void Specular Obsidian surfaces (>= 1.08:1 adjacent separation) */
+  --surface-void-rgb: 3 3 4; /* @kind color · Tier 0 deep void page canvas background */
+  --surface-base-rgb: 15 16 20; /* @kind color · Tier 1 resting cards, navbar, sidebar */
+  --surface-raised-rgb: 24 26 32; /* @kind color · Tier 2 inputs, table headers, raised cards */
+  --surface-elevated-rgb: 33 36 44; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
+  --surface-overlay-rgb: 42 46 56; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
 
   /* Stepped 5-tier light parchment surfaces (>= 1.05:1 adjacent separation) */
   --surface-light-void-rgb: 228 220 210; /* @kind color · light mode page canvas */
@@ -87,13 +89,13 @@
   --surface-light-overlay-rgb: 255 255 255; /* @kind color · light mode tooltips & popovers */
 
   /* Dark-mode text & border channels */
-  --text-primary-rgb: 240 240 240; /* @kind color · primary headings and body copy on dark */
-  --text-secondary-rgb: 160 160 160; /* @kind color · subtitles and secondary labels on dark */
+  --text-primary-rgb: 243 244 246; /* @kind color · primary headings and body copy on dark */
+  --text-secondary-rgb: 156 163 175; /* @kind color · subtitles and secondary labels on dark */
   --text-muted-rgb: 150 150 150; /* @kind color · captions and metadata (>= 4.5:1 on overlay) */
   --text-disabled-rgb: 68 68 68; /* @kind color · inactive controls and disabled state text */
-  --border-subtle-rgb: 31 31 31; /* @kind color · resting card & divider 1px hairlines */
-  --border-default-rgb: 42 42 42; /* @kind color · default input and container borders */
-  --border-strong-rgb: 58 58 58; /* @kind color · hovered outlines, focusable boundaries, popovers */
+  --border-subtle-rgb: 26 28 34; /* @kind color · resting card & divider 1px hairlines */
+  --border-default-rgb: 40 43 52; /* @kind color · default input and container borders */
+  --border-strong-rgb: 58 62 74; /* @kind color · hovered outlines, focusable boundaries, popovers */
 
   /* Semantic non-Tailwind tokens derived from triplets */
   --color-on-fill: rgb(var(--white-rgb)); /* text and marks on filled dark controls */
@@ -107,6 +109,7 @@
   --earth-text: var(--color-earth-300); /* AA-safe green text for dark badges & alerts */
   --air-text: var(--color-air-400); /* AA-safe gold text for dark badges & alerts */
   --avatar-text: var(--color-avatar-glow); /* hero-only cyan text accent */
+  --aether-text: var(--avatar-text); /* canonical Aether text accent */
   --danger-text: var(--fire-text); /* AA-safe danger text aliased to fire-text */
   --danger-link: var(--fire-text); /* AA-safe danger link aliased to fire-link */
 
@@ -267,10 +270,12 @@
   --color-air-900: rgb(var(--air-900-rgb)); /* air ramp step 900 */
   --color-air-glow: rgb(var(--air-glow-rgb)); /* air core halo color */
 
-  /* ---------------- ELEMENTAL STATE ---------------- */
-  --color-avatar-glow: rgb(var(--avatar-glow-rgb)); /* hero-only cyan Elemental State highlight */
-  --color-avatar-white: rgb(var(--white-rgb)); /* white flash point in Elemental State */
-  --color-avatar-amber: rgb(var(--avatar-amber-rgb)); /* warm amber accent in Elemental State */
+  /* ---------------- ELEMENTAL STATE (AETHER) ---------------- */
+  --color-avatar-glow: rgb(var(--avatar-glow-rgb)); /* hero-only cyan Aether highlight */
+  --color-avatar-white: rgb(var(--white-rgb)); /* white flash point in Aether state */
+  --color-avatar-amber: rgb(var(--avatar-amber-rgb)); /* warm amber accent in Aether state */
+  --color-aether-glow: var(--color-avatar-glow); /* canonical Aether glow color */
+  --color-aether-amber: var(--color-avatar-amber); /* canonical Aether amber accent */
 
   /* ---------------- DANGER ---------------- */
   --color-danger-50: var(--color-fire-50); /* danger alias 50 */
@@ -298,7 +303,7 @@
   /* ---------------- BORDER RADIUS (SUBTLE 4-12px) ---------------- */
   --radius-sm: 4px; /* checkboxes, nav links, tooltips */
   --radius-md: 6px; /* buttons, inputs, selects, textareas */
-  --radius-lg: 8px; /* cards, stat cards, data tables */
+  --radius-lg: 10px; /* cards, stat cards, data tables */
   --radius-xl: 12px; /* modals, pricing cards (card ceiling) */
   --radius-full: 9999px; /* badges and toggle switches only */
 

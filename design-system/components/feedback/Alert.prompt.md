@@ -1,10 +1,10 @@
 Inline status callout — also the toast body (the showcase reuses `.alert` inside its toast stack).
 
 ```jsx
-<Alert element="earth" title="Defenses fortified">Walls held at the Citadel.</Alert>
+<Alert element="warning" neutral title="Threshold notice">Queue approaching 85% capacity.</Alert>
 ```
 
-Use status names for meaning: `success` (earth), `warning` (air), `info` (water) and `danger` (its own tokens, fire by default). Any element works too, including `avatar`. `icon` takes an optional leading node (the system ships no icon set). `onDismiss` adds a close button; remove the alert when it fires. `variant` is the old name for `element` and is deprecated. For a toast, render it fixed bottom-right with `animate-scale-in`.
+Use status names for meaning: `success` (earth), `warning` (air), `info` (water) and `danger` (its own tokens, fire by default). Any element works too, including `aether`/`avatar`. Pass `neutral` to render a neutral obsidian surface with a 2px left semantic edge (recommended for cross-element alerts under the 90/8/2 color budget). `icon` takes an optional leading node (the system ships no icon set). `onDismiss` adds a close button; remove the alert when it fires. `variant` is the old name for `element` and is deprecated. For a toast, render it fixed bottom-right with `animate-scale-in`.
 
 ## As a toast
 Use `ToastStack` and `useToasts` (see `Toast.prompt.md`); they render this structure for you. By hand, the stack looks like this, so neighbours glide when toasts arrive or leave:

@@ -8,6 +8,7 @@ import { Textarea } from "@ds/forms/Textarea.jsx";
 import { Checkbox } from "@ds/forms/Checkbox.jsx";
 import { ToggleSwitch } from "@ds/forms/ToggleSwitch.jsx";
 import { Tooltip } from "@ds/feedback/Tooltip.jsx";
+import { Alert } from "@ds/feedback/Alert.jsx";
 import { Menu } from "@ds/navigation/Menu.jsx";
 
 export default function ComponentsScreen({ onModal }) {
@@ -47,13 +48,13 @@ export default function ComponentsScreen({ onModal }) {
             <h3 className="stat-label" style={{ margin: '0 0 0.75rem' }}>Status names</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
               {['success', 'warning', 'info', 'danger'].map((s) => (
-                <Badge key={s} element={s}>{s}</Badge>
+                <Badge key={s} element={s} dot>{s}</Badge>
               ))}
-              <Button element="danger" variant="outline" size="sm">Delete scroll</Button>
-              <Menu label="Scroll actions" items={[
+              <Button element="danger" variant="outline" size="sm">Delete entry</Button>
+              <Menu label="Item actions" items={[
                 { label: 'Copy to archive', onSelect: () => {} },
-                { label: 'Share with the Order', onSelect: () => {} },
-                { label: 'Burn (sealed)', disabled: true },
+                { label: 'Share workspace link', onSelect: () => {} },
+                { label: 'Remove (locked)', disabled: true },
               ]} />
             </div>
           </div>
@@ -63,32 +64,38 @@ export default function ComponentsScreen({ onModal }) {
       <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-halo-bloom="earth">
         <div className="sec-head" data-reveal>
           <Badge element="earth" style={{ width: 'fit-content' }}>04. Cards &amp; Containers</Badge>
-          <h2>Layered Surfaces &amp; Glass</h2>
-          <p>Depth layers from void to elevated cards with glowing borders.</p>
+          <h2>Layered Surfaces &amp; Flow</h2>
+          <p>Deep obsidian planes with dual-layer featured aura and outer-rim interactive light.</p>
         </div>
         <div className="grid3" data-stagger>
-          <Card element="fire" elevation={2} data-tilt style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <Card element="fire" featured elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Badge element="fire">Fire</Badge>            </div>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Ember Temple</h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>The oldest source of fire, kept burning by those who tend it.</p>
-            <Button size="sm" fullWidth>Enter Temple</Button>
+              <Badge element="fire">Featured · Fire</Badge>
+            </div>
+            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Radiant Core</h3>
+            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Dual-layer physical light reserved for one focal container per view.</p>
+            <Button size="sm" fullWidth>Activate Core</Button>
           </Card>
-          <Card element="water" elevation={2} data-tilt style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <Card element="water" elevation={2} spotlight lift style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Badge element="water">Water</Badge>            </div>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>The Sanctuary</h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>A quiet haven where water and light circle in harmony.</p>
-            <Button element="water" size="sm" fullWidth>Visit Sanctuary</Button>
+              <Badge element="water" dot>Water Scope</Badge>
+            </div>
+            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Interactive Plane</h3>
+            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Pure obsidian interior with outer 1.5px pointer-lit perimeter rim.</p>
+            <Button element="water" size="sm" fullWidth>Inspect Scope</Button>
           </Card>
-          <Card variant="glass" elevation={2} data-tilt style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <Card variant="glass" elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Badge element="avatar">Glassmorphism</Badge>            </div>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Cosmic Energy Overlay</h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Backdrop blur at 16px with glowing highlights.</p>
-            <Button element="avatar" size="sm" fullWidth onClick={onModal}>Unlock Energy</Button>
+              <Badge element="aether">Aether Glass</Badge>
+            </div>
+            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Translucent Overlay</h3>
+            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Backdrop blur at 16px with crisp 1px top specular border.</p>
+            <Button element="aether" size="sm" fullWidth onClick={onModal}>Open Modal</Button>
           </Card>
         </div>
+        <Alert element="warning" neutral title="90/8/2 Neutral Micro-Alert">
+          Cross-element notices stay on neutral obsidian with a 2px left semantic edge so colors never clash.
+        </Alert>
       </section>
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-halo-bloom>

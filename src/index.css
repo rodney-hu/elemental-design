@@ -9,18 +9,9 @@
 @import "./elemental-materials.css";
 @import "./elemental-motion.css";
 
-/* Brush accent face, vendored in src/fonts/. The brush face (released as Avatar Airbender by FontGet.com) is free for
-   personal and commercial use; credit FontGet.com if you redistribute it
-   (see src/fonts/LICENSE-AvatarAirbender.txt). One style only. */
-/* Cinzel (hero title), vendored in src/fonts/. SIL OFL 1.1, see LICENSE-Cinzel.txt. */
+/* Cinzel (hero title), vendored in src/fonts/. SIL OFL 1.1, see LICENSE-Cinzel.txt.
+   Optional Elemental Brush accent lives in src/elemental-brush.css (`elemental-design/brush.css`). */
 @font-face{font-family:"Cinzel";src:url("./fonts/Cinzel.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face {
-  font-family: "Elemental Brush";
-  src: url("./fonts/AvatarAirbender.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 /* Light mode: warm parchment (must mirror design-system/tokens/surfaces.css + shadows.css) */
 .light {
@@ -63,6 +54,7 @@
   --earth-text: var(--color-earth-700); /* deep forest green text on parchment */
   --air-text: rgb(var(--air-text-light-rgb)); /* deep ochre text on parchment */
   --avatar-text: var(--color-water-700); /* accessible cyan-substitute on parchment */
+  --aether-text: var(--avatar-text); /* canonical Aether text on parchment */
 
   --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent parchment navbar */
   --surface-glass: rgb(var(--surface-overlay-rgb) / 0.7); /* translucent light glass card */
@@ -113,13 +105,4 @@
     outline: 2px solid var(--focus-ring, var(--color-fire-400));
     outline-offset: 2px;
   }
-}
-
-/* Brush face: apply to a whole standalone heading, never a span inside an
-   Inter line. 1.75rem and up only. One weight, no bold. */
-.brush {
-  font-family: var(--font-brush);
-  font-weight: 400;
-  letter-spacing: var(--tracking-brush);
-  line-height: var(--leading-brush);
 }

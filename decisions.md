@@ -2,6 +2,16 @@
 
 Newest-first record of design system decisions. Superseded entries stay in place with their reasoning so future audits do not re-introduce old trade-offs.
 
+## 2026-12-09 — Phase 2 CSS, token & component implementation of Luminous Obsidian Minimalism
+- **Decision:** Shipped the locked 6-stage visual identity into `src/`, `design-system/tokens/`, `design-system/components/`, `DESIGN.md`, and `SKILL.md`:
+  - **Deep Void Specular Obsidian surfaces (`>= 1.08:1` adjacent steps):** `#030304` -> `#0f1014` -> `#181a20` -> `#21242c` -> `#2a2e38` with cool-graphite borders (`#1a1c22` / `#282b34` / `#3a3e4a`), `#f3f4f6` / `#9ca3af` ink, upgraded `1px` specular top edges (`0.09-0.18`), and `10px` `--radius-lg` card corners.
+  - **Bottom-up rising thermal halos & split flow:** Flipped `.bg-halo-*` and `[data-halo-bloom]` to rise from `50% 104%` (`0.24` core alpha within the `0.26` guard cap); updated `[data-spotlight]` to outer `1.5px` perimeter rim only on standard interactive cards; added `.surface-featured` dual-layer light for the single featured section per view.
+  - **90/8/2 neutral micro-dot semantics & `aether` alias:** Added `.badge-dot` (neutral dark pill + `6px` glowing semantic dot) and `.alert-neutral` (neutral dark panel + `2px` left semantic edge); added canonical `aether` tokens/classes/React `element="aether"` alias (backwards-compatible with `avatar`); removed rainbow `avatar-state-cycle` from `.btn-avatar`.
+  - **Fluid Luminous motion tokens:** Retuned `--duration-fast` (`240ms`), `--duration-slow` (`560ms`), `--motion-rise` (`24px`), `--motion-stagger` (`75ms`), `--ui-lift` (`-2px`), and `--ui-press-scale` (`0.975`); replaced default `steps(1)` `ember-flicker` with smooth `luminous-breathe 6s ease-in-out infinite` and removed `earth-rumble` shake from default button presses.
+- **Why:** Brings shipped stylesheets, React primitives, and `DESIGN.md` / `SKILL.md` into 100% live parity with the locked Luminous Obsidian Minimalism aesthetic while passing all static guards, contrast gates, and a11y scans.
+- **Supersedes:** `#060606`–`#2f2f2f` neutral dark ladder, `8px` card radius, top-down `.bg-halo-*` / `[data-halo-bloom]`, internal `[data-spotlight]` card wash, `700ms`/`40px` reveal defaults, and jarring default flicker/rumble/rainbow animations.
+- **Enforced by:** `npm run build:ds`, `npm run check`, `npm run build`, and `npm run check:a11y`.
+
 ## 2026-12-09 — Visual style refinement: Luminous Obsidian Minimalism, single-element scope, motion spec & naming taxonomy (Docs & Governance Pass)
 - **Decision:** Lock Elemental Design's visual identity as **Luminous Obsidian Minimalism** based on 6 visual calibration stages, and update `DESIGN.md`, `skills/elemental-design/SKILL.md`, and `README.md` ahead of Phase 2 CSS/component changes:
   1. **Canvas & Surface Depth (Stage 1B — Deep Void Specular Obsidian):** Target deeper cool-graphite volcanic glass tiers (`#030304` -> `#0c0d10` -> `#15171c` -> `#1f2229` -> `#2a2e38`) with subtle vertical sheen, crisp `1px` top-lit specular edges (`rgba(255,255,255,0.09–0.18)`), and deep key shadows. (Current `#060606`–`#2f2f2f` hexes stay in `DESIGN.md` YAML front matter until Phase 2 updates CSS + guards together.)

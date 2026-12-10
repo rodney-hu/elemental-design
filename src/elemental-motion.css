@@ -19,10 +19,10 @@
 :root {
   /* DURATION SCALE — pick by distance/size travelled, not by taste. */
   --duration-instant: 120ms; /* color/opacity on tiny UI */
-  --duration-fast: 200ms; /* hover, press, focus */
+  --duration-fast: 240ms; /* Fluid Luminous hover, press, focus */
   --duration-base: 320ms; /* toggles, tooltips, dropdowns */
   --duration-moderate: 500ms; /* cards, modals, toasts */
-  --duration-slow: 700ms; /* section reveals, spinner cycle */
+  --duration-slow: 560ms; /* Fluid Luminous section reveals */
   --duration-slower: 1100ms; /* hero entrances */
   --duration-ambient: 6000ms; /* idle loops (edge light, drift) */
   --duration-exit-ratio: 0.7; /* exits run at 0.7x enter duration */
@@ -36,20 +36,16 @@
   --ease-earth: cubic-bezier(0.25, 1, 0.5, 1); /* heavy quart-out earth UI and burst curve */
   --ease-earth-rise: cubic-bezier(0.5, 0, 0.75, 0); /* upward earth arc before gravity drop */
   --ease-air: var(--ease-enter); /* expo-out air burst curve */
-  /* Legacy motion aliases (used by reveal/bloom/tilt) */
-  --motion-duration: var(--duration-slow); /* default scroll reveal duration */
-  --motion-duration-fast: var(--duration-base); /* fast reveal & tilt recovery duration */
-  --motion-duration-slow: var(--duration-slower); /* slow hero/stat reveal duration */
   --motion-ease: var(--ease-enter); /* default reveal easing */
   /* UI micro-interaction channels — element personalities override these */
   --ui-duration: var(--duration-fast); /* interactive hover/press duration */
   --ui-ease: var(--ease-enter); /* interactive hover/press easing */
-  --ui-lift: -1px; /* hover vertical lift offset */
+  --ui-lift: -2px; /* hover vertical lift offset */
   --ui-press: 0px; /* active press vertical offset */
-  --ui-press-scale: 0.98; /* active press scale factor */
-  --motion-stagger: 90ms; /* cascade delay step for [data-stagger] children */
-  /* Cinematic travel distances */
-  --motion-rise: 40px; /* default vertical travel distance for reveals */
+  --ui-press-scale: 0.975; /* active press scale factor */
+  --motion-stagger: 75ms; /* cascade delay step for [data-stagger] children */
+  /* Fluid Luminous travel distances */
+  --motion-rise: 24px; /* default vertical travel distance for reveals */
   --motion-parallax-range: 80px; /* max scroll parallax displacement */
   --motion-tilt-max: 7deg; /* max pointer tilt angle */
   /* Runtime channels written by design-system/assets/motion.js */
@@ -106,7 +102,7 @@
 .motion-ready [data-choreo] [data-choreo-role], .motion-ready [data-choreo][data-choreo-role] {
   opacity: 0;
   transform: translate3d(0, var(--_travel), 0);
-  transition: opacity var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease);
+  transition: opacity var(--duration-slow) var(--motion-ease), transform var(--duration-slow) var(--motion-ease);
   transition-delay: calc(var(--_beat) * var(--choreo-step));
 }
 
@@ -481,7 +477,7 @@ html:not(.vt-supported) [data-page] {
 .motion-ready [data-reveal] {
   opacity: 0;
   transform: translate3d(0, calc(var(--motion-rise) + var(--parallax-y)), 0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transition: opacity var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease);
+  transition: opacity var(--duration-slow) var(--motion-ease), transform var(--duration-slow) var(--motion-ease);
   will-change: opacity, transform;
 }
 
@@ -494,7 +490,7 @@ html:not(.vt-supported) [data-page] {
 .motion-ready [data-stagger] > * {
   opacity: 0;
   transform: translate3d(0, calc(var(--motion-rise) + var(--parallax-y)), 0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transition: opacity var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease);
+  transition: opacity var(--duration-slow) var(--motion-ease), transform var(--duration-slow) var(--motion-ease);
   transition-delay: calc(var(--i, 0) * var(--motion-stagger));
   will-change: opacity, transform;
 }
@@ -515,29 +511,30 @@ html:not(.vt-supported) [data-page] {
 [data-halo-bloom]::before {
   content: "";
   position: absolute;
-  inset: -20% -10% auto -10%;
-  height: 120%;
+  inset: auto -10% -18% -10%;
+  height: 115%;
   z-index: -1;
   pointer-events: none;
   opacity: var(--bloom);
-  transform: scale(calc(0.86 + var(--bloom) * 0.14));
+  transform: scale(calc(0.88 + var(--bloom) * 0.12));
   transition: opacity 120ms linear, transform 240ms var(--motion-ease);
-  background: radial-gradient(circle at 50% 0%, rgb(var(--bloom-rgb, var(--fire-500-rgb)) / calc(0.26 * var(--bloom))) 0%, transparent 70%);
+  background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--bloom-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--bloom))) 0%, transparent 72%);
 }
 
 [data-halo-bloom="water"] {
-  --bloom-rgb: var(--water-500-rgb);
+  --bloom-rgb: var(--water-glow-rgb);
 }
 
 [data-halo-bloom="earth"] {
-  --bloom-rgb: var(--earth-500-rgb);
+  --bloom-rgb: var(--earth-glow-rgb);
 }
 
 [data-halo-bloom="air"] {
-  --bloom-rgb: var(--air-500-rgb);
+  --bloom-rgb: var(--air-glow-rgb);
 }
 
-[data-halo-bloom="avatar"] {
+[data-halo-bloom="avatar"],
+[data-halo-bloom="aether"] {
   --bloom-rgb: var(--avatar-glow-rgb);
 }
 
@@ -556,7 +553,7 @@ html:not(.vt-supported) [data-page] {
 .motion-ready [data-tilt] {
   transform: translate3d(0, var(--parallax-y), 0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
-  transition: transform var(--motion-duration-fast) var(--motion-ease), box-shadow var(--motion-duration-fast) var(--motion-ease), opacity var(--motion-duration) var(--motion-ease);
+  transition: transform var(--duration-base) var(--motion-ease), box-shadow var(--duration-base) var(--motion-ease), opacity var(--duration-slow) var(--motion-ease);
 }
 
 .motion-ready [data-tilt].is-tilting {
@@ -570,7 +567,7 @@ html:not(.vt-supported) [data-page] {
   pointer-events: none;
   border-radius: inherit;
   opacity: 0;
-  transition: opacity var(--motion-duration-fast) var(--motion-ease);
+  transition: opacity var(--duration-base) var(--motion-ease);
   background: radial-gradient(420px circle at var(--pointer-x) var(--pointer-y), rgb(var(--white-rgb) / 0.07) 0%, rgb(var(--white-rgb) / 0) 60%);
 }
 
@@ -611,20 +608,20 @@ html:not(.vt-supported) [data-page] {
    Air   — light, springy. Longest travel, overshoots and hangs. */
 .element-fire, .btn-fire, .card-fire,
 .element-danger, .btn-danger, .card-danger {
-  --motion-duration: 560ms;
+  --duration-slow: 560ms;
   --motion-ease: var(--ease-enter);
-  --motion-rise: 28px;
-  --motion-stagger: 60ms;
-  --ui-duration: 160ms;
-  --ui-ease: var(--ease-fire);
-  --ui-lift: -1px;
+  --motion-rise: 24px;
+  --motion-stagger: 75ms;
+  --ui-duration: 240ms;
+  --ui-ease: var(--ease-enter);
+  --ui-lift: -2px;
   --ui-press: 0px;
-  --ui-press-scale: 0.97;
-  --element-idle: ember-flicker 2.4s steps(1, end) infinite;
+  --ui-press-scale: 0.975;
+  --element-idle: luminous-breathe 6s ease-in-out infinite;
 }
 
 .element-water, .btn-water, .card-water {
-  --motion-duration: 950ms;
+  --duration-slow: 950ms;
   --motion-ease: var(--ease-water);
   --motion-rise: 44px;
   --motion-stagger: 120ms;
@@ -637,7 +634,7 @@ html:not(.vt-supported) [data-page] {
 }
 
 .element-earth, .btn-earth, .card-earth {
-  --motion-duration: 620ms;
+  --duration-slow: 620ms;
   --motion-ease: var(--ease-earth);
   --motion-rise: 14px;
   --motion-stagger: 70ms;
@@ -650,7 +647,7 @@ html:not(.vt-supported) [data-page] {
 }
 
 .element-air, .btn-air, .card-air {
-  --motion-duration: 900ms;
+  --duration-slow: 900ms;
   --motion-ease: var(--ease-spring);
   --motion-rise: 56px;
   --motion-stagger: 100ms;
@@ -662,7 +659,16 @@ html:not(.vt-supported) [data-page] {
   --element-idle: air-float 4s var(--ease-water) infinite;
 }
 
-/* Idle signatures — opt in with .element-idle on a hero mark or featured surface. */
+/* Idle signatures — smooth breathing glow by default (Fluid Luminous Energy). */
+@keyframes luminous-breathe {
+  0%, 100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @keyframes ember-flicker {
   0% {
     opacity: 1;
@@ -700,7 +706,7 @@ html:not(.vt-supported) [data-page] {
 }
 
 .element-idle {
-  animation: var(--element-idle, ember-flicker 2.4s steps(1, end) infinite);
+  animation: var(--element-idle, luminous-breathe 6s ease-in-out infinite);
 }
 
 /* Interactive surfaces inherit the personality. */
@@ -717,10 +723,7 @@ html:not(.vt-supported) [data-page] {
   transition-duration: calc(var(--ui-duration) * 0.5);
 }
 
-/* Earth lands with a rumble on press. */
-.element-earth .ui-motion:active, .element-earth.ui-motion:active, .btn-earth:active, .element-earth .btn:active {
-  animation: earth-rumble var(--duration-base) var(--ease-standard);
-}
+/* Earth settles heavily on press via --ui-press: 2px without shake. */
 
 /* Reduced motion: people who ask their device for less motion get the
    finished state at once. Content is never hidden waiting for a reveal,

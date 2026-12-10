@@ -55,7 +55,8 @@ const consumerCssFiles = sourceFiles.filter((f) => f.endsWith('.css'));
 const consumerDeclared = collectDeclaredVars(consumerCssFiles);
 const knownTokens = new Set([...elementalTokens, ...consumerDeclared]);
 
-const ELEMENTAL_PREFIX_RE = /^--(?:color|space|radius|duration|dur|ease|text|font|shadow|surface|fire|water|earth|air|avatar|danger|leading|tracking|weight|gutter|max-width|glow|elevation|glass|grain|edge-light|spotlight|fill|ui|motion|travel|choreo|field)-/;
+const ELEMENTAL_PREFIX_RE = /^--(?:color|space|radius|duration|dur|ease|text|font|shadow|surface|fire|water|earth|air|avatar|aether|danger|leading|tracking|weight|gutter|max-width|glow|elevation|glass|grain|edge-light|spotlight|fill|ui|motion|travel|choreo|field)-/;
+const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle|animate-ember|animate-earth-rumble|animate-avatar-state)\b/;
 
 function parseAllow(line) {
   if (!line) return new Set();
@@ -98,6 +99,10 @@ for (const file of sourceFiles) {
           if (/\b0?\.\d+s\b|\b\d+ms\b|\bease(?:-in|-out|-in-out)?\b/.test(cleaned)) {
             report(rel, ln, 'no-raw-motion', `raw motion literal in \`${prop}\``, rawLines);
           }
+          const leg = val.match(LEGACY_ANIM_RE);
+          if (leg) {
+            report(rel, ln, 'no-legacy-animation', `deprecated legacy animation \`${leg[0]}\` in \`${prop}\``, rawLines);
+          }
         }
         for (const [, tok] of val.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*[,)]/g)) {
           if (ELEMENTAL_PREFIX_RE.test(tok) && !knownTokens.has(tok)) {
@@ -136,6 +141,10 @@ for (const file of sourceFiles) {
       }
       if (/<span\b[^>]*\bclassName\s*=\s*["'][^"']*\bbrush\b/.test(line)) {
         report(rel, ln, 'no-inline-brush', 'inline <span className="...brush..."> breaks standalone .brush rule', rawLines);
+      }
+      const legJsx = line.match(LEGACY_ANIM_RE);
+      if (legJsx) {
+        report(rel, ln, 'no-legacy-animation', `deprecated legacy animation \`${legJsx[0]}\` is disallowed on default controls`, rawLines);
       }
       const staticCls = line.match(/className\s*=\s*["']([^"']+)["']/);
       if (staticCls) {

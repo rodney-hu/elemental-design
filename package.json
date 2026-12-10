@@ -10,6 +10,7 @@
   },
   "exports": {
     ".": "./src/index.css",
+    "./brush.css": "./src/elemental-brush.css",
     "./preset.css": "./src/elemental-preset.css",
     "./tokens.css": "./design-system/styles.css",
     "./motion.js": "./design-system/assets/motion.js",

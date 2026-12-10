@@ -1,25 +1,22 @@
-/* MOTION — premium scroll and pointer choreography.
-   Tuned "cinematic": long travel, 700ms base, expo-out easing throughout.
-   Every effect is opt-in via a data attribute and driven by assets/motion.js.
-   Without JS nothing is hidden — the .motion-ready guard on <html> means
-   reveals only arm once the script is running. */
+/* MOTION, TRANSITIONS & ANIMATIONS — consolidated plain-CSS module.
+   Consolidates former motion.css, transitions.css, and animations.css.
+   Tuned "Fluid Luminous Energy": 240ms hover, 560ms / 24px scroll reveal, 75ms stagger.
+   Fail-open without JS; honors prefers-reduced-motion: reduce. */
 :root{
-  /* DURATION SCALE — pick by distance/size travelled, not by taste. */
   --duration-instant:120ms; /* @kind other · color/opacity on tiny UI */
-  --duration-fast:200ms; /* @kind other · hover, press, focus */
+  --duration-fast:240ms; /* @kind other · Fluid Luminous hover, press, focus */
   --duration-base:320ms; /* @kind other · toggles, tooltips, dropdowns */
   --duration-moderate:500ms; /* @kind other · cards, modals, toasts */
-  --duration-slow:700ms; /* @kind other · section reveals, spinner cycle */
+  --duration-slow:560ms; /* @kind other · Fluid Luminous section reveals */
   --duration-slower:1100ms; /* @kind other · hero entrances */
-  --duration-ambient:6000ms; /* @kind other · idle loops (edge light, drift) */
+  --duration-ambient:6000ms; /* @kind other · idle loops (edge light, breath) */
   --duration-exit-ratio:0.7; /* @kind other · exits run at 0.7x enter duration */
   --dur-fire-burst:560ms; /* @kind other · fire click burst base duration */
   --dur-water-burst:900ms; /* @kind other · water ripple and droplet burst duration */
   --dur-earth-burst:620ms; /* @kind other · earth chunk burst duration */
   --dur-air-burst:900ms; /* @kind other · air mote burst duration */
-  --dur-avatar-burst:800ms; /* @kind other · Elemental State ring burst duration */
+  --dur-avatar-burst:800ms; /* @kind other · Aether ring burst duration */
 
-  /* EASING FAMILY */
   --ease-enter:cubic-bezier(0.16,1,0.3,1); /* @kind other · expo-out for arriving UI */
   --ease-exit:cubic-bezier(0.7,0,0.84,0); /* @kind other · expo-in for departing UI */
   --ease-standard:cubic-bezier(0.65,0,0.35,1); /* @kind other · in-out for on-screen moves */
@@ -30,27 +27,25 @@
   --ease-earth:cubic-bezier(0.25,1,0.5,1); /* @kind other · heavy quart-out earth UI and burst curve */
   --ease-earth-rise:cubic-bezier(0.5,0,0.75,0); /* @kind other · upward earth arc before gravity drop */
   --ease-air:var(--ease-enter); /* @kind other · expo-out air burst curve */
-
-  /* Legacy motion aliases (used by reveal/bloom/tilt) */
-  --motion-duration:var(--duration-slow); /* @kind other · default scroll reveal duration */
-  --motion-duration-fast:var(--duration-base); /* @kind other · fast reveal & tilt recovery duration */
-  --motion-duration-slow:var(--duration-slower); /* @kind other · slow hero/stat reveal duration */
   --motion-ease:var(--ease-enter); /* @kind other · default reveal easing */
 
-  /* UI micro-interaction channels — element personalities override these */
   --ui-duration:var(--duration-fast); /* @kind other · interactive hover/press duration */
   --ui-ease:var(--ease-enter); /* @kind other · interactive hover/press easing */
-  --ui-lift:-1px; /* hover vertical lift offset */
+  --ui-lift:-2px; /* hover vertical lift offset */
   --ui-press:0px; /* active press vertical offset */
-  --ui-press-scale:0.98; /* @kind other · active press scale factor */
-  --motion-stagger:90ms; /* @kind other · cascade delay step for [data-stagger] children */
-
-  /* Cinematic travel distances */
-  --motion-rise:40px; /* default vertical travel distance for reveals */
+  --ui-press-scale:0.975; /* @kind other · active press scale factor */
+  --motion-stagger:75ms; /* @kind other · cascade delay step for [data-stagger] children */
+  --motion-rise:24px; /* default vertical travel distance for reveals */
   --motion-parallax-range:80px; /* max scroll parallax displacement */
   --motion-tilt-max:7deg; /* @kind other · max pointer tilt angle */
 
-  /* Runtime channels written by assets/motion.js */
+  --travel-xs:4px; /* tooltips, badges, popovers */
+  --travel-sm:8px; /* buttons, inputs, text lines */
+  --travel-md:16px; /* cards, toasts, modals */
+  --travel-lg:32px; /* sections, media */
+  --travel-xl:56px; /* hero */
+  --choreo-step:calc(var(--motion-stagger,90ms) * 1.5); /* @kind other */
+
   --bloom:1; /* @kind other · scroll halo bloom progress (0 to 1) */
   --parallax-y:0px; /* runtime Y offset written by [data-parallax] */
   --tilt-x:0deg; /* @kind other · runtime X tilt written by [data-tilt] */
@@ -59,76 +54,140 @@
   --pointer-y:50%; /* pointer Y coordinate inside spotlight/tilt */
 }
 
-/* ---- Shared transform chain ----
-   Reveal travel, parallax drift and pointer tilt must compose, and CSS has no
-   transform-shorthand-per-property — so every rule that transforms writes the
-   SAME chain and varies only its own term. The root channel defaults keep the
-   unused terms neutral. Keep these five declarations in sync. */
+/* ---- Keyframes & animation utilities ---- */
+@keyframes ember-pulse{0%,100%{box-shadow:0 0 15px rgb(var(--fire-500-rgb) / 0.35),0 0 40px rgb(var(--fire-500-rgb) / 0.15);border-color:rgb(var(--fire-500-rgb) / 0.6)}50%{box-shadow:0 0 28px rgb(var(--fire-400-rgb) / 0.5),0 0 64px rgb(var(--fire-glow-rgb) / 0.26);border-color:rgb(var(--fire-400-rgb) / 0.9)}}
+@keyframes water-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes earth-rumble{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px) rotate(-0.5deg)}75%{transform:translateY(1px) rotate(0.5deg)}}
+@keyframes air-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes avatar-state-cycle{0%{box-shadow:0 0 24px rgb(var(--fire-500-rgb) / 0.48),0 0 56px rgb(var(--fire-500-rgb) / 0.24);border-color:var(--color-fire-500)}25%{box-shadow:0 0 24px rgb(var(--water-glow-rgb) / 0.48),0 0 56px rgb(var(--water-glow-rgb) / 0.24);border-color:var(--color-water-500)}50%{box-shadow:0 0 24px rgb(var(--earth-glow-rgb) / 0.48),0 0 56px rgb(var(--earth-glow-rgb) / 0.24);border-color:var(--color-earth-500)}75%{box-shadow:0 0 24px rgb(var(--air-glow-rgb) / 0.48),0 0 56px rgb(var(--air-glow-rgb) / 0.24);border-color:var(--color-air-500)}100%{box-shadow:0 0 24px rgb(var(--fire-500-rgb) / 0.48),0 0 56px rgb(var(--fire-500-rgb) / 0.24);border-color:var(--color-fire-500)}}
+@keyframes fade-in-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scale-in{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.animate-ember{animation:ember-pulse 3s infinite var(--ease-standard)}
+.animate-water-flow{background-size:200% 200%;animation:water-flow var(--duration-ambient) infinite var(--ease-standard)}
+.animate-earth-rumble:hover{animation:earth-rumble var(--duration-base) var(--ease-standard)}
+.animate-air-float{animation:air-float 4s infinite var(--ease-standard)}
+.animate-avatar-state{animation:avatar-state-cycle 8s infinite linear}
+.animate-fade-in-up{animation:fade-in-up var(--duration-moderate) var(--ease-enter) forwards}
+.animate-scale-in{animation:scale-in var(--duration-moderate) var(--ease-enter) forwards}
+.animate-fade-out-down{animation:fade-in-up calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) reverse forwards}
+.animate-scale-out{animation:scale-in calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) reverse forwards}
 
-/* ---- Scroll reveal + stagger ---- */
-.motion-ready [data-reveal]{opacity:0;transform:translate3d(0,calc(var(--motion-rise) + var(--parallax-y)),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity var(--motion-duration) var(--motion-ease),transform var(--motion-duration) var(--motion-ease);will-change:opacity,transform}
+/* ---- Choreography & exits ---- */
+[data-choreo-role]{--_beat:0 /* @kind other */;--_travel:var(--travel-sm)}
+[data-choreo-role="surface"]{--_beat:0 /* @kind other */}
+[data-choreo-role="heading"]{--_beat:1 /* @kind other */;--_travel:var(--travel-md)}
+[data-choreo-role="body"]{--_beat:2 /* @kind other */}
+[data-choreo-role="media"]{--_beat:2 /* @kind other */;--_travel:var(--travel-lg)}
+[data-choreo-role="action"]{--_beat:3 /* @kind other */}
+.motion-ready [data-choreo] [data-choreo-role],.motion-ready [data-choreo][data-choreo-role]{opacity:0;transform:translate3d(0,var(--_travel),0);transition:opacity var(--duration-slow) var(--motion-ease),transform var(--duration-slow) var(--motion-ease);transition-delay:calc(var(--_beat) * var(--choreo-step))}
+.motion-ready [data-choreo] [data-choreo-role="surface"],.motion-ready [data-choreo][data-choreo-role="surface"]{transform:scale(0.985)}
+.motion-ready [data-choreo].is-revealed [data-choreo-role],.motion-ready [data-choreo].is-revealed[data-choreo-role]{opacity:1;transform:none}
+
+@keyframes backdrop-in{from{opacity:0}}
+@keyframes backdrop-out{to{opacity:0}}
+@keyframes modal-in{from{opacity:0;transform:translate3d(0,var(--travel-md),0) scale(0.97)}}
+@keyframes modal-out{to{opacity:0;transform:translate3d(0,calc(var(--travel-md) * 0.5),0) scale(0.97)}}
+@keyframes choreo-rise{from{opacity:0;transform:translate3d(0,var(--travel-sm),0)}}
+.modal-backdrop[data-state="open"]{animation:backdrop-in var(--duration-moderate) var(--ease-enter) both}
+.modal-backdrop[data-state="closed"]{animation:backdrop-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) forwards;pointer-events:none}
+.modal[data-state="open"]{animation:modal-in var(--duration-moderate) var(--ease-enter) both}
+.modal[data-state="closed"]{animation:modal-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) forwards}
+.modal[data-state="open"] > *{animation:choreo-rise var(--duration-moderate) var(--ease-enter) both}
+.modal[data-state="open"] > :nth-child(1){animation-delay:calc(var(--choreo-step) * 1)}
+.modal[data-state="open"] > :nth-child(2){animation-delay:calc(var(--choreo-step) * 2)}
+.modal[data-state="open"] > :nth-child(3){animation-delay:calc(var(--choreo-step) * 3)}
+
+.tooltip-text{transform:translate(-50%,var(--travel-xs)) scale(0.96);transform-origin:50% 100%;transition:opacity var(--duration-fast) var(--ease-exit),transform var(--duration-fast) var(--ease-exit),visibility 0s linear var(--duration-fast)}
+.tooltip[data-side="bottom"] .tooltip-text{bottom:auto;top:125%;transform:translate(-50%,calc(var(--travel-xs) * -1)) scale(0.96);transform-origin:50% 0%}
+.tooltip:hover .tooltip-text,.tooltip:focus-within .tooltip-text{transform:translate(-50%,0) scale(1);transition:opacity var(--duration-base) var(--ease-enter) 120ms,transform var(--duration-base) var(--ease-enter) 120ms,visibility 0s linear 120ms}
+.tooltip[data-dismissed] .tooltip-text{visibility:hidden;opacity:0}
+
+@keyframes popover-in{from{opacity:0;transform:translate3d(0,var(--_dy),0) scale(0.92)}}
+@keyframes popover-out{to{opacity:0;transform:translate3d(0,var(--_dy),0) scale(0.96)}}
+.popover{position:absolute;z-index:20;min-width:180px;padding:var(--space-1-5);border-radius:var(--radius-md);background:var(--color-surface-overlay);border:1px solid var(--color-border-strong);box-shadow:var(--shadow-popover);--_ox:left /* @kind other */;--_oy:top /* @kind other */;--_dy:calc(var(--travel-xs) * -1);transform-origin:var(--_ox) var(--_oy)}
+.popover[data-side="top"]{--_oy:bottom /* @kind other */;--_dy:var(--travel-xs)}
+.popover[data-align="center"]{--_ox:center /* @kind other */}
+.popover[data-align="end"]{--_ox:right /* @kind other */}
+.popover[data-state="open"]{animation:popover-in var(--duration-base) var(--ease-enter) both}
+.popover[data-state="closed"]{animation:popover-out calc(var(--duration-base) * var(--duration-exit-ratio)) var(--ease-exit) forwards;pointer-events:none}
+.popover-item{display:block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);font-size:0.875rem;color:var(--color-text-secondary);cursor:pointer;transition:background-color var(--duration-instant) var(--ease-enter),color var(--duration-instant) var(--ease-enter)}
+.popover-item:hover,.popover-item:focus-visible{background:rgb(var(--element-rgb,var(--fire-500-rgb)) / 0.1);color:var(--color-text-primary)}
+button.popover-item{width:100%;text-align:left;background:none;border:0;font-family:inherit}
+.popover-item[aria-disabled="true"]{opacity:0.45;cursor:not-allowed;background:none}
+.menu{position:relative;display:inline-block}
+.menu>.popover{top:calc(100% + var(--space-1));left:0}
+.menu>.popover[data-side="top"]{top:auto;bottom:calc(100% + var(--space-1))}
+.menu>.popover[data-align="end"]{left:auto;right:0}
+.card:has(.menu>.popover){overflow:visible;z-index:30}
+
+@keyframes toast-slot-in{from{grid-template-rows:0fr}}
+@keyframes toast-slot-out{to{grid-template-rows:0fr}}
+@keyframes toast-in{from{opacity:0;transform:translate3d(var(--travel-lg),0,0) scale(0.98)}}
+@keyframes toast-out{to{opacity:0;transform:translate3d(var(--travel-lg),0,0) scale(0.98)}}
+.toast-stack{position:fixed;right:1.5rem;bottom:1.5rem;z-index:60;display:flex;flex-direction:column;width:min(360px,calc(100vw - 3rem))}
+.toast-slot{display:grid;grid-template-rows:1fr;overflow:hidden;animation:toast-slot-in var(--duration-moderate) var(--ease-enter) both}
+.toast-slot-inner{min-height:0}
+.toast-pad{padding-top:var(--space-3)}
+.toast-slot .toast{animation:toast-in var(--duration-moderate) var(--ease-enter) both}
+.toast-slot[data-state="closed"]{animation:toast-slot-out var(--duration-base) var(--ease-standard) calc(var(--duration-fast)) forwards}
+.toast-slot[data-state="closed"] .toast{animation:toast-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) forwards}
+.toast{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.toast.alert-fire{background:linear-gradient(rgb(var(--fire-500-rgb) / 0.12),rgb(var(--fire-500-rgb) / 0.12)),var(--color-surface-elevated)}
+.toast.alert-water{background:linear-gradient(rgb(var(--water-500-rgb) / 0.12),rgb(var(--water-500-rgb) / 0.12)),var(--color-surface-elevated)}
+.toast.alert-earth{background:linear-gradient(rgb(var(--earth-500-rgb) / 0.12),rgb(var(--earth-500-rgb) / 0.12)),var(--color-surface-elevated)}
+.toast.alert-air{background:linear-gradient(rgb(var(--air-500-rgb) / 0.12),rgb(var(--air-500-rgb) / 0.12)),var(--color-surface-elevated)}
+.toast.alert-avatar,.toast.alert-aether{background:linear-gradient(rgb(var(--avatar-glow-rgb) / 0.12),rgb(var(--avatar-glow-rgb) / 0.12)),var(--color-surface-elevated)}
+.toast.alert-danger{background:linear-gradient(rgb(var(--danger-500-rgb) / 0.12),rgb(var(--danger-500-rgb) / 0.12)),var(--color-surface-elevated)}
+
+@view-transition{navigation:auto}
+@keyframes page-out{to{opacity:0;transform:translate3d(0,calc(var(--travel-sm) * -0.5),0)}}
+@keyframes page-in{from{opacity:0;transform:translate3d(0,var(--travel-sm),0)}}
+::view-transition-old(root){animation:page-out calc(var(--duration-base) * var(--duration-exit-ratio)) var(--ease-exit) both}
+::view-transition-new(root){animation:page-in var(--duration-moderate) var(--ease-enter) calc(var(--duration-base) * 0.4) both}
+::view-transition-group(*){animation-duration:var(--duration-moderate);animation-timing-function:var(--ease-enter)}
+.navbar{view-transition-name:site-nav}
+.nav-link-active{view-transition-name:nav-indicator}
+html:not(.vt-supported) [data-page]{animation:page-in var(--duration-moderate) var(--ease-enter) both}
+
+/* ---- Scroll reveal, stagger, bottom-up halo bloom, parallax, tilt, drift ---- */
+.motion-ready [data-reveal]{opacity:0;transform:translate3d(0,calc(var(--motion-rise) + var(--parallax-y)),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity var(--duration-slow) var(--motion-ease),transform var(--duration-slow) var(--motion-ease);will-change:opacity,transform}
 .motion-ready [data-reveal].is-revealed{opacity:1;transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
-/* Children of a [data-stagger] container inherit an index-based delay. */
-.motion-ready [data-stagger] > *{opacity:0;transform:translate3d(0,calc(var(--motion-rise) + var(--parallax-y)),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity var(--motion-duration) var(--motion-ease),transform var(--motion-duration) var(--motion-ease);transition-delay:calc(var(--i,0) * var(--motion-stagger));will-change:opacity,transform}
+.motion-ready [data-stagger] > *{opacity:0;transform:translate3d(0,calc(var(--motion-rise) + var(--parallax-y)),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity var(--duration-slow) var(--motion-ease),transform var(--duration-slow) var(--motion-ease);transition-delay:calc(var(--i,0) * var(--motion-stagger));will-change:opacity,transform}
 .motion-ready [data-stagger].is-revealed > *{opacity:1;transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
 
-/* ---- Halo bloom on scroll ----
-   --bloom runs 0 → 1 as the element crosses the viewport; the halo's alpha and
-   spread both ride it, so a section ignites as it arrives. */
 [data-halo-bloom]{position:relative;isolation:isolate}
-[data-halo-bloom]::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;z-index:-1;pointer-events:none;opacity:var(--bloom);transform:scale(calc(0.86 + var(--bloom) * 0.14));transition:opacity 120ms linear,transform 240ms var(--motion-ease);background:radial-gradient(circle at 50% 0%,rgb(var(--bloom-rgb,var(--fire-500-rgb)) / calc(0.26 * var(--bloom))) 0%,transparent 70%)}
-[data-halo-bloom="water"]{--bloom-rgb:var(--water-500-rgb)}
-[data-halo-bloom="earth"]{--bloom-rgb:var(--earth-500-rgb)}
-[data-halo-bloom="air"]{--bloom-rgb:var(--air-500-rgb)}
-[data-halo-bloom="avatar"]{--bloom-rgb:var(--avatar-glow-rgb)}
+[data-halo-bloom]::before{content:"";position:absolute;inset:auto -10% -18% -10%;height:115%;z-index:-1;pointer-events:none;opacity:var(--bloom);transform:scale(calc(0.88 + var(--bloom) * 0.12));transition:opacity 120ms linear,transform 240ms var(--motion-ease);background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--bloom-rgb,var(--fire-glow-rgb)) / calc(0.24 * var(--bloom))) 0%,transparent 72%)}
+[data-halo-bloom="water"]{--bloom-rgb:var(--water-glow-rgb)}
+[data-halo-bloom="earth"]{--bloom-rgb:var(--earth-glow-rgb)}
+[data-halo-bloom="air"]{--bloom-rgb:var(--air-glow-rgb)}
+[data-halo-bloom="avatar"],[data-halo-bloom="aether"]{--bloom-rgb:var(--avatar-glow-rgb)}
 
-/* ---- Parallax halo layers ---- */
 [data-parallax]{transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));will-change:transform}
 
-/* ---- Magnetic card tilt ----
-   Perspective lives in the shared transform chain above, so a tilted card needs
-   no wrapper and composes cleanly with reveal/stagger. The pointer position
-   also drives a specular sheen, which is what sells it.
-   Specificity note: these selectors must out-rank `.motion-ready [data-stagger]
-   > *` (0,2,0) for the transition swap to land — hence the .motion-ready prefix. */
-.motion-ready [data-tilt]{transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform var(--motion-duration-fast) var(--motion-ease),box-shadow var(--motion-duration-fast) var(--motion-ease),opacity var(--motion-duration) var(--motion-ease)}
+.motion-ready [data-tilt]{transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform var(--duration-base) var(--motion-ease),box-shadow var(--duration-base) var(--motion-ease),opacity var(--duration-slow) var(--motion-ease)}
 .motion-ready [data-tilt].is-tilting{transition:transform 90ms linear,box-shadow 90ms linear}
-[data-tilt]::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity var(--motion-duration-fast) var(--motion-ease);background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgb(var(--white-rgb) / 0.07) 0%,rgb(var(--white-rgb) / 0) 60%)}
+[data-tilt]::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity var(--duration-base) var(--motion-ease);background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgb(var(--white-rgb) / 0.07) 0%,rgb(var(--white-rgb) / 0) 60%)}
 [data-tilt].is-tilting::after{opacity:1}
 
-/* ---- Gradient drift ----
-   Slow 18s crawl across an oversized gradient. Pair with .gradient-* fills. */
 @keyframes gradient-drift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .motion-gradient-drift{background-size:220% 220%;animation:gradient-drift 18s var(--motion-ease) infinite}
 .motion-gradient-drift-slow{background-size:260% 260%;animation:gradient-drift 32s ease-in-out infinite}
 
-/* ---- ELEMENT MOTION PERSONALITIES ----
-   Each .element-* scope retunes the shared channels, so reveals, hovers and
-   presses inside it move in character. Fire is the :root default.
-   Fire  — quick, sharp, flickers. Short travel, no overshoot.
-   Water — slow, continuous sine flow. Long travel, never stops abruptly.
-   Earth — heavy. Short travel, decisive settle, presses sink deep, never floats.
-   Air   — light, springy. Longest travel, overshoots and hangs. */
-.element-fire,.btn-fire,.card-fire,.element-danger,.btn-danger,.card-danger{--motion-duration:560ms /* @kind other */;--motion-ease:var(--ease-enter) /* @kind other */;--motion-rise:28px;--motion-stagger:60ms /* @kind other */;--ui-duration:160ms /* @kind other */;--ui-ease:var(--ease-fire) /* @kind other */;--ui-lift:-1px;--ui-press:0px;--ui-press-scale:0.97 /* @kind other */;--element-idle:ember-flicker 2.4s steps(1,end) infinite /* @kind other */}
-.element-water,.btn-water,.card-water{--motion-duration:950ms /* @kind other */;--motion-ease:var(--ease-water) /* @kind other */;--motion-rise:44px;--motion-stagger:120ms /* @kind other */;--ui-duration:420ms /* @kind other */;--ui-ease:var(--ease-water) /* @kind other */;--ui-lift:-2px;--ui-press:1px;--ui-press-scale:0.99 /* @kind other */;--element-idle:tide 7s var(--ease-water) infinite /* @kind other */}
-.element-earth,.btn-earth,.card-earth{--motion-duration:620ms /* @kind other */;--motion-ease:var(--ease-earth) /* @kind other */;--motion-rise:14px;--motion-stagger:70ms /* @kind other */;--ui-duration:260ms /* @kind other */;--ui-ease:var(--ease-earth) /* @kind other */;--ui-lift:0px;--ui-press:2px;--ui-press-scale:0.985 /* @kind other */;--element-idle:none /* @kind other */}
-.element-air,.btn-air,.card-air{--motion-duration:900ms /* @kind other */;--motion-ease:var(--ease-spring) /* @kind other */;--motion-rise:56px;--motion-stagger:100ms /* @kind other */;--ui-duration:480ms /* @kind other */;--ui-ease:var(--ease-spring) /* @kind other */;--ui-lift:-4px;--ui-press:-1px;--ui-press-scale:0.97 /* @kind other */;--element-idle:air-float 4s var(--ease-water) infinite /* @kind other */}
+/* ---- Element motion personalities ---- */
+.element-fire,.btn-fire,.card-fire,.element-danger,.btn-danger,.card-danger{--duration-slow:560ms /* @kind other */;--motion-ease:var(--ease-enter) /* @kind other */;--motion-rise:24px;--motion-stagger:75ms /* @kind other */;--ui-duration:240ms /* @kind other */;--ui-ease:var(--ease-enter) /* @kind other */;--ui-lift:-2px;--ui-press:0px;--ui-press-scale:0.975 /* @kind other */;--element-idle:luminous-breathe 6s ease-in-out infinite /* @kind other */}
+.element-water,.btn-water,.card-water{--duration-slow:950ms /* @kind other */;--motion-ease:var(--ease-water) /* @kind other */;--motion-rise:44px;--motion-stagger:120ms /* @kind other */;--ui-duration:420ms /* @kind other */;--ui-ease:var(--ease-water) /* @kind other */;--ui-lift:-2px;--ui-press:1px;--ui-press-scale:0.99 /* @kind other */;--element-idle:tide 7s var(--ease-water) infinite /* @kind other */}
+.element-earth,.btn-earth,.card-earth{--duration-slow:620ms /* @kind other */;--motion-ease:var(--ease-earth) /* @kind other */;--motion-rise:14px;--motion-stagger:70ms /* @kind other */;--ui-duration:260ms /* @kind other */;--ui-ease:var(--ease-earth) /* @kind other */;--ui-lift:0px;--ui-press:2px;--ui-press-scale:0.985 /* @kind other */;--element-idle:none /* @kind other */}
+.element-air,.btn-air,.card-air{--duration-slow:900ms /* @kind other */;--motion-ease:var(--ease-spring) /* @kind other */;--motion-rise:56px;--motion-stagger:100ms /* @kind other */;--ui-duration:480ms /* @kind other */;--ui-ease:var(--ease-spring) /* @kind other */;--ui-lift:-4px;--ui-press:-1px;--ui-press-scale:0.97 /* @kind other */;--element-idle:air-float 4s var(--ease-water) infinite /* @kind other */}
 
-/* Idle signatures — opt in with .element-idle on a hero mark or featured surface. */
+@keyframes luminous-breathe{0%,100%{opacity:.86}50%{opacity:1}}
 @keyframes ember-flicker{0%{opacity:1}8%{opacity:.86}11%{opacity:1}37%{opacity:.93}40%{opacity:1}71%{opacity:.82}73%{opacity:.97}76%{opacity:1}}
 @keyframes tide{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
-.element-idle{animation:var(--element-idle,ember-flicker 2.4s steps(1,end) infinite)}
-
-/* Interactive surfaces inherit the personality. */
+.element-idle{animation:var(--element-idle,luminous-breathe 6s ease-in-out infinite)}
 .ui-motion{transition:transform var(--ui-duration) var(--ui-ease),box-shadow var(--ui-duration) var(--ui-ease),background-color var(--ui-duration) var(--ui-ease),border-color var(--ui-duration) var(--ui-ease),color var(--ui-duration) var(--ui-ease)}
 .ui-motion:hover{transform:translateY(var(--ui-lift))}
 .ui-motion:active{transform:translateY(var(--ui-press)) scale(var(--ui-press-scale));transition-duration:calc(var(--ui-duration) * 0.5)}
-/* Earth lands with a rumble on press. */
-.element-earth .ui-motion:active,.element-earth.ui-motion:active,.btn-earth:active,.element-earth .btn:active{animation:earth-rumble var(--duration-base) var(--ease-standard)}
 
-/* REDUCED MOTION — finished state at once, no scroll/pointer movement, no idle loops.
-   assets/motion.js also skips tilt, parallax, the edge-light orbit and bursts. */
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;animation-delay:0ms !important;transition-duration:0.01ms !important;transition-delay:0ms !important;scroll-behavior:auto !important}
   .motion-ready [data-reveal],.motion-ready [data-stagger] > *,.motion-ready [data-choreo] [data-choreo-role],.motion-ready [data-choreo][data-choreo-role]{opacity:1 !important;transform:none !important}
   [data-parallax],[data-tilt]{transform:none !important}

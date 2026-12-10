@@ -3,6 +3,8 @@ import type { ElementProp } from '../elements';
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Color: an element or a status name. success = earth, warning = air, info = water, danger = its own tokens (fire by default). Default 'fire'. */
   element?: ElementProp;
+  /** Neutral obsidian surface with a 2px left semantic edge for 90/8/2 cross-element notices. Default false. */
+  neutral?: boolean;
   /** Deprecated: the old name for `element`. Still works and warns once. */
   variant?: ElementProp;
   /** Optional leading node. The system ships no icon set. */

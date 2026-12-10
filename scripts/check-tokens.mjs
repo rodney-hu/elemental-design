@@ -231,11 +231,43 @@ const CAP_FILES = [
   'src/elemental-materials.css',
   'src/elemental-components.css',
   'src/elemental-motion.css',
-  'design-system/tokens/shadows.css',
-  'design-system/tokens/effects.css',
   'design-system/tokens/materials.css',
   'design-system/tokens/motion.css',
 ];
+
+// 5b. Canonical Aether token parity against avatar counterparts
+const AETHER_PARITY = [
+  ['--aether-glow-rgb', '--avatar-glow-rgb'],
+  ['--aether-amber-rgb', '--avatar-amber-rgb'],
+  ['--color-aether-glow', '--color-avatar-glow'],
+  ['--aether-text', '--avatar-text'],
+];
+for (const [aetherVar, avatarVar] of AETHER_PARITY) {
+  const srcAether = resolveCssToken(src, aetherVar);
+  const srcAvatar = resolveCssToken(src, avatarVar);
+  const dsAether = resolveCssToken(ds, aetherVar);
+  const dsAvatar = resolveCssToken(ds, avatarVar);
+  if (!srcAether || srcAether !== srcAvatar) {
+    problems.push(`Aether token parity drift in src/: ${aetherVar} (${srcAether}) !== ${avatarVar} (${srcAvatar})`);
+  }
+  if (!dsAether || dsAether !== dsAvatar) {
+    problems.push(`Aether token parity drift in design-system/tokens/: ${aetherVar} (${dsAether}) !== ${avatarVar} (${dsAvatar})`);
+  }
+}
+
+// 5c. Ban legacy jarring animations on default component or motion rules
+const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle)\b/;
+for (const rel of ['src/elemental-components.css', 'src/elemental-motion.css']) {
+  const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  // Strip @keyframes definitions so only actual animation/variable bindings are checked
+  const withoutKeyframes = css.replace(/@keyframes\s+[a-zA-Z0-9_-]+\s*\{(?:[^{}]*|\{[^{}]*\})*\}/g, '');
+  for (const [, prop, val] of withoutKeyframes.matchAll(/(?<=[{;\n])\s*(animation|--element-idle)\s*:\s*([^;{}]+)/g)) {
+    const m = val.match(LEGACY_ANIM_RE);
+    if (m) {
+      problems.push(`${rel}: default rule binds deprecated legacy animation \`${m[0]}\` in \`${prop}\``);
+    }
+  }
+}
 
 for (const rel of CAP_FILES) {
   const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

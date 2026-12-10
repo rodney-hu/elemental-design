@@ -41,7 +41,7 @@ export default function App() {
     document.body.classList.toggle('light', light);
   }, [light]);
 
-  const fireToast = () => push({ element: 'fire', title: 'Fire Power Unleashed', message: 'Component action completed successfully.' });
+  const fireToast = () => push({ element: 'fire', title: 'Core Action Complete', message: 'Component action completed successfully.' });
 
   // Route changes run inside a view transition (crossfade + shared nav
   // indicator). flushSync makes React commit before the "after" snapshot.
