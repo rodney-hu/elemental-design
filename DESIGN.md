@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Elemental Design
-description: "Dark-first elemental design system for Tailwind CSS v4 (Fire, Water, Earth, Air, Elemental State) with warm parchment light mode."
+description: "Luminous Obsidian Minimalism design system for Tailwind CSS v4: deep specular dark surfaces, bottom-up radiant energy, single-element-per-view discipline (Fire default, Water, Earth, Air, Aether), and warm parchment light mode."
 colors:
   primary: "#aa0000"
   secondary: "#0088e0"
@@ -250,11 +250,21 @@ components:
 
 ## Overview
 
-Elemental Design is a dark-first design system for web apps, landing pages, and SaaS tools built on Tailwind CSS v4 (`src/`) and plain CSS custom properties (`design-system/tokens/`). Depth comes from five near-black surface tiers and colored elemental halos rather than heavy drop shadows.
+Elemental Design is a **Luminous Obsidian Minimalism** design system for web apps, landing pages, and SaaS tools built on Tailwind CSS v4 (`src/`) and plain CSS custom properties (`design-system/tokens/`).
 
-- **Audience & tone:** Builders and operators who want disciplined, cinematic interfaces. Copy is direct, imperative, and lightly in-world ("Unleash Fire", "Visit Sanctuary"), avoiding corporate filler.
-- **Elemental system:** **Fire** (`#aa0000`) is the primary brand and CTA accent; **Water** (`#0088e0`, info), **Earth** (`#27ae34`, success), and **Air** (`#e6bf00`, warning) carry semantic states; **Elemental State** (`avatar`, `#00ffff`) is reserved for one hero moment per view.
-- **Themes:** Dark mode is the default (`:root`). Adding `.light` switches surfaces to warm parchment (`#e4dcd2` → `#ffffff`) with dark ink and earth-toned borders.
+- **Visual philosophy (Obsidian & Energy):** Energy is never created or destroyed; it transforms, flows, and radiates. Deep obsidian surfaces and generous negative space carry ~90% of every view, while color behaves as contained bottom-up light (rising thermal halos, crisp `1px` specular edges, and controlled perimeter glow) rather than flat paint or loud neon.
+- **Audience & tone:** Builders, founders, and operators who want quiet, disciplined, architectural interfaces. Copy is direct, grounded, and systems-first ("Activate Core", "Read Spec", "Begin Sequence"), avoiding corporate filler and literal fandom cosplay.
+- **Elemental modes (abstracted, single-scope):** **Fire** (`#aa0000`) is the default dominant element; **Water** (`#0088e0`), **Earth** (`#27ae34`), and **Air** (`#e6bf00`) act as switchable view scopes or micro-semantic status signals; **Aether** (currently tokenized as `avatar`, `#00ffff`) is reserved for one peak transition or focal moment per view.
+- **Themes:** Dark obsidian is the default (`:root`). Adding `.light` switches surfaces to warm parchment (`#e4dcd2` to `#ffffff`) with dark ink and earth-toned borders.
+
+## Style Foundations
+
+- **Visual style:** luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-element-scope, high-contrast, warm-parchment-light
+- **Typography scale:** 12/13/16/17/21.6/24/28/32/48/80
+- **Typography fonts:** primary=Inter, display=Cinzel, brush=Elemental Brush (optional accent extension), mono=JetBrains Mono
+- **Typography weights:** 400, 500, 600, 700, 800
+- **Color palette:** Deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed semantic micro-dots
+- **Spacing scale:** 4px baseline grid (4/8/16/24/32/48/64/96)
 
 ## Colors
 
@@ -273,17 +283,29 @@ All colors are authored ONCE as space-separated RGB channel triplets (`--fire-50
   - `elevated` `#272727` → `#fbf9f6` (modals, toggle tracks)
   - `overlay` `#2f2f2f` → `#ffffff` (tooltips, mobile nav drawer)
 - **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` derive from active surface triplets and flip automatically under `.light`.
-- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is `2.38:1` on dark `base` (`#141414`, `2.61:1` on `void`) and is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** — the darkest pure-red crimson clearing WCAG 2.1 AA (`>= 4.5:1`) across all five dark surface tiers (`6.14:1` on base, `5.55:1` on raised, `5.04:1` on elevated, `4.52:1` on overlay, `4.55:1` on badge tints over overlay). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
+- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is `2.38:1` on dark `base` (`#141414`, `2.61:1` on `void`) and is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** (the darkest pure-red crimson clearing WCAG 2.1 AA `>= 4.5:1` across all five dark surface tiers: `6.14:1` on base, `5.55:1` on raised, `5.04:1` on elevated, `4.52:1` on overlay, `4.55:1` on badge tints over overlay). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
+- **Phase 2 Surface Target (Deep Void Specular Obsidian):** The next CSS token pass deepens the dark obsidian ladder to cool-graphite volcanic glass (`#030304` void, `#0c0d10` base, `#15171c` raised, `#1f2229` elevated, `#2a2e38` overlay) with subtle vertical surface sheen and crisp `1px` top specular highlights (`rgba(255,255,255,0.09-0.18)`). Current front-matter values stay synced 1:1 with shipped CSS until Phase 2 lands.
+
+## Element Scope & Color Budget
+
+Every view enforces strict chromatic restraint so elemental colors never collide into rainbow clutter:
+
+- **Single Dominant Element per View:** Views default to **Fire** (`:root`). A page or full-bleed section may declare one alternative dominant scope (`.element-water`, `.element-earth`, `.element-air`, or `.element-avatar` / `aether`), which shifts its rising bottom-up ambient halo, featured plane rim, primary CTA, active kicker pill, and pointer-lit borders together.
+- **90 / 8 / 2 Color Budget:**
+  - **~90% Obsidian & Neutral Ink:** Deep void canvas, floating dark planes, crisp `1px` neutral/specular borders, and high-contrast typography. Resting cards never carry colored fills.
+  - **~8% Single Dominant Element:** Rising bottom-up thermal halo, one primary `solid` CTA, active kicker/scope pill, and the single featured section's dual-layer glow.
+  - **~2% Cross-Element Micro-Semantics (Neutral-Backed Micro-Dots):** Status indicators for other elements (`Earth` success, `Water` info, `Air` warning, `Fire` danger) render on **neutral dark obsidian pills with a `6px` glowing semantic dot** (and inline alerts stay on neutral obsidian with a `2px` left semantic edge). Never paint competing colored card backgrounds, secondary halos, or mismatched hero + CTA elements in the same viewport.
+- **Aether (`avatar`) Reserve:** Used for at most one radiant transition or peak focal state per view, never stacked with another element's halo.
 
 ## Typography
 
-Three display/interface faces plus monospace. `Cinzel` and `Elemental Brush` are vendored locally in `src/fonts/` and `design-system/assets/fonts/`; `Inter` and `JetBrains Mono` load from Google Fonts.
+Core 3-font architectural stack (**Monumental Classical Display**): `Cinzel` (`800`) for hero authority, `Inter` (`400`-`800`) for interface headings, body copy, and tabular stats, and `JetBrains Mono` for uppercase metadata and code. `Cinzel` and `Elemental Brush` are vendored locally in `src/fonts/` and `design-system/assets/fonts/`; `Inter` and `JetBrains Mono` load from Google Fonts.
 
 - **Hero Display (`--font-hero`):** `Cinzel` `800` for `.hero-title` only (observed). Uses fluid `clamp(2.75rem, 6.5vw, 5rem)` (`1.1` line-height, `-0.02em` tracking); `headline-display` in front matter captures the desktop `5rem` ceiling (derived).
-- **Headings & UI (`--font-display` / `--font-body`):** `Inter` (`300`–`800`). Headings use `700`–`800` with `-0.02em` tracking; body prose defaults to `1rem` (`16px`) at `1.6` line-height.
-- **Brush Accent (`--font-brush`):** `Elemental Brush` (`400`, `1.18` line-height, `0.01em` tracking) via `.brush` on standalone single-line headings at `1.75rem` and up. Never bold, italic, or mixed inline inside an `Inter` heading.
-- **Labels & Table Headers:** Uppercase `Inter` at `0.75rem`–`0.875rem` with `0.05em` letter-spacing (`0.02em` on badges).
-- **Code & Numerals (`--font-mono`):** `JetBrains Mono` for token names and code blocks; stat figures use tabular numerals (`font-variant-numeric: tabular-nums`).
+- **Headings & UI (`--font-display` / `--font-body`):** `Inter` (`400`-`800`). Section headings and tabular stat figures use `700` with `-0.02em` tracking; body prose defaults to `1rem` (`16px`) at `1.6` line-height.
+- **Labels & Table Headers:** Uppercase `JetBrains Mono` or `Inter` at `0.75rem`-`0.8125rem` with `0.05em`-`0.08em` letter-spacing (`0.02em` on badges).
+- **Code & Numerals (`--font-mono`):** `JetBrains Mono` for token names, kickers, and code blocks; stat figures use tabular numerals (`font-variant-numeric: tabular-nums`).
+- **Optional Accent Extension (`--font-brush`):** `Elemental Brush` (`400`, `1.18` line-height, `0.01em` tracking) via `.brush` is demoted from core UI to an optional expressive editorial/brand accent. When opted in, restrict it to standalone single-line headings at `1.75rem` and up. Never bold, italic, use inside core SaaS chrome, or mix inline inside an `Inter` heading.
 
 ## Layout
 
@@ -325,36 +347,61 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 
 ## Do's and Don'ts
 
-- **Do** keep one primary `solid` Fire button per screen; use `outline` or `ghost` for secondary actions. `[design-review]`
-- **Do** use `void` for the page canvas and `base` or `raised` for cards (max two background surfaces per view). `[design-review]`
+- **Do** enforce one dominant element per view (defaulting to Fire) under the `90/8/2` color budget: ~90% obsidian & neutral ink, ~8% active element, ~2% neutral-backed micro-dot semantic signals. `[design-review]`
+- **Do** keep one primary `solid` CTA per screen matching the active element scope; use `outline` or `ghost` for secondary actions. `[design-review]`
+- **Do** use `void` for the page canvas and `base` or `raised` for floating planes (max two background surfaces per view, open negative space with no visible grid rails). `[design-review]`
+- **Do** keep standard interactive card interiors pure dark obsidian and light only their outer `1.5px` perimeter rim on hover; reserve dual-layer (external aura + subtle `8-11%` internal reflection) light for one featured section per view. `[design-review]`
 - **Do** use `--fire-text` (`#ff6060` dark / `#aa0000` light) for readable red text and links and AA-compliant button fills (`>= 4.5:1`); reserve `fire-500` (`#aa0000`) on dark for fills, borders, and glows. `[guard: check-design-md]`
 - **Do** author every color once as an `--*-rgb` triplet in `:root`, derive `rgb(var(--*-rgb))` tokens, and keep `src/`, `design-system/tokens/`, `DESIGN.md`, and `skills/elemental-design/SKILL.md` in 1:1 parity (`npm run build`). `[guard: check-tokens + check-design-md]`
-- **Don't** mix `.brush` (`Elemental Brush`) inline inside an `Inter` heading, or use it on labels, body copy, or numbers, or below `1.75rem`. `[guard: check-tokens]`
-- **Don't** combine `.border-gradient`, `.edge-light`, and `[data-spotlight]` on the same element — all three draw on `::before`. Never apply `[data-spotlight]` to `.gradient-*` backgrounds. `[guard: check-tokens]`
+- **Don't** mix multiple dominant element halos, competing colored card fills, or mismatched hero + primary CTA elements in the same view. `[design-review]`
+- **Don't** use `Elemental Brush` in core product chrome, mix `.brush` inline inside an `Inter` heading, or apply it to labels, body copy, numbers, or below `1.75rem`. `[guard: check-tokens]`
+- **Don't** use jarring legacy animations (`steps(1)` `ember-flicker`, rainbow `avatar-state-cycle`, `earth-rumble` click shake, or particle bursts) on standard UI controls. `[design-review]`
+- **Don't** combine `.border-gradient`, `.edge-light`, and `[data-spotlight]` on the same element (all three draw on `::before`). Never apply `[data-spotlight]` to `.gradient-*` backgrounds. `[guard: check-tokens]`
 - **Don't** use `.edge-light` on more than one featured surface per view, or stack `data-reveal`, `data-tilt`, and `.motion-gradient-drift` on a single element. `[design-review]`
 - **Don't** introduce icon fonts, SVG icon packs, or emojis into UI labels; the system uses text labels, `×`, and `↑`/`↓` deltas. `[guard: check-tokens]`
-- **Don't** write raw `ease`, `.3s`, or literal `#hex` / `rgba()` values inside component CSS/JSX or duplicate raw hexes in READMEs — reference tokens and respect `prefers-reduced-motion`. `[guard: check-tokens + check-docs]`
+- **Don't** write raw `ease`, `.3s`, or literal `#hex` / `rgba()` values inside component CSS/JSX or duplicate raw hexes in READMEs; reference tokens and respect `prefers-reduced-motion`. `[guard: check-tokens + check-docs]`
 
 ## Glows & Materials
 
-All material utilities in `src/elemental-materials.css` (`design-system/tokens/materials.css`) are opt-in:
+All material utilities in `src/elemental-materials.css` (`design-system/tokens/materials.css`) are opt-in and follow the **Ascending Flame Core** light model:
 
-- **Halos & Text Glows:** `.bg-halo-<el>` anchors a top radial glow (`18%`–`20%` fading by `70%`). `.text-glow` / `.text-glow-<el>` is for hero titles and stat values only.
-- **Featured Surfaces:** `.border-gradient` adds a `1px` lit edge; `.edge-light` orbits an elemental comet every `6s` (one featured card per view); `.grain` adds a subtle `7%` (`5%` light) film-grain overlay for heroes and large glass panels.
-- **Pointer Spotlight:** `[data-spotlight]` and `[data-spotlight-group]` track pointer coordinates via `motion.js` to illuminate fills and borders.
+- **Bottom-Up Rising Thermal Halos:** Ambient page/section glow rises from the bottom center (`50% 104%`, `33%` glow core + `18%` inner hearth fading cleanly into the upper obsidian void) so upper negative space stays dark and calm. `.text-glow` / `.text-glow-<el>` is reserved for hero titles and stat values only.
+- **Dual-Lit Planes:** Elevated and featured surfaces pair an overhead `1px` white top specular highlight (`--edge-highlight`) with a bottom-up `1px` elemental ember rim.
+- **Split Flow Placement (Featured vs. Interactive):**
+  - **Featured Section (max 1 per view):** Dual-layer physical light combining a breathing external under-aura, a subtle `7s` traveling `1px` outer perimeter rim, and a whisper-quiet `8-11%` internal bottom-up glass reflection.
+  - **Standard Interactive Planes (cards, tiles):** External perimeter rim only. Card interiors remain pure calm dark obsidian for maximum legibility; hover illuminates only the outer `1.5px` border nearest the pointer (zero internal color wash).
+- **Glass & Grain:** `.glass-thin` (`8px`), `.glass` (`16px`), `.glass-thick` (`28px`), and optional `.grain` (`7%` dark / `5%` light) for heroes and large panels.
 
-## Motion & Micro-interactions
+## Motion & Interaction States
 
-`design-system/tokens/motion.css`, `transitions.css`, `interactions.css`, and `design-system/assets/motion.js`:
+`design-system/tokens/motion.css`, `transitions.css`, `interactions.css`, and `design-system/assets/motion.js` follow **Fluid Luminous Energy** pacing. All motion fails open if JS is absent and resolves immediately under `prefers-reduced-motion: reduce`.
 
-- **Durations:** `120ms` (`instant`), `200ms` (`fast`), `320ms` (`base`), `500ms` (`moderate`), `700ms` (`slow`, reveal default), `1100ms` (`slower`, hero), `6000ms` (`ambient`). Exits run at `0.7×` enter duration.
-- **Easings:** `--ease-enter` (`cubic-bezier(0.16,1,0.3,1)`), `--ease-exit` (`cubic-bezier(0.7,0,0.84,0)`), `--ease-standard` (`cubic-bezier(0.65,0,0.35,1)`), `--ease-spring` (`linear(...)`).
-- **Element Personalities:** `.element-fire` (snappy `560ms`, `28px` rise), `.element-water` (sine `950ms`, `44px` rise), `.element-earth` (heavy `620ms`, `14px` rise, `2px` press sink + rumble), `.element-air` (spring `900ms`, `56px` rise).
-- **Opt-in Choreography:** `data-reveal`, `data-stagger` (`90ms` cascade), `data-halo-bloom`, `data-parallax`, `data-tilt` (`±7deg`), and `data-choreo` (`surface` → `heading` → `body`/`media` → `action`). Fails open if JS is absent; honors `prefers-reduced-motion: reduce`.
+| State | Default Luminous Behavior | Element & Timing Target | Guardrail / Avoid |
+| :--- | :--- | :--- | :--- |
+| **Idle** | Calm breathing bottom-up thermal halo (`6s` ease-in-out) plus optional subtle `7s` traveling `1px` rim + breathing external under-aura on the single featured section. | Smooth continuous curves only (`--duration-ambient: 6000ms`). Earth surfaces remain still (`none`). | Max 1 featured ambient loop per viewport. Deprecate `steps(1)` `ember-flicker` and rainbow `avatar-state-cycle`. |
+| **Hover** | Smooth `240ms` expo-out (`--ease-enter`) `-2px` vertical lift. Standard interactive cards illuminate only their outer `1.5px` perimeter border toward the pointer; solid CTAs run a diagonal specular sheen sweep. | Modulated cleanly by active element scope (`--ui-duration`, `--ui-ease`, `--ui-lift`). | Non-interactive cards never lift or show pointer cursor. Avoid `±7deg` 3D `[data-tilt]` on forms, tables, or dense grids. |
+| **Scroll** | Fluid upward reveal (`560ms` expo-out target, `24px` rise) with `75ms` choreographed cascade (`data-choreo`: `surface -> heading -> body/media -> action`) and scroll-linked `[data-halo-bloom]` rising behind active sections. | Current shipped tokens (`700ms` / `40px` / `90ms`) retune to `560ms` / `24px` / `75ms` in Phase 2. | Never stack `data-reveal` + `data-tilt` + `.motion-gradient-drift` on one element. Keep `[data-parallax]` subtle (`<= 0.15` depth). |
+| **Press & Transitions** | Crisp `120ms` tactile compression (`scale(0.975)`) plus a brief luminous core release pulse on primary CTAs. Exits run at `0.7x` enter duration (`--ease-exit`, zero stagger). Cross-page View Transitions crossfade smoothly. | Fire snaps crisp; Earth settles heavier (`2px` sink); Water flows smoothly. | Remove `earth-rumble` shake and click particle bursts from default controls (opt-in easter-egg only in Phase 2). |
+
+## Naming & Categorization
+
+Tokens and stylesheets organize into five clear architectural categories:
+
+1. **01 Foundations:** Typography scale, 3-font core (`Cinzel`, `Inter`, `JetBrains Mono`), spacing ladder (`4px` baseline), radii (`4px`-`12px` + `9999px` pills).
+2. **02 Surfaces & Ink:** 5-tier dark obsidian ladder (`void` to `overlay`), 5-tier `.light` parchment ladder, neutral text & border steps.
+3. **03 Elements:** Single-source RGB triplets for `fire` (default), `water`, `earth`, `air`, and `aether` (currently `avatar`).
+4. **04 Materials & Light:** Elevation shadows, `1px` top specular highlights, bottom-up halos, external perimeter rims, glass tiers, grain.
+5. **05 Motion & Interaction:** Duration/easing tokens, Idle/Hover/Scroll/Press choreography, element pacing channels.
+
+**Phase 2 Naming & Module Consolidation Map (logged in `decisions.md`):**
+- `avatar` tokens and scopes (`--avatar-glow-rgb`, `.element-avatar`, `element="avatar"`) rename to canonical **`aether`** (`--aether-glow-rgb`, `.element-aether`, `element="aether"`), keeping `avatar` as a deprecated alias for backwards compatibility.
+- `Elemental Brush` (`--font-brush`, `.brush`) moves to an optional expressive extension import outside the core 3-font bundle.
+- Seven overlapping effect/motion token files (`animations.css`, `motion.css`, `transitions.css`, `interactions.css`, `materials.css`, `effects.css`, `shadows.css`) consolidate into two clear modules (`materials.css` and `motion.css`), retiring legacy aliases (`.input-<el>`, `--motion-duration`).
 
 ## Iconography & Voice
 
-- **No icon library or emoji:** Elemental identity comes from color, glow, and standalone `.brush` headings. Components with optional icon/avatar slots accept caller-supplied nodes.
+- **No icon library or emoji:** Visual identity comes from obsidian contrast, luminous borders, and disciplined typography. Components with optional icon/avatar slots accept caller-supplied nodes.
+- **Voice & microcopy:** Direct, architectural, and systems-first ("Activate Core", "Inspect Spec", "Begin Sequence"). Avoid corporate buzzwords and literal fandom phrases.
 - **System lockup vs. personal brand:** Elemental Design itself renders as plain `Inter` type (`ELEMENTAL DESIGN`). Rodney Hu's synced personal brand assets live separately in `site/src/brand/` (previewed at `/brand`).
 
 ## Agent Quick-Start

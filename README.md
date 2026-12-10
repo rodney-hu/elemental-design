@@ -1,15 +1,14 @@
 # Elemental Design
 
-A dark-first design system for web apps, landing pages and SaaS tools, themed on four elements: fire, water, earth and air. It is built for Tailwind CSS v4.
+A **Luminous Obsidian Minimalism** design system for web apps, landing pages, and SaaS tools built for Tailwind CSS v4. Deep specular dark surfaces and generous negative space carry the canvas while one dominant elemental energy mode (Fire default, Water, Earth, Air, or Aether) illuminates each view from the bottom up.
 
 ## What's included
 
-- **Colors.** Fire (`--color-fire-500`) is the primary brand and CTA color. Water (blue), Earth (green) and Air (amber) are semantic accents, and cyan (`--color-avatar-glow`) is the "Elemental State" highlight. See [`DESIGN.md`](DESIGN.md) for all canonical hex values and contrast rules.
-- **Themes.** Dark by default (`:root`). Add the `.light` class for a stepped 5-tier warm parchment theme.
-- **Type.** Cinzel for the hero title. Inter for all other headings and body text (`1rem` / `16px` base). JetBrains Mono for code. The Elemental Brush font for standalone headings.
-- **Glows.** Colored halos instead of plain shadows, in four sizes, with one setting (`--glow-strength`) to make them stronger or softer.
-- **Materials.** Elevation levels, glass panels, gradient borders, film grain, an orbiting edge light and a cursor spotlight.
-- **Motion.** Scroll reveals, staggered entrances, page transitions and small touches like button sheens and click bursts.
+- **Single-Element Discipline & 90/8/2 Budget.** Fire (`--color-fire-500`) is the default dominant scope; Water (blue), Earth (green), Air (gold), and Aether (`--color-avatar-glow`) switch cleanly per view while cross-element status signals stay on neutral dark micro-dot pills so colors never clash. See [`DESIGN.md`](DESIGN.md) for all canonical tokens and WCAG AA contrast rules.
+- **Themes.** Deep obsidian dark mode by default (`:root`), with a stepped 5-tier warm parchment `.light` mode for bright environments.
+- **Type.** Core 3-font architectural stack: `Cinzel` (`800`) for hero authority, `Inter` (`700`/`400`) for headings, tabular stats, and `1rem` body copy, and `JetBrains Mono` for uppercase labels and code. `Elemental Brush` is retained as an optional expressive accent extension.
+- **Materials & Light.** Stepped obsidian planes with `1px` top specular highlights, bottom-up rising thermal halos, dual-layer featured section aura, and outer-rim-only pointer light on standard interactive cards.
+- **Motion.** Fluid Luminous Energy pacing across Idle, Hover, Scroll, and Press (`data-reveal`, `data-choreo`, `data-halo-bloom`, specular CTA sheen, and View Transitions), all fail-open without JS and honoring `prefers-reduced-motion`.
 - **24 React components** across six groups. Every one takes its color the same way: `element="water"`, or a status name like `element="success"` or `element="danger"`.
 
 ## Install and use in your project
