@@ -7,4 +7,4 @@ A dark-first design system (Tailwind v4 + 24 React components) themed on the fou
 - Brand logos and avatars live in `../../05 Brand assets/`, not in this repo. The `/brand` page shows a synced copy in `site/src/brand/` (`npm run sync:brand`, committed because CI has only this repo). Never edit that folder by hand.
 - Log shipped work to Notion with `/my-close-loop`.
 
-Shared profile, voice, and templates: `../../00 Foundations/README.md`. The folder map is in the root `CLAUDE.md`.
+Shared rules and memory: `../../00 Foundations/README.md` (templates live in Notion Templates). The folder map is in the root `CLAUDE.md`.
