@@ -1,5 +1,5 @@
 /* Copies the web-ready brand files the /brand page shows from
-   ../../05 Brand assets into site/src/brand/. Run `npm run sync:brand` after
+   ../../../05 Brand assets into site/src/brand/. Run `npm run sync:brand` after
    the logos or profile set change, then commit the result. Not part of
    `npm run build`: CI and Vercel only have this repo, so the copies are
    committed. Uses macOS `sips` to make 800 px JPEG previews of the profile set. */
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const src = path.resolve(root, '../../05 Brand assets');
+const src = path.resolve(root, '../../../05 Brand assets');
 const out = path.join(root, 'site/src/brand');
 if (!existsSync(src)) { console.error(`Brand assets not found at ${src}`); process.exit(1); }
 
