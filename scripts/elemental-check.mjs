@@ -56,7 +56,7 @@ const consumerDeclared = collectDeclaredVars(consumerCssFiles);
 const knownTokens = new Set([...elementalTokens, ...consumerDeclared]);
 
 const ELEMENTAL_PREFIX_RE = /^--(?:color|space|radius|duration|dur|ease|text|font|shadow|surface|fire|water|earth|air|avatar|aether|danger|leading|tracking|weight|gutter|max-width|glow|elevation|glass|grain|edge-light|spotlight|fill|ui|motion|travel|choreo|field)-/;
-const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle|animate-ember|animate-earth-rumble|animate-avatar-state)\b/;
+const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle|tide|air-float|animate-ember|animate-earth-rumble|animate-avatar-state|animate-air-float|animate-water-flow)\b/;
 
 function parseAllow(line) {
   if (!line) return new Set();

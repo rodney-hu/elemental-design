@@ -23,12 +23,12 @@ export default function DataScreen() {
           <h2>Stats &amp; Tables</h2>
           <p>Data components for SaaS dashboards and analytics screens.</p>
         </div>
-        <Breadcrumb items={[{ label: 'Elements', href: '#' }, { label: 'Fire', href: '#' }, { label: 'Caldera' }]} />
+        <Breadcrumb items={[{ label: 'System', href: '#' }, { label: 'Core', href: '#' }, { label: 'Overview' }]} />
         <div className="grid4" data-stagger>
-          <StatCard element="fire" label="Fire Power Index" value={power.toFixed(1) + '%'} delta="↑ +14.2% Comet boost" />
-          <StatCard element="water" label="Oceanic Flow Rate" value="1,420 L/s" delta="Full Moon Alignment" />
-          <StatCard element="earth" label="Seismic Density" value="840 MPa" delta="Ground vibration stable" />
-          <StatCard element="air" label="Air Velocity" value="120 km/h" delta="Glider lift optimal" />
+          <StatCard element="fire" label="Signal Clarity" value={power.toFixed(1) + '%'} delta="↑ +14.2% vs prior week" />
+          <StatCard element="water" label="Request Throughput" value="1,420 req/s" delta="Stable baseline" />
+          <StatCard element="earth" label="System Integrity" value="100%" delta="Zero token drift" />
+          <StatCard element="air" label="Response Speed" value="120 ms" delta="P95 within target" />
         </div>
         <div className="data-split" style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }} data-reveal>
           <Sidebar as="nav" aria-label="Elements" style={{ height: 'auto', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-subtle)' }}>
@@ -39,13 +39,13 @@ export default function DataScreen() {
           </Sidebar>
           <div style={{ flex: 1 }}>
             <DataTable
-              caption="Elemental masters"
-              columns={['Master', 'Affiliation', 'Specialty', 'Status']}
+              caption="Workspace owners"
+              columns={['Owner', 'Scope', 'Domain', 'Status']}
               rows={[
-                [<span style={{ fontWeight: 600, color: 'var(--fire-text)' }}>Ember Hale</span>, 'Fire', 'Heat Control', <Badge element="fire">Active Lead</Badge>],
-                [<span style={{ fontWeight: 600, color: 'var(--water-text)' }}>Marin Tide</span>, 'Water', 'Healing', <Badge element="water">Master</Badge>],
-                [<span style={{ fontWeight: 600, color: 'var(--earth-text)' }}>Terra Stone</span>, 'Earth', 'Foundations', <Badge element="earth">Chief</Badge>],
-                [<span style={{ fontWeight: 600, color: 'var(--air-text)' }}>Sky Drift</span>, 'Air', 'Navigation', <Badge element="avatar">Elemental State</Badge>],
+                [<span style={{ fontWeight: 600, color: 'var(--fire-text)' }}>Alex Rivera</span>, 'Fire', 'Design Tokens', <Badge element="fire">Active</Badge>],
+                [<span style={{ fontWeight: 600, color: 'var(--water-text)' }}>Jordan Patel</span>, 'Water', 'API Sync', <Badge element="water" dot>Synced</Badge>],
+                [<span style={{ fontWeight: 600, color: 'var(--earth-text)' }}>Morgan Lee</span>, 'Earth', 'QA Guards', <Badge element="earth" dot>Verified</Badge>],
+                [<span style={{ fontWeight: 600, color: 'var(--air-text)' }}>Casey Brooks</span>, 'Air', 'Release Ops', <Badge element="aether" dot>Lead</Badge>],
               ]}
             />
           </div>
@@ -55,16 +55,16 @@ export default function DataScreen() {
       <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-halo-bloom>
         <div className="sec-head" data-reveal>
           <Badge element="fire" style={{ width: 'fit-content' }}>07. Feedback &amp; Alerts</Badge>
-          <h2>Elemental Notifications</h2>
-          <p>Status callouts themed after each element.</p>
+          <h2>System Notifications</h2>
+          <p>Status callouts mapped cleanly across element scopes.</p>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }} data-stagger>
-          <Alert element="fire"><b>Fire Warning:</b> High thermal activity detected in the Caldera.</Alert>
-          <Alert element="water"><b>Water Info:</b> Tidal waves arriving at high tide tonight.</Alert>
-          <Alert element="earth"><b>Earth Success:</b> Defense walls fortified at the Citadel.</Alert>
+          <Alert element="fire" neutral><b>Action Required:</b> Review pending token updates before tagging the release.</Alert>
+          <Alert element="water" neutral><b>Sync Notice:</b> Preview assets updated from the latest repository commit.</Alert>
+          <Alert element="earth" neutral><b>Checks Passed:</b> Contrast gates and token parity checks completed cleanly.</Alert>
           {notice
-            ? <Alert element="air" onDismiss={() => setNotice(false)}><b>Air Notice:</b> Tailwinds favorable for Northern Air Temple flight.</Alert>
-            : <Alert element="avatar"><b>Dismissed.</b> Alerts with <code>onDismiss</code> get a close button.</Alert>}
+            ? <Alert element="air" neutral onDismiss={() => setNotice(false)}><b>Performance Note:</b> Removing Cinzel reduced core font payload overhead.</Alert>
+            : <Alert element="aether" neutral><b>Dismissed.</b> Alerts with <code>onDismiss</code> get a close button.</Alert>}
         </div>
       </section>
     </main>

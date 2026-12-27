@@ -44,22 +44,22 @@
   --field-rgb: var(--fire-500-rgb); /* active focus halo channel for form controls */
 }
 .light {
-  --glow-strength: 0.8; /* @kind other · reduced glow multiplier on parchment */
-  --shadow-fire: 0 4px 16px rgb(var(--fire-500-rgb) / 0.2), 0 12px 40px rgb(var(--fire-500-rgb) / 0.12); /* light-mode fire drop shadow */
-  --shadow-water: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode water drop shadow */
-  --shadow-earth: 0 4px 16px rgb(var(--earth-500-rgb) / 0.2), 0 12px 40px rgb(var(--earth-500-rgb) / 0.12); /* light-mode earth drop shadow */
-  --shadow-air: 0 4px 16px rgb(var(--air-500-rgb) / 0.22), 0 12px 40px rgb(var(--air-500-rgb) / 0.14); /* light-mode air drop shadow */
-  --shadow-avatar: 0 4px 16px rgb(var(--water-500-rgb) / 0.2), 0 12px 40px rgb(var(--water-500-rgb) / 0.12); /* light-mode avatar drop shadow */
-  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9); /* @kind shadow · crisp bright inner edge on parchment */
-  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(60, 40, 24, 0.08), 0 2px 8px rgba(60, 40, 24, 0.06); /* light resting shadow */
-  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(60, 40, 24, 0.08), 0 10px 28px rgba(60, 40, 24, 0.1); /* light raised shadow */
-  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(60, 40, 24, 0.08), 0 20px 52px rgba(60, 40, 24, 0.14); /* light popover shadow */
-  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 18px rgba(60, 40, 24, 0.1), 0 36px 90px rgba(60, 40, 24, 0.2); /* light modal shadow */
-  --glass-thin-bg: rgb(var(--surface-overlay-rgb) / 0.45); /* light thin glass surface */
-  --glass-bg: rgb(var(--surface-overlay-rgb) / 0.66); /* light card glass surface */
-  --glass-thick-bg: rgb(var(--surface-overlay-rgb) / 0.82); /* light thick glass surface */
-  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(26, 26, 26, 0.06) 45%, rgba(26, 26, 26, 0.1) 100%); /* @kind other · light top-lit edge */
-  --grain-opacity: 0.05; /* @kind other · subtle grain opacity on parchment */
+  --glow-strength: 0.75; /* @kind other · reduced glow multiplier on alabaster */
+  --shadow-fire: 0 0 22px rgb(var(--fire-500-rgb) / 0.16), 0 8px 36px rgb(var(--fire-glow-rgb) / 0.12); /* light-mode fire halo */
+  --shadow-water: 0 0 22px rgb(var(--water-500-rgb) / 0.16), 0 8px 36px rgb(var(--water-glow-rgb) / 0.12); /* light-mode water halo */
+  --shadow-earth: 0 0 22px rgb(var(--earth-500-rgb) / 0.16), 0 8px 36px rgb(var(--earth-glow-rgb) / 0.12); /* light-mode earth halo */
+  --shadow-air: 0 0 22px rgb(var(--air-500-rgb) / 0.18), 0 8px 36px rgb(var(--air-glow-rgb) / 0.14); /* light-mode air halo */
+  --shadow-avatar: 0 0 22px rgb(var(--water-500-rgb) / 0.16), 0 8px 36px rgb(var(--water-glow-rgb) / 0.12); /* light-mode avatar halo */
+  --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9); /* @kind shadow · crisp bright inner edge on alabaster */
+  --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(20, 20, 24, 0.06), 0 2px 8px rgba(20, 20, 24, 0.05); /* light resting shadow */
+  --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(20, 20, 24, 0.07), 0 10px 28px rgba(20, 20, 24, 0.08); /* light raised shadow */
+  --elevation-3: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(20, 20, 24, 0.08), 0 20px 52px rgba(20, 20, 24, 0.12); /* light popover shadow */
+  --elevation-4: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 18px rgba(20, 20, 24, 0.1), 0 36px 90px rgba(20, 20, 24, 0.18); /* light modal shadow */
+  --glass-thin-bg: rgb(var(--surface-overlay-rgb) / 0.48); /* light thin glass surface */
+  --glass-bg: rgb(var(--surface-overlay-rgb) / 0.68); /* light card glass surface */
+  --glass-thick-bg: rgb(var(--surface-overlay-rgb) / 0.84); /* light thick glass surface */
+  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(20, 20, 22, 0.06) 45%, rgba(20, 20, 22, 0.1) 100%); /* @kind other · light top-lit edge */
+  --grain-opacity: 0.04; /* @kind other · subtle grain opacity on alabaster */
   --grain-blend: multiply; /* @kind other · blend mode for light film grain */
 }
 
@@ -78,8 +78,8 @@
 .glow-hover,.glow-fire-hover,.glow-water-hover,.glow-earth-hover,.glow-air-hover{transition:box-shadow var(--duration-base) var(--ease-enter),border-color var(--duration-base) var(--ease-enter),transform var(--duration-base) var(--ease-enter)}
 .glow-hover:hover,.glow-fire-hover:hover,.glow-water-hover:hover,.glow-earth-hover:hover,.glow-air-hover:hover{box-shadow:var(--_glow-hot);border-color:rgb(var(--glow-rgb,var(--fire-glow-rgb)) / 0.8)}
 .glow-sm{--glow-size:0.5}.glow-md{--glow-size:1}.glow-lg{--glow-size:1.6}.glow-xl{--glow-size:2.4}
-.light .glow,.light .glow-fire,.light .glow-water,.light .glow-earth,.light .glow-air,.light .glow-avatar,.light .glow-aether,.light.glow{box-shadow:0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.22 * var(--_s))),0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.12 * var(--_s)))}
-.light .glow-hover:hover,.light .glow-fire-hover:hover,.light .glow-water-hover:hover,.light .glow-earth-hover:hover,.light .glow-air-hover:hover{box-shadow:0 calc(6px * var(--_g)) calc(20px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.28 * var(--_s))),0 calc(16px * var(--_g)) calc(48px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.16 * var(--_s)))}
+.light .glow,.light .glow-fire,.light .glow-water,.light .glow-earth,.light .glow-air,.light .glow-avatar,.light .glow-aether,.light.glow{box-shadow:0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.18 * var(--_s))),0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.12 * var(--_s)))}
+.light .glow-hover:hover,.light .glow-fire-hover:hover,.light .glow-water-hover:hover,.light .glow-earth-hover:hover,.light .glow-air-hover:hover{box-shadow:0 0 calc(24px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.24 * var(--_s))),0 calc(10px * var(--_g)) calc(42px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.16 * var(--_s)))}
 
 .text-glow,.text-glow-fire,.text-glow-water,.text-glow-earth,.text-glow-air,.text-glow-avatar,.text-glow-aether{--_s:var(--glow-strength,1);text-shadow:0 0 12px rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.7 * var(--_s))),0 0 25px rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.45 * var(--_s)))}
 .text-glow-fire{--glow-rgb:var(--fire-glow-rgb);--glow-ambient-rgb:var(--fire-400-rgb)}

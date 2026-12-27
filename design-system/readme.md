@@ -6,7 +6,7 @@ A premium, dark-first design system for web applications, landing pages and SaaS
 
 Everything here was read from one repository:
 
-- **https://github.com/rodney-hu/elemental-design** (tag `v1.0.0`, package `elemental-design`). Key files: `src/elemental-preset.css` (tokens), `src/elemental-components.css` (component classes), `src/elemental-utilities.css` (glows, gradients, halos), `src/elemental-animations.css` (keyframes), `site/` (the React showcase site). The repo README documents how to install the package and retune the palette.
+- **https://github.com/rodney-hu/elemental-design** (tag `v2.0.0`, package `elemental-design`). Key files: `src/elemental-preset.css` (tokens), `src/elemental-components.css` (component classes), `src/elemental-utilities.css` (glows, gradients, halos), `src/elemental-animations.css` (keyframes), `site/` (the React showcase site). The repo README documents how to install the package and retune the palette.
 
 Read that repository directly for anything this system abbreviates — it is the ground truth, and its comments explain several decisions (why the fire RGB channels live outside `@theme`, why `--fire-text` flips per theme) in more detail than is repeated here.
 
@@ -128,7 +128,7 @@ Exits use `--ease-exit` at 0.7× of the enter duration and never stagger. Compon
 `tokens/effects.css` and `tokens/shadows.css`. Every glow is a tight core halo in the element's **glow** step plus a wide ambient bloom in its **500** step. All color values come from `--<el>-500-rgb` and `--<el>-glow-rgb` in `colors.css`, with no hardcoded colors left.
 
 - **Size:** `.glow-sm`, `-md` (default), `-lg` and `-xl` scale the blur radii (0.5×, 1×, 1.6×, 2.4×).
-- **Strength:** `--glow-strength` is one alpha multiplier for every glow, text glow and `--shadow-*` token. It's 1 on dark and 0.8 on `.light`.
+- **Strength:** `--glow-strength` is one alpha multiplier for every glow, text glow and `--shadow-*` token. It's 1 on dark and 0.75 on `.light`.
 - **Scoped:** `.glow` and `.text-glow` take their color from the nearest `.element-*` scope.
 - **Light theme:** halos turn into soft colored drop shadows, because neon looks muddy on parchment.
 - **Change from upstream:** fire's core halo now uses `--fire-glow-rgb` instead of `--fire-500-rgb`, so it follows the same rule as the other elements.

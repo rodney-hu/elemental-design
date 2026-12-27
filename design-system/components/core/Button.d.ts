@@ -24,7 +24,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   loading?: boolean;
   /** Diagonal light sweep on hover. Default true. */
   sheen?: boolean;
-  /** Element particle burst from the press point (fire embers, water ripple, earth chunks, air motes, avatar rings; danger uses embers). Needs assets/motion.js. Outline and ghost never burst. Default true. */
+  /** Deprecated opt-in prop; click particle bursts are retired in v2.0.0. Default false. */
   burst?: boolean;
   /** Render as another tag, e.g. 'a'. Default 'button'. */
   as?: 'button' | 'a';

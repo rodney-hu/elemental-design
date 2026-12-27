@@ -116,7 +116,7 @@ try {
   {
     const d = makeFixture('motion-js-drift');
     const p = join(d, 'design-system/assets/motion.js');
-    writeFileSync(p, readFileSync(p, 'utf8').replace('durFireBurst: 560', 'durFireBurst: 999'));
+    writeFileSync(p, readFileSync(p, 'utf8').replace('durFast: 240', 'durFast: 999'));
     assertFail('check-tokens catches motion.js / motion.css drift', runNode(CHECK_TOKENS, { envRoot: d }), 'Motion JS/CSS drift');
   }
 
@@ -165,12 +165,20 @@ try {
     assertFail('check-tokens catches aether token parity drift', runNode(CHECK_TOKENS, { envRoot: d }), 'Aether token parity drift');
   }
 
-  // 8c. check-tokens: legacy animation bound on default component/motion rule
+  // 8c. check-tokens: legacy/per-element animation bound on default component/motion rule
   {
     const d = makeFixture('legacy-anim');
     const p = join(d, 'src/elemental-components.css');
     writeFileSync(p, readFileSync(p, 'utf8') + '\n.btn-bad { animation: earth-rumble var(--duration-base) var(--ease-standard); }\n');
     assertFail('check-tokens catches legacy animation on default rule', runNode(CHECK_TOKENS, { envRoot: d }), 'deprecated legacy animation');
+  }
+
+  // 8d. check-tokens: retired per-element idle animation (tide / air-float)
+  {
+    const d = makeFixture('retired-element-anim');
+    const p = join(d, 'src/elemental-motion.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n.element-bad { animation: tide var(--duration-base) var(--ease-standard); }\n');
+    assertFail('check-tokens catches retired per-element tide animation', runNode(CHECK_TOKENS, { envRoot: d }), 'deprecated legacy animation');
   }
 
   // 9. check-docs: missing decisions.md & raw hex in README

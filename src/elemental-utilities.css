@@ -6,16 +6,16 @@
    bloom in its 500 step. Three knobs, all inherited:
      --glow-rgb / --glow-ambient-rgb  which element (set by glow-<el> or .element-<el>)
      --glow-size                       0.5 sm · 1 md (default) · 1.6 lg · 2.4 xl
-     --glow-strength                   global alpha multiplier (:root 1, .light 0.8)
+     --glow-strength                   global alpha multiplier (:root 1, .light 0.75)
    `glow` and `text-glow` take their color from the nearest .element-* scope.
-   On .light, glows become soft colored drop shadows. */
+   On .light, glows stay soft luminous halos over crisp warm alabaster. */
 
 @utility glow {
   --_g: var(--glow-size, 1);
   --_s: var(--glow-strength, 1);
   box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.4 * var(--_s))), 0 0 calc(50px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.18 * var(--_s)));
   .light &, &.light {
-    box-shadow: 0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.22 * var(--_s))), 0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
+    box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--_s))), 0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
   }
 }
 
@@ -26,7 +26,7 @@
   --_s: var(--glow-strength, 1);
   box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.4 * var(--_s))), 0 0 calc(50px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.18 * var(--_s)));
   .light &, &.light {
-    box-shadow: 0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.22 * var(--_s))), 0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
+    box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--_s))), 0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
   }
 }
 
@@ -37,7 +37,7 @@
   --_s: var(--glow-strength, 1);
   box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.4 * var(--_s))), 0 0 calc(50px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.18 * var(--_s)));
   .light &, &.light {
-    box-shadow: 0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.22 * var(--_s))), 0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
+    box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--_s))), 0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
   }
 }
 
@@ -48,7 +48,7 @@
   --_s: var(--glow-strength, 1);
   box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.4 * var(--_s))), 0 0 calc(50px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.18 * var(--_s)));
   .light &, &.light {
-    box-shadow: 0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.22 * var(--_s))), 0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
+    box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--_s))), 0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
   }
 }
 
@@ -59,7 +59,7 @@
   --_s: var(--glow-strength, 1);
   box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.4 * var(--_s))), 0 0 calc(50px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.18 * var(--_s)));
   .light &, &.light {
-    box-shadow: 0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.22 * var(--_s))), 0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
+    box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--_s))), 0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
   }
 }
 
@@ -71,7 +71,7 @@
   --_s: var(--glow-strength, 1);
   box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.4 * var(--_s))), 0 0 calc(50px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.18 * var(--_s)));
   .light &, &.light {
-    box-shadow: 0 calc(4px * var(--_g)) calc(16px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.22 * var(--_s))), 0 calc(12px * var(--_g)) calc(40px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
+    box-shadow: 0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--_s))), 0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.12 * var(--_s)));
   }
 }
 
@@ -84,7 +84,7 @@
     border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.8);
   }
   .light &:hover {
-    box-shadow: 0 calc(6px * var(--_g)) calc(20px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.28 * var(--_s))), 0 calc(16px * var(--_g)) calc(48px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
+    box-shadow: 0 0 calc(24px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--_s))), 0 calc(10px * var(--_g)) calc(42px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
   }
 }
 
@@ -99,7 +99,7 @@
     border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.8);
   }
   .light &:hover {
-    box-shadow: 0 calc(6px * var(--_g)) calc(20px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.28 * var(--_s))), 0 calc(16px * var(--_g)) calc(48px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
+    box-shadow: 0 0 calc(24px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--_s))), 0 calc(10px * var(--_g)) calc(42px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
   }
 }
 
@@ -114,7 +114,7 @@
     border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.8);
   }
   .light &:hover {
-    box-shadow: 0 calc(6px * var(--_g)) calc(20px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.28 * var(--_s))), 0 calc(16px * var(--_g)) calc(48px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
+    box-shadow: 0 0 calc(24px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--_s))), 0 calc(10px * var(--_g)) calc(42px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
   }
 }
 
@@ -129,7 +129,7 @@
     border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.8);
   }
   .light &:hover {
-    box-shadow: 0 calc(6px * var(--_g)) calc(20px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.28 * var(--_s))), 0 calc(16px * var(--_g)) calc(48px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
+    box-shadow: 0 0 calc(24px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--_s))), 0 calc(10px * var(--_g)) calc(42px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
   }
 }
 
@@ -144,7 +144,7 @@
     border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.8);
   }
   .light &:hover {
-    box-shadow: 0 calc(6px * var(--_g)) calc(20px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.28 * var(--_s))), 0 calc(16px * var(--_g)) calc(48px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
+    box-shadow: 0 0 calc(24px * var(--_g)) rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--_s))), 0 calc(10px * var(--_g)) calc(42px * var(--_g)) rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.16 * var(--_s)));
   }
 }
 

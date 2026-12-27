@@ -106,22 +106,22 @@ export default function ComponentsScreen({ onModal }) {
         </div>
         <Card className="grid2" data-reveal>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <Input id="display-name" label="Display Name" defaultValue="Sky" placeholder="e.g. Ember, Marin, Terra" />
+            <Input id="display-name" label="Display Name" defaultValue="Alex" placeholder="e.g. Alex, Jordan, Sam" />
             <Select id="primary-element" element="water" label="Primary Element" options={['Fire', 'Water', 'Earth', 'Air']} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <Textarea id="scroll-notes" element="earth" label="Scroll Notes" placeholder="Write ancient elemental techniques..." />
+            <Textarea id="workspace-notes" element="earth" label="Workspace Notes" placeholder="Record system rules or layout notes..." />
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.5rem' }}>
-              <Checkbox id="elemental-state" element="avatar" label="Enable Elemental State" defaultChecked />
-              <ToggleSwitch id="ember-glow" label="Ember Glow" defaultChecked />
+              <Checkbox id="aether-accent" element="aether" label="Enable Aether Accent" defaultChecked />
+              <ToggleSwitch id="ambient-glow" label="Ambient Halo" defaultChecked />
             </div>
           </div>
         </Card>
         <Card data-reveal style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <h3 className="stat-label" style={{ margin: 0 }}>Validation &amp; loading</h3>
           <div className="grid2">
-            <Input id="member-name" label="Member Name" required defaultValue="Ember" error="That name is already taken." />
-            <Select id="nation" label="Home Element" hint="Where your training began." options={['Fire', 'Water', 'Earth', 'Air']} />
+            <Input id="member-name" label="Member Name" required defaultValue="Alex" error="That name is already taken." />
+            <Select id="scope" label="Default Scope" hint="Default accent scope for this workspace." options={['Fire', 'Water', 'Earth', 'Air']} />
           </div>
           <div>
             <Button loading={saving} onClick={save}>Save Profile</Button>

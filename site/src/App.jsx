@@ -89,12 +89,12 @@ export default function App() {
 
       <TweaksPanel open={tweaksOpen} onClose={() => setTweaksOpen(false)} />
 
-      <Modal open={modal} title="Fire Scroll" onClose={() => setModal(false)}
+      <Modal open={modal} title="Confirm Scope Update" onClose={() => setModal(false)}
         footer={<>
           <Button variant="ghost" size="sm" onClick={() => setModal(false)}>Cancel</Button>
-          <Button size="sm" onClick={() => setModal(false)}>Accept Flame</Button>
+          <Button size="sm" onClick={() => setModal(false)}>Apply Change</Button>
         </>}>
-        Fire is the element of power. Its people have desire and will, and the energy and drive to get what they want.
+        Applying this update syncs active tokens across dark obsidian and alabaster light surfaces.
       </Modal>
 
       <ToastStack toasts={toasts} onDismiss={dismiss} />

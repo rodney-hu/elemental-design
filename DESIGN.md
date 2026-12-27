@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Elemental Design
-description: "Luminous Obsidian Minimalism design system for Tailwind CSS v4: deep specular dark surfaces, bottom-up radiant energy, single-element-per-view discipline (Fire default, Water, Earth, Air, Aether), and warm parchment light mode."
+description: "Modern quiet-luxury Luminous Obsidian design system for Tailwind CSS v4: deep specular dark surfaces, crisp warm alabaster light mode, sans-only display, single-hue bottom-up halos (Fire default, Water, Earth, Air, Aether), and unified five-state energy motion."
 colors:
   primary: "#aa0000"
   secondary: "#0088e0"
@@ -15,17 +15,17 @@ colors:
   surface-raised: "#181a20"
   surface-elevated: "#21242c"
   surface-overlay: "#2a2e38"
-  light-surface-void: "#e4dcd2"
-  light-surface-base: "#eee8e0"
-  light-surface-raised: "#f6f2ec"
-  light-surface-elevated: "#fbf9f6"
+  light-surface-void: "#e5e3df"
+  light-surface-base: "#eceae6"
+  light-surface-raised: "#f3f1ee"
+  light-surface-elevated: "#f9f8f6"
   light-surface-overlay: "#ffffff"
-  light-text-primary: "#1a1a1a"
-  light-text-secondary: "#505050"
-  light-text-muted: "#5c5c5c"
-  light-border-subtle: "#d9d1c7"
-  light-border-default: "#c5bbb0"
-  light-border-strong: "#9e9488"
+  light-text-primary: "#141416"
+  light-text-secondary: "#4b4a50"
+  light-text-muted: "#5c5b62"
+  light-border-subtle: "#dad7d2"
+  light-border-default: "#c7c3bd"
+  light-border-strong: "#9c9791"
   light-air-text: "#6e5900"
   text-primary: "#f3f4f6"
   text-secondary: "#9ca3af"
@@ -54,7 +54,7 @@ colors:
   earth-600: "#1f8c2a"
   earth-700: "#186b20"
   earth-800: "#114e18"
-  earth-glow: "#39ff14"
+  earth-glow: "#4cd964"
   earth-text: "#4cd964"
   air-400: "#ffd700"
   air-500: "#e6bf00"
@@ -68,35 +68,35 @@ colors:
   danger-text: "#ff6060"
 typography:
   headline-display:
-    fontFamily: Cinzel
+    fontFamily: Inter
     fontSize: 5rem
     fontWeight: 800
     lineHeight: 1.1
-    letterSpacing: -0.02em
+    letterSpacing: -0.03em
   headline-lg:
     fontFamily: Inter
     fontSize: 3rem
     fontWeight: 800
     lineHeight: 1.1
-    letterSpacing: -0.02em
+    letterSpacing: -0.03em
   headline-md:
     fontFamily: Inter
     fontSize: 2rem
     fontWeight: 700
     lineHeight: 1.25
-    letterSpacing: -0.02em
+    letterSpacing: -0.03em
   headline-sm:
     fontFamily: Inter
     fontSize: 1.5rem
     fontWeight: 700
     lineHeight: 1.25
-    letterSpacing: -0.02em
+    letterSpacing: -0.03em
   headline-xs:
     fontFamily: Inter
     fontSize: 1.35rem
     fontWeight: 700
     lineHeight: 1.25
-    letterSpacing: -0.02em
+    letterSpacing: -0.03em
   brush-heading:
     fontFamily: Elemental Brush
     fontSize: 1.75rem
@@ -140,7 +140,7 @@ typography:
     fontSize: 2rem
     fontWeight: 700
     lineHeight: 1.25
-    letterSpacing: -0.02em
+    letterSpacing: -0.03em
     fontFeature: "tnum"
 rounded:
   none: 0px
@@ -255,13 +255,13 @@ Elemental Design is a **Luminous Obsidian Minimalism** design system for web app
 - **Visual philosophy (Obsidian & Energy):** Energy is never created or destroyed; it transforms, flows, and radiates. Deep obsidian surfaces and generous negative space carry ~90% of every view, while color behaves as contained bottom-up light (rising thermal halos, crisp `1px` specular edges, and controlled perimeter glow) rather than flat paint or loud neon.
 - **Audience & tone:** Builders, founders, and operators who want quiet, disciplined, architectural interfaces. Copy is direct, grounded, and systems-first ("Activate Core", "Read Spec", "Begin Sequence"), avoiding corporate filler and literal fandom cosplay.
 - **Elemental modes (abstracted, single-scope):** **Fire** (`#aa0000`) is the default dominant element; **Water** (`#0088e0`), **Earth** (`#27ae34`), and **Air** (`#e6bf00`) act as switchable view scopes or micro-semantic status signals; **Aether** (currently tokenized as `avatar`, `#00ffff`) is reserved for one peak transition or focal moment per view.
-- **Themes:** Dark obsidian is the default (`:root`). Adding `.light` switches surfaces to warm parchment (`#e4dcd2` to `#ffffff`) with dark ink and earth-toned borders.
+- **Themes:** Dark obsidian is the default (`:root`). Adding `.light` switches surfaces to crisp warm alabaster (`#e5e3df` to `#ffffff`) with dark ink and clean soft halos so luminous energy stays visible in daylight.
 
 ## Style Foundations
 
-- **Visual style:** luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-element-scope, high-contrast, warm-parchment-light
+- **Visual style:** modern-quiet-luxury, luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-hue-scope, high-contrast, warm-alabaster-light
 - **Typography scale:** 12/13/16/17/21.6/24/28/32/48/80
-- **Typography fonts:** primary=Inter, display=Cinzel, brush=Elemental Brush (optional accent extension), mono=JetBrains Mono
+- **Typography fonts:** primary=Inter, display=Inter, brush=Elemental Brush (optional accent extension), mono=JetBrains Mono
 - **Typography weights:** 400, 500, 600, 700, 800
 - **Color palette:** Deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed semantic micro-dots
 - **Spacing scale:** 4px baseline grid (4/8/16/24/32/48/64/96)
@@ -272,18 +272,18 @@ All colors are authored ONCE as space-separated RGB channel triplets (`--fire-50
 
 - **Primary (`#aa0000`, Fire, observed):** Brand anchor, primary CTA fills (`--color-fire-500` → `--color-fire-400`), active borders, and glows (`--color-fire-glow: #e01010`).
 - **Secondary (`#0088e0`, Water, observed):** Informational accents, secondary badges, alerts, and `.element-water` scopes (`--color-water-glow: #00bfff`).
-- **Tertiary (`#27ae34`, Earth, observed):** Success states, positive deltas, and `.element-earth` scopes (`--color-earth-glow: #39ff14`).
+- **Tertiary (`#27ae34`, Earth, observed):** Success states, positive deltas, and `.element-earth` scopes (`--color-earth-glow: #4cd964`, toned down from legacy neon `#39ff14`).
 - **Air (`#e6bf00`, observed):** Warning and highlight states; filled Air buttons use dark ink (`#0d0d0d`) on `#b89700`–`#e6bf00` for contrast.
-- **Elemental State (`#00ffff`, Avatar, observed):** One animated cyan cycle (`avatar-state-cycle`) per view.
+- **Elemental State (`#00ffff`, Avatar, observed):** One restrained cyan highlight (`aether`) per view.
 - **Neutral & Registry Aliases (`neutral: #969696`, `error: #aa0000`, `success` → `earth`, `warning` → `air`, `info` → `water`, derived):** Registry aliases mapped from `text-muted`, `fire-500`, and element tokens.
-- **Surfaces (dark Deep Void Specular Obsidian → `.light` parchment, observed 5-tier luminance scale):**
-  - `void` `#030304` → `#e4dcd2` (page canvas)
-  - `base` `#0f1014` → `#eee8e0` (resting cards, navbar, sidebar)
-  - `raised` `#181a20` → `#f6f2ec` (inputs, table headers, hover surfaces)
-  - `elevated` `#21242c` → `#fbf9f6` (modals, toggle tracks)
+- **Surfaces (dark Deep Void Specular Obsidian → `.light` crisp warm alabaster, observed 5-tier luminance scale):**
+  - `void` `#030304` → `#e5e3df` (page canvas)
+  - `base` `#0f1014` → `#eceae6` (resting cards, navbar, sidebar)
+  - `raised` `#181a20` → `#f3f1ee` (inputs, table headers, hover surfaces)
+  - `elevated` `#21242c` → `#f9f8f6` (modals, toggle tracks)
   - `overlay` `#2a2e38` → `#ffffff` (tooltips, mobile nav drawer)
 - **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` derive from active surface triplets and flip automatically under `.light`.
-- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is reserved for fills, borders, glows, and `.light` parchment text (`>= 5.7:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** (clearing WCAG 2.1 AA `>= 4.59:1` across all five dark Deep Void Specular tiers up to `surface-overlay` `#2a2e38`). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 4.78:1` across all parchment surfaces and tints).
+- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is reserved for fills, borders, glows, and `.light` alabaster text (`>= 6.0:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** (clearing WCAG 2.1 AA `>= 4.59:1` across all five dark Deep Void Specular tiers up to `surface-overlay` `#2a2e38`). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 5.2:1` across all alabaster surfaces and tints).
 
 ## Element Scope & Color Budget
 
@@ -298,10 +298,10 @@ Every view enforces strict chromatic restraint so elemental colors never collide
 
 ## Typography
 
-Core 3-font architectural stack (**Monumental Classical Display**): `Cinzel` (`800`) for hero authority, `Inter` (`400`-`800`) for interface headings, body copy, and tabular stats, and `JetBrains Mono` for uppercase metadata and code. `Cinzel` and `Elemental Brush` are vendored locally in `src/fonts/` and `design-system/assets/fonts/`; `Inter` and `JetBrains Mono` load from Google Fonts.
+Core 2-font architectural stack (**Modern Quiet-Luxury Sans**): `Inter` (`400`-`800`, `-0.03em` display tracking) for hero authority, interface headings, body copy, and tabular stats, plus `JetBrains Mono` for uppercase metadata and code. `Cinzel` is retired in v2.0.0; `Elemental Brush` remains an optional separate export (`elemental-design/brush.css`). `Inter` and `JetBrains Mono` load from Google Fonts.
 
-- **Hero Display (`--font-hero`):** `Cinzel` `800` for `.hero-title` only (observed). Uses fluid `clamp(2.75rem, 6.5vw, 5rem)` (`1.1` line-height, `-0.02em` tracking); `headline-display` in front matter captures the desktop `5rem` ceiling (derived).
-- **Headings & UI (`--font-display` / `--font-body`):** `Inter` (`400`-`800`). Section headings and tabular stat figures use `700` with `-0.02em` tracking; body prose defaults to `1rem` (`16px`) at `1.6` line-height.
+- **Hero Display (`--font-hero`):** `Inter` `800` for `.hero-title` (sans-only). Uses fluid `clamp(2.75rem, 6.5vw, 5rem)` (`1.1` line-height, `-0.03em` tracking); `headline-display` in front matter captures the desktop `5rem` ceiling (derived).
+- **Headings & UI (`--font-display` / `--font-body`):** `Inter` (`400`-`800`). Section headings and tabular stat figures use `700` with `-0.03em` tracking; body prose defaults to `1rem` (`16px`) at `1.6` line-height.
 - **Labels & Table Headers:** Uppercase `JetBrains Mono` or `Inter` at `0.75rem`-`0.8125rem` with `0.05em`-`0.08em` letter-spacing (`0.02em` on badges).
 - **Code & Numerals (`--font-mono`):** `JetBrains Mono` for token names, kickers, and code blocks; stat figures use tabular numerals (`font-variant-numeric: tabular-nums`).
 - **Optional Accent Extension (`--font-brush`):** `Elemental Brush` (`400`, `1.18` line-height, `0.01em` tracking) via `.brush` is demoted from core UI to an optional expressive editorial/brand accent. When opted in, restrict it to standalone single-line headings at `1.75rem` and up. Never bold, italic, use inside core SaaS chrome, or mix inline inside an `Inter` heading.
@@ -317,14 +317,14 @@ Core 3-font architectural stack (**Monumental Classical Display**): `Cinzel` (`8
 
 Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top highlights rather than heavy opaque drop shadows.
 
-- **Colored Halos (`.glow-*` / `--shadow-*`):** A tight `20px` core in the element's `-glow` step (`35%` alpha) plus a `60px` ambient bloom in its `500` step (`18%` alpha), scaled by `--glow-strength` (`1` dark, `0.8` light). In `.light` mode, halos convert to soft colored drop shadows so parchment stays clean.
+- **Colored Halos (`.glow-*` / `--shadow-*`):** A tight `20px` core in the element's `-glow` step (`35%` alpha) plus a `60px` ambient bloom in its `500` step (`18%` alpha), scaled by `--glow-strength` (`1` dark, `0.75` light). In `.light` mode on crisp warm alabaster, halos stay soft luminous glows at lower opacity instead of heavy drop shadows.
 - **Elevation Scale (`.elevation-0` through `.elevation-4`):** Stacks a `1px` top inner highlight (`--edge-highlight`), a key shadow, and an ambient shadow: `0` flat, `1` resting card, `2` raised/hovered card (`.elevation-lift` animates `1` → `3` on hover), `3` popover/dropdown, `4` modal. Compose with element glows via `--elevation-glow`.
 - **Glass Tiers:** `.glass-thin` (`8px` blur, chips/tooltips), `.glass` (`16px` blur, cards/nav), `.glass-thick` (`28px` blur, modals/sheets) with backdrop saturation.
 
 ## Shapes
 
 - **Tight Radius Scale:** `4px` (`sm`, checkboxes/nav links/tooltips), `6px` (`md`, buttons/inputs), `10px` (`lg`, cards/stat cards/tables), `12px` (`xl`, modals/pricing cards). Only badges and toggle switches use `9999px` (`full`). Never round cards past `12px`.
-- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1a1c22` dark / `#d9d1c7` light) to `default` (`#282b34` / `#c5bbb0`) and `strong` (`#3a3e4a` / `#9e9488`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
+- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1a1c22` dark / `#dad7d2` light) to `default` (`#282b34` / `#c7c3bd`) and `strong` (`#3a3e4a` / `#9c9791`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
 - **Directional Accents:** Left-border accents appear in one place only — `.sidebar-item-active` (`3px solid var(--color-fire-500)`).
 
 ## Components
@@ -369,32 +369,35 @@ All material utilities in `src/elemental-materials.css` (`design-system/tokens/m
 - **Split Flow Placement (Featured vs. Interactive):**
   - **Featured Section (max 1 per view):** Dual-layer physical light combining a breathing external under-aura, a subtle `7s` traveling `1px` outer perimeter rim, and a whisper-quiet `8-11%` internal bottom-up glass reflection.
   - **Standard Interactive Planes (cards, tiles):** External perimeter rim only. Card interiors remain pure calm dark obsidian for maximum legibility; hover illuminates only the outer `1.5px` border nearest the pointer (zero internal color wash).
-- **Glass & Grain:** `.glass-thin` (`8px`), `.glass` (`16px`), `.glass-thick` (`28px`), and optional `.grain` (`7%` dark / `5%` light) for heroes and large panels.
+- **Glass & Grain:** `.glass-thin` (`8px`), `.glass` (`16px`), `.glass-thick` (`28px`), and optional `.grain` (`7%` dark / `4%` light) for heroes and large panels.
 
 ## Motion & Interaction States
 
-`design-system/tokens/motion.css`, `design-system/tokens/materials.css`, and `design-system/assets/motion.js` follow **Fluid Luminous Energy** pacing. All motion fails open if JS is absent and resolves immediately under `prefers-reduced-motion: reduce`.
+`design-system/tokens/motion.css`, `design-system/tokens/materials.css`, and `design-system/assets/motion.js` implement **one unified, calm, five-state energy flow** (`idle`, `focus`, `active`, `complete`, `error`). Element color scopes shift hue only; motion physics stay constant across Fire, Water, Earth, Air, and Aether. All motion fails open if JS is absent and halts immediately under `prefers-reduced-motion: reduce`.
 
-| State | Default Luminous Behavior | Element & Timing | Guardrail / Avoid |
+| State | Trigger | Timing / Cycle | Behavior |
 | :--- | :--- | :--- | :--- |
-| **Idle** | Calm breathing bottom-up thermal halo (`6s` ease-in-out) plus optional subtle `7s` traveling `1px` rim + breathing external under-aura on the single featured section. | Smooth continuous curves only (`--duration-ambient: 6000ms`, `luminous-breathe`). Earth surfaces remain still (`none`). | Max 1 featured ambient loop per viewport. Deprecated `steps(1)` `ember-flicker` and rainbow `avatar-state-cycle` are blocked on default rules. |
-| **Hover** | Smooth `240ms` expo-out (`--ease-enter`) `-2px` vertical lift. Standard interactive cards illuminate only their outer `1.5px` perimeter border toward the pointer; solid CTAs run a diagonal specular sheen sweep. | Modulated cleanly by active element scope (`--ui-duration`, `--ui-ease`, `--ui-lift`). | Non-interactive cards never lift or show pointer cursor. Avoid `±7deg` 3D `[data-tilt]` on forms, tables, or dense grids. |
-| **Scroll** | Fluid upward reveal (`560ms` expo-out, `24px` rise) with `75ms` choreographed cascade (`data-choreo`: `surface -> heading -> body/media -> action`) and scroll-linked `[data-halo-bloom]` rising behind active sections. | Shipped defaults: `--duration-slow: 560ms`, `--motion-rise: 24px`, `--motion-stagger: 75ms`. | Never stack `data-reveal` + `data-tilt` + `.motion-gradient-drift` on one element. Keep `[data-parallax]` subtle (`<= 0.15` depth). |
-| **Press & Transitions** | Crisp `120ms` tactile compression (`scale(0.975)`) plus a brief luminous core release pulse on primary CTAs. Exits run at `0.7x` enter duration (`--ease-exit`, zero stagger). Cross-page View Transitions crossfade smoothly. | Fire snaps crisp; Earth settles heavier (`2px` sink); Water flows smoothly. | `earth-rumble` shake and click particle bursts are banned from default controls (`no-legacy-animation` guard). |
+| **`idle`** | Resting view | `6000ms` (`--duration-energy-idle`) | Calm bottom-up thermal halo (`50% 104%`, `luminous-breathe`); zero drift or float on resting cards. |
+| **`focus`** | Hover, `focus-visible`, input focus | `4200ms` cycle / `240ms` lift (`--ease-enter`) | Outer `1.5px` perimeter rim lights nearest the pointer; `-2px` lift; diagonal specular sheen on primary CTA. |
+| **`active`** | `aria-busy`, loading, async task | `2400ms` cycle / `2800ms` sweep | Soft internal diagonal luminous sweep (`energy-sweep`) while container stays anchored (no bounce or shake). |
+| **`complete`** | Save/confirm success | `1100ms` settle (`--duration-energy-complete`) | Calm green border/dot confirmation easing back to `idle`. No confetti or burst particles. |
+| **`error`** | Validation fail, failed request | Static (`240ms` color transition) | Border and `2px` left edge shift to `danger-text`. Zero shake (`earth-rumble` retired). |
+
+Scroll reveals use uniform `560ms` expo-out (`24px` rise, `75ms` choreographed cascade: `surface -> heading -> body/media -> action`). Exits run at `0.7x` enter duration (`--ease-exit`, zero stagger). Default click particle bursts and per-element motion personalities (`tide`, `air-float`, `earth-rumble`) are retired in v2.0.0.
 
 ## Naming & Categorization
 
 Tokens and stylesheets organize into five clear architectural categories:
 
-1. **01 Foundations:** Typography scale, 3-font core (`Cinzel`, `Inter`, `JetBrains Mono`), spacing ladder (`4px` baseline), radii (`4px`-`12px` + `9999px` pills).
-2. **02 Surfaces & Ink:** 5-tier dark obsidian ladder (`void` to `overlay`), 5-tier `.light` parchment ladder, neutral text & border steps.
+1. **01 Foundations:** Typography scale, 2-font core (`Inter`, `JetBrains Mono`), spacing ladder (`4px` baseline), radii (`4px`-`12px` + `9999px` pills).
+2. **02 Surfaces & Ink:** 5-tier dark obsidian ladder (`void` to `overlay`), 5-tier `.light` alabaster ladder, neutral text & border steps.
 3. **03 Elements:** Single-source RGB triplets for `fire` (default), `water`, `earth`, `air`, and `aether` (with `avatar` retained as a backwards-compatible alias).
 4. **04 Materials & Light:** Elevation shadows, `1px` top specular highlights, bottom-up halos, external perimeter rims, dual-layer `.surface-featured`, glass tiers, grain (`design-system/tokens/materials.css`).
-5. **05 Motion & Interaction:** Duration/easing tokens, Idle/Hover/Scroll/Press choreography, element pacing channels (`design-system/tokens/motion.css`).
+5. **05 Motion & Interaction:** Duration/easing tokens and unified five-state energy flow (`design-system/tokens/motion.css`).
 
 **Shipped Packaging & Module Layout:**
 - Canonical **`aether`** tokens and scopes (`--aether-glow-rgb`, `--aether-text`, `.element-aether`, `element="aether"`) are synced 1:1 with backwards-compatible `avatar` aliases and enforced by `scripts/check-tokens.mjs`.
-- `Elemental Brush` (`--font-brush`, `.brush`) ships as an optional accent export (`elemental-design/brush.css` / `src/elemental-brush.css`) outside the core 3-font bundle.
+- `Elemental Brush` (`--font-brush`, `.brush`) ships as an optional accent export (`elemental-design/brush.css` / `src/elemental-brush.css`) outside the core 2-font bundle.
 - Effect and motion plain-CSS tokens are consolidated into `design-system/tokens/materials.css` and `design-system/tokens/motion.css` with legacy `.input-<el>` and `--motion-duration*` aliases retired.
 
 ## Iconography & Voice
@@ -405,7 +408,7 @@ Tokens and stylesheets organize into five clear architectural categories:
 
 ## Agent Quick-Start
 
-Install via a versioned tag (`npm install github:rodney-hu/elemental-design#v1.0.0`), import the stylesheet in Tailwind v4, and import React primitives from `elemental-design/components`:
+Install via a versioned tag (`npm install github:rodney-hu/elemental-design#v2.0.0`), import the stylesheet in Tailwind v4, and import React primitives from `elemental-design/components`:
 
 ```css
 @import "tailwindcss";
@@ -423,8 +426,8 @@ Or link the plain-CSS tokens (`elemental-design/tokens.css`) directly. Validate 
 
 - **Mode:** Authored System + Token Spec Audit
 - **Source:** `https://github.com/rodney-hu/elemental-design` (`src/elemental-preset.css`, `src/index.css`, `design-system/tokens/*.css`, `design-system/components/`)
-- **Date:** 2026-12-08
+- **Date:** 2026-12-27
 - **Notes:**
-  - **Observed (authored source tokens):** All four 10-step element ramps (`fire`, `water`, `earth`, `air`) + `-glow` steps, `avatar-glow` / `avatar-amber`, 5-tier dark & `.light` surfaces, dark/light text & border scales, type faces (`Cinzel`, `Inter`, `Elemental Brush`, `JetBrains Mono`), spacing, radii, and motion durations/easings are directly authored as single-source tokens in `src/` and `design-system/tokens/`.
+  - **Observed (authored source tokens):** All four 10-step element ramps (`fire`, `water`, `earth`, `air`) + `-glow` steps, `avatar-glow` / `avatar-amber`, 5-tier dark & `.light` surfaces, dark/light text & border scales, type faces (`Inter`, `JetBrains Mono`, optional `Elemental Brush`), spacing, radii, and motion durations/easings are directly authored as single-source tokens in `src/` and `design-system/tokens/`.
   - **Derived / Inferred aliases:** Front-matter Stitch compatibility keys (`primary`, `secondary`, `tertiary`, `neutral`, `surface`, `on-surface`, `error`), component status aliases (`success`, `warning`, `info`, `danger`), and static `headline-display` (`5rem` ceiling from `clamp(2.75rem, 6.5vw, 5rem)`) are derived from the observed base tokens above.
   - **History:** Architectural changes and superseded decisions live newest-first in [`decisions.md`](decisions.md).

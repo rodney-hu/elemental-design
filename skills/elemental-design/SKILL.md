@@ -1,6 +1,6 @@
 ---
 name: elemental-design
-description: Luminous Obsidian Minimalism design system with deep specular dark surfaces, bottom-up radiant energy, single-element-per-view discipline (Fire default, Water, Earth, Air, Aether), warm parchment light mode, Tailwind CSS v4 tokens, and 24 accessible React primitives.
+description: Modern quiet-luxury Luminous Obsidian design system with deep specular dark surfaces, crisp warm alabaster light mode, sans-only display, single-hue bottom-up halos (Fire default, Water, Earth, Air, Aether), unified five-state energy motion, Tailwind CSS v4 tokens, and 24 accessible React primitives.
 license: MIT
 metadata:
   author: rodney-hu
@@ -15,11 +15,11 @@ You are an expert design-system guideline author for Elemental Design.
 Create practical, implementation-ready guidance that can be directly used by engineers and designers.
 
 ## Brand
-Elemental Design is a Luminous Obsidian Minimalism design system for web apps, SaaS tools, and landing pages built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, and bottom-up radiant light. One dominant element governs each view (defaulting to Fire `#aa0000`, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget, while cross-element status signals stay on neutral dark pills with `6px` luminous dots. Hierarchy relies on stepped obsidian luminance, crisp `1px` top specular highlights, and controlled outer-rim light rather than flat colored fills, with a warm parchment `.light` mode (`#e4dcd2` to `#ffffff`) for bright environments. Copy is direct, architectural, and systems-first without corporate filler, icon packs, or emojis.
+Elemental Design is a modern quiet-luxury Luminous Obsidian design system for web apps, SaaS tools, and landing pages built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, sans-only `Inter` display typography, and bottom-up single-hue radiant light. One dominant element governs each view (defaulting to Fire `#aa0000`, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget, while cross-element status signals stay on neutral dark pills with `6px` luminous dots. Hierarchy relies on stepped obsidian luminance, crisp `1px` top specular highlights, and controlled outer-rim light rather than flat colored fills, with a crisp warm alabaster `.light` mode (`#e5e3df` to `#ffffff`) that keeps soft halos visible in daylight. Copy is direct, architectural, and systems-first without corporate filler, icon packs, or emojis.
 
 ## Style Foundations
-- Visual style: luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-element-scope, high-contrast, warm-parchment-light
-- Typography scale: 12/13/16/17/21.6/24/28/32/48/80 | Fonts: primary=Inter, display=Cinzel, brush=Elemental Brush, mono=JetBrains Mono | weights=400, 500, 600, 700, 800
+- Visual style: modern-quiet-luxury, luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-hue-scope, high-contrast, warm-alabaster-light
+- Typography scale: 12/13/16/17/21.6/24/28/32/48/80 | Fonts: primary=Inter, display=Inter, brush=Elemental Brush, mono=JetBrains Mono | weights=400, 500, 600, 700, 800
 - Color palette: deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed micro-dot semantics | Tokens: primary=#aa0000, secondary=#0088e0, success=#27ae34, warning=#e6bf00, danger=#aa0000, surface=#0f1014, text=#f3f4f6
 - Spacing scale: 4px baseline grid | 4/8/16/24/32/48/64/96
 
@@ -102,19 +102,20 @@ When composing any screen or section in Elemental Design:
 
 ## Extension: Motion Behavior & Flow Placement
 
-Standard pacing is **Fluid Luminous Energy** (always fail-open without JS; instant under `prefers-reduced-motion: reduce`):
+All elements share **one unified, calm, five-state energy flow** (`data-energy-state="idle|focus|active|complete|error"`, fail-open without JS, instant under `prefers-reduced-motion: reduce`):
 
 | State | Rule | Avoid |
 | :--- | :--- | :--- |
-| **Idle** | Smooth `6s` breathing bottom-up thermal halo; optional `7s` traveling `1px` outer rim + breathing external under-aura on max 1 featured section per view. | `steps(1)` `ember-flicker`, rainbow `avatar-state-cycle`, or multiple idle loops in one viewport. |
-| **Hover** | `240ms` expo-out (`--ease-enter`) `-2px` lift. **Standard interactive cards:** keep interior pure dark obsidian and light only the outer `1.5px` border nearest the pointer. **Featured section (max 1):** dual-layer external aura + subtle `8-11%` internal glass reflection. **Primary CTA:** diagonal specular sheen sweep. | Coloring the inside of standard cards on hover, lifting non-interactive cards, or `±7deg` 3D tilt on forms/tables. |
-| **Scroll** | Fluid upward reveal (`560ms` / `24px`, `75ms` choreo cascade: `surface -> heading -> body/media -> action`) paired with rising `[data-halo-bloom]`. | Stacking `data-reveal` + `data-tilt` + `.motion-gradient-drift` on one element. |
-| **Press & Exits** | `120ms` `scale(0.975)` compression + brief luminous core pulse on primary CTA; exits run at `0.7x` enter duration with `--ease-exit` and zero stagger. | `earth-rumble` shake or particle bursts on standard controls. |
+| **`idle`** | Smooth `6000ms` breathing bottom-up thermal halo (`50% 104%`); optional `7s` traveling `1px` outer rim on max 1 featured section per view. | `steps(1)` `ember-flicker`, `tide`, `air-float`, or rainbow `avatar-state-cycle` loops. |
+| **`focus`** | `240ms` expo-out (`--ease-enter`) `-2px` lift; `4200ms` focus cycle; outer `1.5px` pointer rim on standard cards; diagonal sheen on primary CTA. | Coloring standard card interiors on hover or lifting non-interactive cards. |
+| **`active`** | `2400ms` cycle with soft internal diagonal luminous sweep (`2800ms`); container stays anchored. | Bouncing, shaking, or per-element speed drift. |
+| **`complete`** | Calm `1100ms` settle back to `idle` with Earth/success border cue. | Confetti or click particle bursts. |
+| **`error`** | Static `danger-text` border and `2px` left edge cue (`240ms` color transition). | `earth-rumble` shake. |
 
 ## Extension: Naming & Categorization
 
-- **5-Category Taxonomy:** `01 Foundations` (type, spacing, radii) | `02 Surfaces & Ink` (5-tier dark obsidian + 5-tier parchment) | `03 Elements` (fire, water, earth, air, aether/avatar) | `04 Materials & Light` (elevation, specular top edges, bottom-up halos, outer rims, glass) | `05 Motion & Interaction` (timings, curves, Idle/Hover/Scroll/Press).
-- **Core vs. Optional Fonts:** Core UI uses `Cinzel 800` (hero), `Inter 700/400` (headings, stats, body), and `JetBrains Mono` (uppercase labels, code). `Elemental Brush` (`.brush`) is an optional expressive accent extension (`elemental-design/brush.css`), never core SaaS UI.
+- **5-Category Taxonomy:** `01 Foundations` (type, spacing, radii) | `02 Surfaces & Ink` (5-tier dark obsidian + 5-tier alabaster) | `03 Elements` (fire, water, earth, air, aether/avatar) | `04 Materials & Light` (elevation, specular top edges, bottom-up halos, outer rims, glass) | `05 Motion & Interaction` (unified five-state energy flow).
+- **Core vs. Optional Fonts:** Core UI uses `Inter` (`400`-`800`, `-0.03em` display tracking) and `JetBrains Mono` (uppercase labels, code). `Cinzel` is retired in v2.0.0. `Elemental Brush` (`.brush`) is an optional expressive accent extension (`elemental-design/brush.css`), never core SaaS UI.
 - **Canonical Alias (`aether` / `avatar`):** Use `aether` (`--aether-glow-rgb`, `--aether-text`, `.element-aether`, `element="aether"`) as the canonical token and scope name; `avatar` remains synced as a backwards-compatible alias.
 
 ## Repository Reference

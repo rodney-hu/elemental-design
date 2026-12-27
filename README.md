@@ -5,10 +5,10 @@ A **Luminous Obsidian Minimalism** design system for web apps, landing pages, an
 ## What's included
 
 - **Single-Element Discipline & 90/8/2 Budget.** Fire (`--color-fire-500`) is the default dominant scope; Water (blue), Earth (green), Air (gold), and Aether (`--color-avatar-glow`) switch cleanly per view while cross-element status signals stay on neutral dark micro-dot pills so colors never clash. See [`DESIGN.md`](DESIGN.md) for all canonical tokens and WCAG AA contrast rules.
-- **Themes.** Deep obsidian dark mode by default (`:root`), with a stepped 5-tier warm parchment `.light` mode for bright environments.
-- **Type.** Core 3-font architectural stack: `Cinzel` (`800`) for hero authority, `Inter` (`700`/`400`) for headings, tabular stats, and `1rem` body copy, and `JetBrains Mono` for uppercase labels and code. `Elemental Brush` is retained as an optional expressive accent extension.
+- **Themes.** Deep obsidian dark mode by default (`:root`), with a stepped 5-tier crisp warm alabaster `.light` mode that keeps soft halos visible in daylight.
+- **Type.** Core 2-font architectural stack: `Inter` for display, headings, tabular stats, and `1rem` body copy, plus `JetBrains Mono` for uppercase labels and code. `Cinzel` is retired in v2.0.0; `Elemental Brush` remains an optional expressive accent extension (`elemental-design/brush.css`).
 - **Materials & Light.** Stepped obsidian planes with `1px` top specular highlights, bottom-up rising thermal halos, dual-layer featured section aura, and outer-rim-only pointer light on standard interactive cards.
-- **Motion.** Fluid Luminous Energy pacing across Idle, Hover, Scroll, and Press (`data-reveal`, `data-choreo`, `data-halo-bloom`, specular CTA sheen, and View Transitions), all fail-open without JS and honoring `prefers-reduced-motion`.
+- **Motion.** Unified five-state energy flow (`idle`, `focus`, `active`, `complete`, `error`) with bottom-up hero and section halos (`data-reveal`, `data-choreo`, `data-halo-bloom`, specular CTA sheen, and View Transitions), all fail-open without JS and honoring `prefers-reduced-motion`. Default click particle bursts are retired in v2.0.0.
 - **24 React components** across six groups. Every one takes its color the same way: `element="water"`, or a status name like `element="success"` or `element="danger"`.
 
 ## Install and use in your project
@@ -16,7 +16,7 @@ A **Luminous Obsidian Minimalism** design system for web apps, landing pages, an
 Install a versioned release tag (never pin a moving branch):
 
 ```bash
-npm install github:rodney-hu/elemental-design#v1.0.0
+npm install github:rodney-hu/elemental-design#v2.0.0
 ```
 
 Import the stylesheet in your main CSS:
@@ -61,7 +61,7 @@ npm run sync:brand  # copy web-ready brand files from ../../05 Brand assets into
 
 | Page | What it shows |
 | --- | --- |
-| `/` | Hero, colors, typography |
+| `/` | Hero, colors, typography, five-state energy switcher |
 | `/components` | Buttons, cards, forms |
 | `/data` | Stats, tables, alerts |
 | `/landing` | Pricing, testimonials, install guide |
@@ -106,6 +106,6 @@ When you change a color triplet:
 
 ## Good to know
 
-- **Accessibility.** Every page passes an automated WCAG 2.1 AA check in both themes, and CI fails if one stops passing. Fire text uses `--fire-text` on dark (clearing WCAG 2.1 AA across all five dark surface tiers) and `--color-fire-500` on parchment, reserving `--color-fire-500` on dark for fills, borders and glows. Keyboard focus is always visible, the modal keeps focus inside it, and the menu works fully from the keyboard.
+- **Accessibility.** Every page passes an automated WCAG 2.1 AA check in both themes, and CI fails if one stops passing. Fire text uses `--fire-text` on dark (clearing WCAG 2.1 AA across all five dark surface tiers) and `--color-fire-500` on alabaster, reserving `--color-fire-500` on dark for fills, borders and glows. Keyboard focus is always visible, the modal keeps focus inside it, and the menu works fully from the keyboard.
 - **Reduced motion.** When someone asks their device for less motion, content appears at once and nothing moves with scroll or the pointer.
-- **Font licence.** `Cinzel` is vendored under the SIL Open Font License (`src/fonts/LICENSE-Cinzel.txt`). The brush font (released as Avatar Airbender by FontGet.com) is free for personal and commercial use. If you share the font file, credit FontGet.com and keep its licence file with it.
+- **Font licence.** `Cinzel` is retired from the core bundle in v2.0.0 (its SIL OFL licence file remains with the archived font file in `src/fonts/`). The optional brush font (released as Avatar Airbender by FontGet.com) is free for personal and commercial use. If you share the font file, credit FontGet.com and keep its licence file with it.

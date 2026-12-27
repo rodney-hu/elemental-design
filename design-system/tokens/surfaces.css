@@ -1,5 +1,5 @@
 /* Layered surface depth — single-source RGB triplets, stepped in luminance.
-   Dark-first (:root); .light flips to 5-tier warm parchment. */
+   Dark-first (:root); .light flips to 5-tier crisp warm alabaster. */
 :root {
   /* Stepped 5-tier Deep Void Specular Obsidian channels (>= 1.08:1 adjacent separation) */
   --surface-void-rgb: 3 3 4; /* @kind color · Tier 0 deep void page canvas background */
@@ -8,11 +8,11 @@
   --surface-elevated-rgb: 33 36 44; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
   --surface-overlay-rgb: 42 46 56; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
 
-  /* Stepped 5-tier light parchment channels (>= 1.05:1 adjacent separation) */
-  --surface-light-void-rgb: 228 220 210; /* @kind color · light mode page canvas */
-  --surface-light-base-rgb: 238 232 224; /* @kind color · light mode resting cards & navbar */
-  --surface-light-raised-rgb: 246 242 236; /* @kind color · light mode inputs & raised cards */
-  --surface-light-elevated-rgb: 251 249 246; /* @kind color · light mode modals & elevated panels */
+  /* Stepped 5-tier crisp warm alabaster channels (>= 1.05:1 adjacent separation) */
+  --surface-light-void-rgb: 229 227 223; /* @kind color · light mode page canvas */
+  --surface-light-base-rgb: 236 234 230; /* @kind color · light mode resting cards & navbar */
+  --surface-light-raised-rgb: 243 241 238; /* @kind color · light mode inputs & raised cards */
+  --surface-light-elevated-rgb: 249 248 246; /* @kind color · light mode modals & elevated panels */
   --surface-light-overlay-rgb: 255 255 255; /* @kind color · light mode tooltips & popovers */
 
   /* Derived active surfaces */
@@ -23,10 +23,10 @@
   --color-surface-overlay: rgb(var(--surface-overlay-rgb)); /* tooltips, popovers, mobile drawer */
 
   /* Derived light surface reference tokens */
-  --color-surface-light-void: rgb(var(--surface-light-void-rgb)); /* parchment canvas reference token */
-  --color-surface-light-base: rgb(var(--surface-light-base-rgb)); /* parchment resting card reference */
-  --color-surface-light-raised: rgb(var(--surface-light-raised-rgb)); /* parchment raised card reference */
-  --color-surface-light-elevated: rgb(var(--surface-light-elevated-rgb)); /* parchment modal reference */
+  --color-surface-light-void: rgb(var(--surface-light-void-rgb)); /* alabaster canvas reference token */
+  --color-surface-light-base: rgb(var(--surface-light-base-rgb)); /* alabaster resting card reference */
+  --color-surface-light-raised: rgb(var(--surface-light-raised-rgb)); /* alabaster raised card reference */
+  --color-surface-light-elevated: rgb(var(--surface-light-elevated-rgb)); /* alabaster modal reference */
   --color-surface-light-overlay: rgb(var(--surface-light-overlay-rgb)); /* pure white popover reference */
 
   /* Alpha-composited surfaces (derived from active surface & neutral channels) */
@@ -38,51 +38,51 @@
 
 .light {
   /* Light mode overrides: update triplets AND derived tokens so cascade re-evaluates */
-  --surface-void-rgb: var(--surface-light-void-rgb); /* parchment page canvas channel */
-  --surface-base-rgb: var(--surface-light-base-rgb); /* parchment resting card channel */
-  --surface-raised-rgb: var(--surface-light-raised-rgb); /* parchment raised surface channel */
-  --surface-elevated-rgb: var(--surface-light-elevated-rgb); /* parchment elevated modal channel */
+  --surface-void-rgb: var(--surface-light-void-rgb); /* alabaster page canvas channel */
+  --surface-base-rgb: var(--surface-light-base-rgb); /* alabaster resting card channel */
+  --surface-raised-rgb: var(--surface-light-raised-rgb); /* alabaster raised surface channel */
+  --surface-elevated-rgb: var(--surface-light-elevated-rgb); /* alabaster elevated modal channel */
   --surface-overlay-rgb: var(--surface-light-overlay-rgb); /* white overlay surface channel */
 
-  --color-surface-void: rgb(var(--surface-void-rgb)); /* parchment page canvas */
-  --color-surface-base: rgb(var(--surface-base-rgb)); /* parchment resting cards & navbar */
-  --color-surface-raised: rgb(var(--surface-raised-rgb)); /* parchment inputs & raised cards */
-  --color-surface-elevated: rgb(var(--surface-elevated-rgb)); /* parchment modals & elevated surfaces */
+  --color-surface-void: rgb(var(--surface-void-rgb)); /* alabaster page canvas */
+  --color-surface-base: rgb(var(--surface-base-rgb)); /* alabaster resting cards & navbar */
+  --color-surface-raised: rgb(var(--surface-raised-rgb)); /* alabaster inputs & raised cards */
+  --color-surface-elevated: rgb(var(--surface-elevated-rgb)); /* alabaster modals & elevated surfaces */
   --color-surface-overlay: rgb(var(--surface-overlay-rgb)); /* light tooltips & popovers */
 
-  --text-primary-rgb: 26 26 26; /* @kind color · dark charcoal primary ink on parchment */
-  --text-secondary-rgb: 80 80 80; /* @kind color · secondary ink (>= 5.9:1 on light void) */
-  --text-muted-rgb: 92 92 92; /* @kind color · muted metadata ink (>= 4.9:1 on light void) */
-  --text-disabled-rgb: 187 187 187; /* @kind color · disabled control ink on light */
-  --color-text-primary: rgb(var(--text-primary-rgb)); /* primary body ink on parchment */
-  --color-text-secondary: rgb(var(--text-secondary-rgb)); /* secondary descriptions on parchment */
-  --color-text-muted: rgb(var(--text-muted-rgb)); /* captions & placeholders on parchment */
-  --color-text-disabled: rgb(var(--text-disabled-rgb)); /* disabled text on parchment */
+  --text-primary-rgb: 20 20 22; /* @kind color · crisp charcoal primary ink on alabaster */
+  --text-secondary-rgb: 75 74 80; /* @kind color · secondary ink (>= 6.9:1 on light void) */
+  --text-muted-rgb: 92 91 98; /* @kind color · muted metadata ink (>= 5.2:1 on light void) */
+  --text-disabled-rgb: 176 174 170; /* @kind color · disabled control ink on light */
+  --color-text-primary: rgb(var(--text-primary-rgb)); /* primary body ink on alabaster */
+  --color-text-secondary: rgb(var(--text-secondary-rgb)); /* secondary descriptions on alabaster */
+  --color-text-muted: rgb(var(--text-muted-rgb)); /* captions & placeholders on alabaster */
+  --color-text-disabled: rgb(var(--text-disabled-rgb)); /* disabled text on alabaster */
 
-  --border-subtle-rgb: 217 209 199; /* @kind color · light hairline divider channel */
-  --border-default-rgb: 197 187 176; /* @kind color · light input & container border channel */
-  --border-strong-rgb: 158 148 136; /* @kind color · light prominent border channel */
-  --color-border-subtle: rgb(var(--border-subtle-rgb)); /* subtle parchment divider */
-  --color-border-default: rgb(var(--border-default-rgb)); /* default parchment border */
-  --color-border-strong: rgb(var(--border-strong-rgb)); /* prominent parchment border */
+  --border-subtle-rgb: 218 215 210; /* @kind color · light hairline divider channel */
+  --border-default-rgb: 199 195 189; /* @kind color · light input & container border channel */
+  --border-strong-rgb: 156 151 145; /* @kind color · light prominent border channel */
+  --color-border-subtle: rgb(var(--border-subtle-rgb)); /* subtle alabaster divider */
+  --color-border-default: rgb(var(--border-default-rgb)); /* default alabaster border */
+  --color-border-strong: rgb(var(--border-strong-rgb)); /* prominent alabaster border */
 
-  --air-text-light-rgb: 110 89 0; /* @kind color · ochre text clearing >= 4.7:1 on all parchment tints */
-  --light-scrim-rgb: 40 32 26; /* @kind color · warm sepia backdrop scrim channel */
+  --air-text-light-rgb: 110 89 0; /* @kind color · ochre text clearing >= 5.2:1 on all alabaster tints */
+  --light-scrim-rgb: 20 20 24; /* @kind color · cool slate backdrop scrim channel */
 
-  --fire-text: var(--color-fire-500); /* deep fire-500 reads >= 5.7:1 on parchment */
-  --fire-link: var(--color-fire-500); /* link color on parchment */
-  --danger-text: var(--color-danger-500); /* danger text on parchment */
-  --danger-link: var(--color-danger-500); /* danger link on parchment */
-  --water-text: var(--color-water-700); /* deep ocean blue text on parchment */
-  --earth-text: var(--color-earth-700); /* deep forest green text on parchment */
-  --air-text: rgb(var(--air-text-light-rgb)); /* deep ochre text on parchment */
-  --avatar-text: var(--color-water-700); /* accessible cyan-substitute on parchment */
-  --aether-text: var(--avatar-text); /* canonical Aether text on parchment */
+  --fire-text: var(--color-fire-500); /* deep fire-500 reads >= 6.0:1 on alabaster */
+  --fire-link: var(--color-fire-500); /* link color on alabaster */
+  --danger-text: var(--color-danger-500); /* danger text on alabaster */
+  --danger-link: var(--color-danger-500); /* danger link on alabaster */
+  --water-text: var(--color-water-700); /* deep ocean blue text on alabaster */
+  --earth-text: var(--color-earth-700); /* deep forest green text on alabaster */
+  --air-text: rgb(var(--air-text-light-rgb)); /* deep ochre text on alabaster */
+  --avatar-text: var(--color-water-700); /* accessible cyan-substitute on alabaster */
+  --aether-text: var(--avatar-text); /* canonical Aether text on alabaster */
 
-  --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent parchment navbar */
-  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.7); /* translucent light glass card */
+  --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent alabaster navbar */
+  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.72); /* translucent light glass card */
   --surface-glass-border: rgb(var(--text-primary-rgb) / 0.08); /* dark hairline on light glass */
-  --surface-scrim: rgb(var(--light-scrim-rgb) / 0.6); /* warm sepia modal backdrop */
+  --surface-scrim: rgb(var(--light-scrim-rgb) / 0.56); /* cool slate modal backdrop */
 }
 
 body {

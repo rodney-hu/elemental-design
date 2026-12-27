@@ -9,7 +9,7 @@ const SIZES = { sm: 'btn-sm', md: '', lg: 'btn-lg' };
    loading keeps the button focusable and its label readable (aria-busy, label
    turned transparent under a spinner) and ignores clicks, including form
    submits, until it clears. */
-export function Button({ element, variant = 'solid', size = 'md', iconOnly = false, fullWidth = false, loading = false, sheen = true, burst = true, as = 'button', children, className = '', style, onClick, ...rest }) {
+export function Button({ element, variant = 'solid', size = 'md', iconOnly = false, fullWidth = false, loading = false, sheen = true, burst = false, as = 'button', children, className = '', style, onClick, ...rest }) {
   const Tag = as;
   if (iconOnly && !rest['aria-label'] && !rest['aria-labelledby'] && typeof console !== 'undefined') {
     console.warn('Button: iconOnly buttons need an aria-label or aria-labelledby.');
@@ -20,7 +20,7 @@ export function Button({ element, variant = 'solid', size = 'md', iconOnly = fal
   const face = look === 'outline' || look === 'ghost' ? ['btn-' + look, 'element-' + el] : ['btn-' + el];
   const cls = ['btn', ...face, SIZES[size], iconOnly && 'btn-icon', !sheen && 'btn-no-sheen', className].filter(Boolean).join(' ');
   return (
-    <Tag className={cls} style={fullWidth ? { width: '100%', ...style } : style} data-burst={burst ? undefined : 'off'}
+    <Tag className={cls} style={fullWidth ? { width: '100%', ...style } : style} data-burst={burst ? 'on' : undefined}
       aria-busy={loading || undefined} onClick={loading ? (e) => e.preventDefault() : onClick} {...rest}>
       {loading ? <><span className="btn-label">{children}</span><span className="btn-spinner" aria-hidden="true"></span></> : children}
     </Tag>

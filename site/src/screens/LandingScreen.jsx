@@ -46,8 +46,17 @@ function PaletteBlock({ family, title }) {
 
 export default function LandingScreen({ onToast, onModal }) {
   const [element, setElement] = React.useState('fire');
+  const [energyState, setEnergyState] = React.useState('idle');
   const elements = ['fire', 'water', 'earth', 'air'];
   const labels = { fire: 'Fire', water: 'Water', earth: 'Earth', air: 'Air' };
+  const energyStates = [
+    { key: 'idle', label: 'Idle', desc: 'Calm bottom-up breath at 6000ms. Resting cards stay still.' },
+    { key: 'focus', label: 'Focus', desc: 'Tightens to 4200ms with a crisp element border catch.' },
+    { key: 'active', label: 'Active', desc: 'Soft internal diagonal sweep (2800ms) while container stays anchored.' },
+    { key: 'complete', label: 'Complete', desc: 'Calm 1100ms settle with an emerald confirmation edge.' },
+    { key: 'error', label: 'Error', desc: 'Grounded danger edge cue with zero shake.' },
+  ];
+  const currentEnergy = energyStates.find((s) => s.key === energyState) || energyStates[0];
 
   return (
     <main>
@@ -99,11 +108,11 @@ export default function LandingScreen({ onToast, onModal }) {
           <div className="sec-head" data-reveal>
             <Badge element="air" style={{ width: 'fit-content' }}>02. Typography</Badge>
             <h2>Type Hierarchy</h2>
-            <p>Core 3-font architectural stack: Cinzel for hero authority, Inter for headings and body copy, JetBrains Mono for uppercase labels and code. Optional Elemental Brush loads via elemental-design/brush.css.</p>
+            <p>Core 2-font architectural stack: Inter for display authority, headings, and body copy, paired with JetBrains Mono for uppercase labels and code. Cinzel is retired in v2.0.0; optional Elemental Brush loads via elemental-design/brush.css.</p>
           </div>
           <Card style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-stagger>
             <div style={{ borderBottom: '1px solid var(--color-border-subtle)', paddingBottom: '1rem' }}>
-              <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Display XL / Cinzel 800 / 80px</p>
+              <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Display XL / Inter 800 / 80px</p>
               <h1 style={{ margin: 0, fontFamily: 'var(--font-hero)', fontWeight: 800, fontSize: 'var(--text-hero)', lineHeight: 'var(--leading-tight)', letterSpacing: 'var(--tracking-display)', color: 'var(--fire-text)' }}>Clarity From The Void</h1>
             </div>
             <div style={{ borderBottom: '1px solid var(--color-border-subtle)', paddingBottom: '1rem' }}>
@@ -117,6 +126,27 @@ export default function LandingScreen({ onToast, onModal }) {
             <div>
               <p className="ckey" style={{ textAlign: 'left', margin: '4px 0' }}>Code / JetBrains Mono / 13px</p>
               <code className="code-block" style={{ display: 'block', width: 'fit-content' }}>import 'elemental-design'; // optional: import 'elemental-design/brush.css';</code>
+            </div>
+          </Card>
+        </section>
+
+        <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-halo-bloom={element === 'fire' ? '' : element}>
+          <div className="sec-head" data-reveal>
+            <Badge element={element} style={{ width: 'fit-content' }}>03. Five-State Energy</Badge>
+            <h2>Unified Motion Language</h2>
+            <p>One calm, state-driven energy flow replaces per-element physics and default click particle bursts. Color scopes shift hue; motion communicates state.</p>
+          </div>
+          <Card element={element} data-energy-state={energyState} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }} data-reveal>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {energyStates.map((s) => (
+                <Button key={s.key} size="sm" element={s.key === 'error' ? 'danger' : (s.key === 'complete' ? 'earth' : element)} variant={energyState === s.key ? 'solid' : 'outline'} onClick={() => setEnergyState(s.key)}>
+                  {s.label}
+                </Button>
+              ))}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+              <span className="stat-label" style={{ fontSize: '0.75rem' }}>data-energy-state=&quot;{energyState}&quot;</span>
+              <p style={{ margin: 0, color: 'var(--color-text-secondary)' }}>{currentEnergy.desc}</p>
             </div>
           </Card>
         </section>

@@ -18,29 +18,29 @@ export default function LandingBlocksScreen() {
         </div>
         <div className="grid3" style={{ alignItems: 'center', gap: '2rem' }} data-stagger data-spotlight-group>
           <PricingCard
-            tier={<Badge element="air" style={{ width: 'fit-content' }}>Initiate</Badge>}
-            name="Air Starter" price="$19"
-            description="Essential elemental tokens and basic components."
+            tier={<Badge element="air" dot style={{ width: 'fit-content' }}>Starter</Badge>}
+            name="Starter" price="$19"
+            description="Essential single-hue tokens and core components."
             action={<Button variant="outline" fullWidth>Start Free Trial</Button>}
           />
           <PricingCard
             featured
-            ribbon={<Badge element="fire">Most Popular</Badge>}
-            tier={<Badge element="fire" style={{ width: 'fit-content' }}>Fire Master</Badge>}
-            name="Fire Pro" price="$49"
-            description="Full elemental component suite, glowing effects and the Tailwind v4 preset."
-            action={<Button fullWidth>Unlock Full Power</Button>}
+            ribbon={<Badge element="fire">Recommended</Badge>}
+            tier={<Badge element="fire" style={{ width: 'fit-content' }}>Core Pro</Badge>}
+            name="Core Pro" price="$49"
+            description="Full component suite, unified five-state motion, and Tailwind v4 preset."
+            action={<Button fullWidth>Activate Pro</Button>}
           />
           <PricingCard
-            tier={<Badge element="avatar" style={{ width: 'fit-content' }}>Elemental</Badge>}
-            name="Elemental Enterprise" price="$149"
-            description="Custom element styling and dedicated support."
+            tier={<Badge element="aether" dot style={{ width: 'fit-content' }}>Enterprise</Badge>}
+            name="Enterprise" price="$149"
+            description="Custom scope styling, automated token guards, and dedicated support."
             action={<Button variant="outline" fullWidth>Contact Sales</Button>}
           />
         </div>
         <TestimonialCard
           data-reveal
-          quote="Water is the element of change. Earth is the element of substance. Fire is the element of power. Air is the element of freedom."
+          quote="The system stays out of the way until something changes. Dark obsidian and alabaster light both feel deliberate without competing colors."
           author="Maya Ortiz" role="Studio Lead"
         />
       </section>
@@ -49,11 +49,11 @@ export default function LandingBlocksScreen() {
         <div className="sec-head" data-reveal>
           <Badge element="fire" style={{ width: 'fit-content' }}>09. Installation Guide</Badge>
           <h2>How to Use in Any Tailwind v4 Project</h2>
-          <p>One CSS file unlocks the entire elemental system.</p>
+          <p>One CSS import wires tokens, surfaces, and unified motion.</p>
         </div>
         <Card style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }} data-reveal>
           <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Install the tagged release and import the Tailwind v4 preset:</p>
-          <CodeBlock>{'npm install github:rodney-hu/elemental-design#v1.0.0'}</CodeBlock>
+          <CodeBlock>{'npm install github:rodney-hu/elemental-design#v2.0.0'}</CodeBlock>
           <CodeBlock>{'@import "tailwindcss";\n@import "elemental-design";'}</CodeBlock>
           <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Import the 24 React primitives and optional motion runtime directly from package exports:</p>
           <CodeBlock>{'import { Button, Card, Badge } from "elemental-design/components";\nimport "elemental-design/motion.js";'}</CodeBlock>

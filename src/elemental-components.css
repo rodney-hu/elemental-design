@@ -1019,23 +1019,24 @@
   }
 
   .hero-fire {
-    background: radial-gradient(circle at 50% 20%, rgb(var(--fire-500-rgb) / 0.2) 0%, transparent 70%);
+    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--fire-glow-rgb) / 0.22) 0%, rgb(var(--fire-500-rgb) / 0.08) 45%, transparent 74%);
   }
 
   .hero-water {
-    background: radial-gradient(circle at 50% 20%, rgb(var(--water-500-rgb) / 0.2) 0%, transparent 70%);
+    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--water-glow-rgb) / 0.22) 0%, rgb(var(--water-500-rgb) / 0.08) 45%, transparent 74%);
   }
 
   .hero-earth {
-    background: radial-gradient(circle at 50% 20%, rgb(var(--earth-500-rgb) / 0.2) 0%, transparent 70%);
+    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--earth-glow-rgb) / 0.22) 0%, rgb(var(--earth-500-rgb) / 0.08) 45%, transparent 74%);
   }
 
   .hero-air {
-    background: radial-gradient(circle at 50% 20%, rgb(var(--air-500-rgb) / 0.2) 0%, transparent 70%);
+    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--air-glow-rgb) / 0.22) 0%, rgb(var(--air-500-rgb) / 0.08) 45%, transparent 74%);
   }
 
-  .hero-avatar {
-    background: radial-gradient(circle at 50% 20%, rgb(var(--avatar-glow-rgb) / 0.16) 0%, transparent 70%);
+  .hero-avatar,
+  .hero-aether {
+    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--avatar-glow-rgb) / 0.18) 0%, rgb(var(--avatar-glow-rgb) / 0.06) 45%, transparent 74%);
   }
 
   .hero-title {

@@ -2,6 +2,17 @@
 
 Newest-first record of design system decisions. Superseded entries stay in place with their reasoning so future audits do not re-introduce old trade-offs.
 
+## 2026-12-27 — Modern Quiet-Luxury v2: Crisp Alabaster Light Mode, Sans-Only Display, Calmer Earth Glow, and Unified 5-State Motion
+- **Decision:** Upgrade Elemental Design to v2.0.0 direction following the Google AI visual identity audit:
+  1. **Single-hue discipline with calmer Earth glow:** Retain single-hue ramps across Fire (crimson dominant), Water, Earth, Air, and Aether; tone `--earth-glow-rgb` from `#39ff14` (`57 255 20`) to `#4cd964` (`76 217 100`) so all four halos read consistently.
+  2. **Crisp warm alabaster light mode:** Replace warm tan parchment (`#e4dcd2`–`#ffffff`) with a 5-tier crisp alabaster ladder (`#e5e3df` -> `#eceae6` -> `#f3f1ee` -> `#f9f8f6` -> `#ffffff`, `>= 1.06:1` adjacent separation), slate ink (`#141416` / `#4b4a50` / `#5c5b62`), cool slate borders (`#dad7d2` / `#c7c3bd` / `#9c9791`), and soft luminous halos (`--glow-strength: 0.75`) instead of muddy drop shadows.
+  3. **Sans-only display typography:** Retire `Cinzel` from `--font-hero` and core `@font-face` bundles; unify on `Inter` (`-0.03em` display tracking) + `JetBrains Mono`. `Elemental Brush` remains optional via `elemental-design/brush.css`.
+  4. **Unified 5-state energy motion:** Retire per-element motion personalities (`element-water`, `element-earth`, `element-air` overrides), per-element burst tokens/easings, and default `pointerdown` click particle bursts (`Button` `burst` now defaults to `false`). Standardize on one calm `data-energy-state="idle|focus|active|complete|error"` flow across CSS and `motion.js` (`setEnergyState()`).
+  5. **Bottom-up hero glow & clean copy:** Flip `.hero-*` gradients from top-down (`50% 20%`) to bottom-up (`50% 104%`), remove `avatar-state-cycle` from plain-CSS `.btn-avatar`, and replace leftover fandom wording across the preview site and `Button.prompt.md`.
+- **Why:** Aligns live code with the modern quiet-luxury brand mood, restores luminous energy inside light mode, removes conflicting motion physics, and eliminates the last fandom remnants before tagging `v2.0.0`.
+- **Supersedes:** `Cinzel` core hero typography, warm tan parchment `.light` surfaces, radioactive `#39ff14` Earth glow, four separate element motion personalities, default click particle bursts, and top-down `.hero-*` radial gradients.
+- **Enforced by:** `scripts/check-tokens.mjs` (unified `MOTION_PARITY`, retired burst check, expanded `LEGACY_ANIM_RE`), `scripts/elemental-check.mjs`, `scripts/check-design-md.mjs`, and `scripts/test-guards.mjs`.
+
 ## 2026-12-09 — Phase 2 CSS, token & component implementation of Luminous Obsidian Minimalism
 - **Decision:** Shipped the locked 6-stage visual identity into `src/`, `design-system/tokens/`, `design-system/components/`, `DESIGN.md`, and `SKILL.md`:
   - **Deep Void Specular Obsidian surfaces (`>= 1.08:1` adjacent steps):** `#030304` -> `#0f1014` -> `#181a20` -> `#21242c` -> `#2a2e38` with cool-graphite borders (`#1a1c22` / `#282b34` / `#3a3e4a`), `#f3f4f6` / `#9ca3af` ink, upgraded `1px` specular top edges (`0.09-0.18`), and `10px` `--radius-lg` card corners.

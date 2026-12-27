@@ -118,7 +118,7 @@ var SIZES = {
 	md: "",
 	lg: "btn-lg"
 };
-function Button({ element, variant = "solid", size = "md", iconOnly = false, fullWidth = false, loading = false, sheen = true, burst = true, as = "button", children, className = "", style, onClick, ...rest }) {
+function Button({ element, variant = "solid", size = "md", iconOnly = false, fullWidth = false, loading = false, sheen = true, burst = false, as = "button", children, className = "", style, onClick, ...rest }) {
 	const Tag = as;
 	if (iconOnly && !rest["aria-label"] && !rest["aria-labelledby"] && typeof console !== "undefined") console.warn("Button: iconOnly buttons need an aria-label or aria-labelledby.");
 	const legacy = colorFromVariant("Button", variant, element);
@@ -138,7 +138,7 @@ function Button({ element, variant = "solid", size = "md", iconOnly = false, ful
 			width: "100%",
 			...style
 		} : style,
-		"data-burst": burst ? void 0 : "off",
+		"data-burst": burst ? "on" : void 0,
 		"aria-busy": loading || void 0,
 		onClick: loading ? (e) => e.preventDefault() : onClick,
 		...rest,

@@ -3,7 +3,7 @@
 export const BRANDS = {
   fire:  { ramp: ['#fff2f2', '#ffd6d6', '#ffa3a3', '#f76d6d', '#dd3333', '#aa0000', '#8f0000', '#6e0000', '#4d0000', '#2e0000'], c500: '170 0 0',   c400: '221 51 51',  glow: '224 16 16', text: 300, lightText: 500 },
   water: { ramp: ['#f0f9ff', '#cce8ff', '#8ecfff', '#4db8ff', '#1aa3ff', '#0088e0', '#006db3', '#005289', '#003a63', '#00243d'], c500: '0 136 224', c400: '26 163 255', glow: '0 191 255', text: 300, lightText: 700 },
-  earth: { ramp: ['#f0fff4', '#c6f6d5', '#88e8a0', '#4cd964', '#2ecc40', '#27ae34', '#1f8c2a', '#186b20', '#114e18', '#0a3010'], c500: '39 174 52', c400: '46 204 64',  glow: '57 255 20', text: 300, lightText: 700 },
+  earth: { ramp: ['#f0fff4', '#c6f6d5', '#88e8a0', '#4cd964', '#2ecc40', '#27ae34', '#1f8c2a', '#186b20', '#114e18', '#0a3010'], c500: '39 174 52', c400: '46 204 64',  glow: '76 217 100', text: 300, lightText: 700 },
   air:   { ramp: ['#fffef5', '#fff8cc', '#ffed8a', '#ffe048', '#ffd700', '#e6bf00', '#b89700', '#8a7100', '#5c4b00', '#3a3000'], c500: '230 191 0', c400: '255 215 0',  glow: '255 215 0', text: 400, lightText: 700 },
 };
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
@@ -17,18 +17,20 @@ const a = (base, scale) => Math.round(base * scale * 1000) / 1000;
 // Glows, text glows and --shadow-* all read --glow-strength, so the slider
 // sets that. Surfaces not on the glow system yet still scale here.
 export const glowCss = (s) => {
-  let css = `:root{--glow-strength:${s}}.light{--glow-strength:${a(0.8, s)}}`;
+  let css = `:root{--glow-strength:${s}}.light{--glow-strength:${a(0.75, s)}}`;
   if (s === 1) return css;
   const ELS = { fire: ['var(--fire-500-rgb)', 'var(--fire-glow-rgb)'], water: ['var(--water-500-rgb)', 'var(--water-glow-rgb)'], earth: ['var(--earth-500-rgb)', 'var(--earth-glow-rgb)'], air: ['var(--air-500-rgb)', 'var(--air-glow-rgb)'], avatar: ['var(--avatar-glow-rgb)', 'var(--avatar-glow-rgb)'] };
   for (const [el, [core, glow]] of Object.entries(ELS)) {
-    css += `.hero-${el}{background:radial-gradient(circle at 50% 20%,rgb(${core} / ${a(0.2, s)}) 0%,rgba(13,13,13,0) 70%)}`;
-    css += `.bg-halo-${el}{background:radial-gradient(circle at 50% 0%,rgb(${core} / ${a(0.18, s)}) 0%,rgba(13,13,13,0) 70%)}`;
+    const heroSel = el === 'avatar' ? '.hero-avatar,.hero-aether' : `.hero-${el}`;
+    const haloSel = el === 'avatar' ? '.bg-halo-avatar,.bg-halo-aether' : `.bg-halo-${el}`;
+    css += `${heroSel}{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(${glow} / ${a(el === 'avatar' ? 0.18 : 0.22, s)}) 0%,rgb(${core} / ${a(el === 'avatar' ? 0.06 : 0.08, s)}) 45%,transparent 74%)}`;
+    css += `${haloSel}{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(${glow} / ${a(0.24, s)}) 0%,rgb(${core} / ${a(0.1, s)}) 44%,transparent 74%)}`;
     css += `.card-${el}:hover{box-shadow:0 8px 30px rgba(0,0,0,${a(0.5, Math.max(s, 0.6))}),0 0 25px rgb(${core} / ${a(0.25, s)})}`;
     css += `.btn-${el}{box-shadow:0 4px 14px rgb(${core} / ${a(0.35, s)})}`;
     css += `.btn-${el}:hover{box-shadow:0 6px 20px rgb(${core} / ${a(0.55, s)}),0 0 30px rgb(${glow} / ${a(0.3, s)})}`;
   }
   css += `.pricing-featured{box-shadow:0 10px 40px rgb(var(--fire-500-rgb) / ${a(0.25, s)})}`;
-  if (s === 0) css += '.animate-ember,.animate-avatar-state,.btn-avatar{animation:none}';
+  if (s === 0) css += '.element-idle,[data-energy-state]{animation:none}';
   return css;
 };
 

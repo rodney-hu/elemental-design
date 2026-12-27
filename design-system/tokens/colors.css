@@ -39,7 +39,7 @@
   --earth-700-rgb: 24 107 32; /* @kind color · AA-safe filled earth button stop & light-mode earth text */
   --earth-800-rgb: 17 78 24; /* @kind color · AA-safe deep earth button stop */
   --earth-900-rgb: 10 48 16; /* @kind color · darkest forest shade */
-  --earth-glow-rgb: 57 255 20; /* @kind color · core halo for earth elements */
+  --earth-glow-rgb: 76 217 100; /* @kind color · calm single-hue emerald halo for earth elements */
 
   /* AIR — warning & highlight accent. */
   --air-50-rgb: 255 254 245; /* @kind color · faintest air tint */

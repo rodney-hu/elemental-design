@@ -147,18 +147,18 @@ if (!existsSync(motionJsPath)) {
       jsTokens[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
     }
     const MOTION_PARITY = [
-      ['durFireBurst', '--dur-fire-burst', (v) => `${v}ms`],
-      ['durWaterBurst', '--dur-water-burst', (v) => `${v}ms`],
-      ['durEarthBurst', '--dur-earth-burst', (v) => `${v}ms`],
-      ['durAirBurst', '--dur-air-burst', (v) => `${v}ms`],
-      ['durAvatarBurst', '--dur-avatar-burst', (v) => `${v}ms`],
       ['durInstant', '--duration-instant', (v) => `${v}ms`],
+      ['durFast', '--duration-fast', (v) => `${v}ms`],
+      ['durBase', '--duration-base', (v) => `${v}ms`],
+      ['durModerate', '--duration-moderate', (v) => `${v}ms`],
+      ['durSlow', '--duration-slow', (v) => `${v}ms`],
+      ['durSlower', '--duration-slower', (v) => `${v}ms`],
+      ['durAmbient', '--duration-ambient', (v) => `${v}ms`],
+      ['durEnergyFocus', '--duration-energy-focus', (v) => `${v}ms`],
+      ['durEnergyActive', '--duration-energy-active', (v) => `${v}ms`],
       ['easeEnter', '--ease-enter', (v) => v],
-      ['easeFire', '--ease-fire', (v) => v],
-      ['easeWater', '--ease-water', (v) => v],
-      ['easeEarth', '--ease-earth', (v) => v],
-      ['easeEarthRise', '--ease-earth-rise', (v) => v],
-      ['easeAir', '--ease-air', (v) => v],
+      ['easeExit', '--ease-exit', (v) => v],
+      ['easeStandard', '--ease-standard', (v) => v],
     ];
     for (const [jsKey, cssVar, fmt] of MOTION_PARITY) {
       if (!(jsKey in jsTokens)) {
@@ -172,9 +172,8 @@ if (!existsSync(motionJsPath)) {
       if (dsVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== design-system ${cssVar}=${dsVal}`);
     }
   }
-  const burstSection = mjs.match(/var\s+BURST\s*=\s*\{([\s\S]*?)\n\s*\};/);
-  if (burstSection && /cubic-bezier\(/.test(burstSection[1])) {
-    problems.push('design-system/assets/motion.js: raw cubic-bezier() found in BURST; read from CSS vars / MOTION_TOKENS');
+  if (/\bBURST\b|em-burst-layer|addEventListener\(['"]pointerdown['"]/.test(mjs)) {
+    problems.push('design-system/assets/motion.js: default click particle burst handler is retired; use setEnergyState()');
   }
 }
 
@@ -255,8 +254,8 @@ for (const [aetherVar, avatarVar] of AETHER_PARITY) {
   }
 }
 
-// 5c. Ban legacy jarring animations on default component or motion rules
-const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle)\b/;
+// 5c. Ban legacy jarring and retired per-element animations on default component or motion rules
+const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle|tide|air-float)\b/;
 for (const rel of ['src/elemental-components.css', 'src/elemental-motion.css']) {
   const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   // Strip @keyframes definitions so only actual animation/variable bindings are checked
