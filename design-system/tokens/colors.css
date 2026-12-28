@@ -13,7 +13,7 @@
   --fire-800-rgb: 77 0 0; /* @kind color · deep ember shade */
   --fire-900-rgb: 46 0 0; /* @kind color · darkest fire shadow step */
   --fire-glow-rgb: 224 16 16; /* @kind color · core neon halo for fire elements */
-  --fire-text-rgb: 255 96 96; /* @kind color · darkest pure crimson passing WCAG AA across all 5 dark tiers */
+  --fire-text-rgb: 221 51 51; /* @kind color · true Fire red matching fire-400; AA normal on void (4.51:1), AA large on base..elevated */
 
   /* WATER — secondary & informational accent. */
   --water-50-rgb: 240 249 255; /* @kind color · faintest water wash */
@@ -171,13 +171,13 @@
   --fill-edge-strong: rgb(var(--white-rgb) / 0.2); /* stronger specular edge on bright Air fills */
 
   /* DEDICATED TEXT-SAFE ELEMENT VARIANTS (dark defaults; flipped in .light) */
-  --fire-text: rgb(var(--fire-text-rgb)); /* AA-safe red text across all 5 dark tiers */
-  --fire-link: var(--fire-text); /* AA-safe red link text (flips to fire-500 on .light) */
+  --fire-text: rgb(var(--fire-text-rgb)); /* true Fire red: AA normal on void, AA large on base..elevated (flips to fire-500 on .light) */
+  --fire-link: var(--fire-text); /* Fire link text on void (neutral + fire-400 underline on raised dark cards; fire-500 on .light) */
   --water-text: var(--color-water-300); /* AA-safe blue text for dark badges & alerts */
   --earth-text: var(--color-earth-300); /* AA-safe green text for dark badges & alerts */
   --air-text: var(--color-air-400); /* AA-safe gold text for dark badges & alerts */
   --avatar-text: var(--color-avatar-glow); /* hero-only cyan text accent */
   --aether-text: var(--avatar-text); /* canonical Aether text accent */
-  --danger-text: var(--fire-text); /* AA-safe danger text aliased to fire-text */
-  --danger-link: var(--fire-text); /* AA-safe danger link aliased to fire-link */
+  --danger-text: var(--fire-text); /* danger text aliased to fire-text (void/large on dark; fire-500 on .light) */
+  --danger-link: var(--fire-text); /* danger link aliased to fire-link (neutral + fire-400 underline on raised dark cards) */
 }

@@ -98,6 +98,19 @@
     color: var(--color-text-primary);
   }
 
+  /* On raised dark tiers, keep small inline links in neutral primary ink with
+     a crisp Fire underline so text clears WCAG AA without pink/salmon shift. */
+  :where(.card, .modal, .sidebar, .data-table, .tooltip) a:not(.btn, .nav-link, .sidebar-item, .breadcrumb-item) {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--color-fire-400);
+    text-underline-offset: 3px;
+  }
+  .light :where(.card, .modal, .sidebar, .data-table, .tooltip) a:not(.btn, .nav-link, .sidebar-item, .breadcrumb-item) {
+    color: var(--fire-link);
+    text-decoration: none;
+  }
+
   /* One visible keyboard focus ring for every interactive element. Zero
      specificity, so component rings (.btn, .check, .toggle) still win. */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {

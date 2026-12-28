@@ -297,7 +297,7 @@ function Field({ label, hint, error, required = false, element = "fire", underli
 //#region design-system/components/marketing/Hero.jsx
 function Hero({ element: elementProp = "fire", eyebrow, title, subtitle, actions, glowTitle = false, parallaxHalo = false, children, className = "", ...rest }) {
 	const element = resolveElement(elementProp, "fire", false);
-	const halo = "hero-" + element;
+	const bg = "hero-" + element;
 	const content = /* @__PURE__ */ jsxs(Fragment, { children: [
 		eyebrow && /* @__PURE__ */ jsx("div", {
 			className: "hero-eyebrow",
@@ -317,27 +317,18 @@ function Hero({ element: elementProp = "fire", eyebrow, title, subtitle, actions
 			children: actions
 		})
 	] });
-	if (parallaxHalo) return /* @__PURE__ */ jsxs("section", {
-		className: ["hero", className].filter(Boolean).join(" "),
-		...rest,
-		children: [/* @__PURE__ */ jsx("div", {
-			className: "hero-halo-layer " + halo,
-			"data-parallax": "0.35",
-			"aria-hidden": "true"
-		}), /* @__PURE__ */ jsx("div", {
-			className: "hero-content-layer",
-			"data-parallax": "0.08",
-			children: content
-		})]
-	});
 	return /* @__PURE__ */ jsx("section", {
 		className: [
 			"hero",
-			halo,
+			bg,
 			className
 		].filter(Boolean).join(" "),
 		...rest,
-		children: content
+		children: parallaxHalo ? /* @__PURE__ */ jsx("div", {
+			className: "hero-content-layer",
+			"data-parallax": "0.08",
+			children: content
+		}) : content
 	});
 }
 //#endregion

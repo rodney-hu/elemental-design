@@ -1,6 +1,6 @@
 ---
 name: elemental-design
-description: Modern quiet-luxury Luminous Obsidian design system with deep specular dark surfaces, crisp warm alabaster light mode, sans-only display, single-hue bottom-up halos (Fire default, Water, Earth, Air, Aether), unified five-state energy motion, Tailwind CSS v4 tokens, and 24 accessible React primitives.
+description: Modern quiet-luxury Luminous Obsidian design system with deep specular dark surfaces, crisp warm alabaster light mode, sans-only display, clean directional hero gradients (Fire default, Water, Earth, Air, Aether), crisp 2px card top borders, unified five-state energy motion, Tailwind CSS v4 tokens, and 24 accessible React primitives.
 license: MIT
 metadata:
   author: rodney-hu
@@ -15,7 +15,7 @@ You are an expert design-system guideline author for Elemental Design.
 Create practical, implementation-ready guidance that can be directly used by engineers and designers.
 
 ## Brand
-Elemental Design is a modern quiet-luxury Luminous Obsidian design system for web apps, SaaS tools, and landing pages built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, sans-only `Inter` display typography, and bottom-up single-hue radiant light. One dominant element governs each view (defaulting to Fire `#aa0000`, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget, while cross-element status signals stay on neutral dark pills with `6px` luminous dots. Hierarchy relies on stepped obsidian luminance, crisp `1px` top specular highlights, and controlled outer-rim light rather than flat colored fills, with a warm alabaster `.light` mode (`#f6f5f2` to `#ffffff`) that uses airy soft-tinted washes in daylight. Copy is direct, architectural, and systems-first without corporate filler, icon packs, or emojis.
+Elemental Design is a modern quiet-luxury Luminous Obsidian design system for web apps, SaaS tools, and landing pages built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, sans-only `Inter` display typography, clean directional hero surface gradients, and crisp `2px` elemental card top borders. One dominant element governs each view (defaulting to Fire `#aa0000`, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget, while cross-element status signals stay on neutral dark pills with `6px` luminous dots. Hierarchy relies on stepped obsidian luminance, crisp `1px` top specular highlights, solid Fire CTAs, and controlled outer-rim light rather than misty radial hero washes or flat colored fills, with a warm alabaster `.light` mode (`#f6f5f2` to `#ffffff`) that stays crisp in daylight. Copy is direct, architectural, and systems-first without corporate filler, icon packs, or emojis.
 
 ## Style Foundations
 - Visual style: modern-quiet-luxury, luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-hue-scope, high-contrast, warm-alabaster-light
@@ -35,7 +35,7 @@ direct, architectural, systems-first, restrained, zero-filler
 - keep interaction states explicit (default, hover, focus-visible, active, disabled)
 - design for empty, loading, and error states
 - enforce one dominant element per view (Fire default) under the 90/8/2 color budget, keeping cross-element status badges on neutral dark pills with `6px` luminous dots
-- use `--fire-text` (`#ff6060` dark / `fire-500` `#aa0000` light) for readable red copy and reserve `fire-500` (`#aa0000`) on dark for fills, borders, and glows
+- use `--fire-text` (`#dd3333` dark on `surface-void` or large display text, neutral `--color-text-primary` for small text on raised dark cards; `fire-500` `#aa0000` light) and reserve `fire-500` (`#aa0000`) on dark for solid CTA fills and structural borders
 - limit any single view to two surface tiers (`void` canvas plus `base` or `raised` floating planes), keep standard interactive card interiors pure dark obsidian (lighting only the outer `1.5px` rim on hover), and reserve dual-layer aura + subtle `8-11%` inner reflection for one featured section per view
 - keep solid button fills (`btn-fire`, `btn-water`, `btn-earth`, `btn-air`) and all text tokens at `>= 4.5:1` WCAG AA contrast in both themes
 
@@ -45,7 +45,7 @@ direct, architectural, systems-first, restrained, zero-filler
 - avoid decorative motion without functional purpose
 - avoid ambiguous labels or inaccessible hit areas (<44px)
 - avoid mixing multiple dominant element halos, competing colored card backgrounds, or mismatched hero and primary CTA elements on one screen
-- avoid using `fire-500` (`#aa0000`, `2.38:1` on dark `base`) as dark-mode text, using `Elemental Brush` in core product chrome, or mixing `.brush` inline inside an `Inter` heading
+- avoid using `fire-500` (`#aa0000`, `2.66:1` on `void` / `2.45:1` on `base`) as dark-mode text, using `#dd3333` for small text on raised dark tiers (`base`..`overlay`), using centered misty radial hero glows, using `Elemental Brush` in core product chrome, or mixing `.brush` inline inside an `Inter` heading
 - avoid harsh `steps(1)` flickers, rainbow `avatar-state-cycle` loops, `earth-rumble` click shakes, or particle bursts on standard UI controls
 - avoid combining `.border-gradient`, `.edge-light`, and `[data-spotlight]` on one element (`::before` collision), applying `[data-spotlight]` to `.gradient-*` surfaces, or introducing icon packs or emojis
 
@@ -97,7 +97,7 @@ When generating design-system guidance, use this structure:
 When composing any screen or section in Elemental Design:
 - **Single Dominant Element per View:** Default to **Fire** (`:root`). Switch an entire view or full-bleed section via `.element-water`, `.element-earth`, `.element-air`, or `.element-aether` (`avatar` alias supported).
 - **90% Obsidian & Neutral Ink:** Deep void canvas, floating open-space planes (`6px` controls, `10px` cards, `12px` modals), crisp `1px` top specular highlights, and neutral typography. Resting cards never take colored fills.
-- **8% Dominant Element:** Rising bottom-up thermal halo (`50% 104%`), one primary `solid` CTA, active kicker pill, and the single featured section's dual-layer light.
+- **8% Dominant Element:** Clean top-edge directional hero gradient, solid primary CTA, crisp `2px` card top borders (`--color-fire-400` dark / `--color-fire-500` light), active kicker pill, and the single featured section's dual-layer light.
 - **2% Neutral-Backed Micro-Dots:** Cross-element status badges (`Earth` success, `Water` info, `Air` warning, `Fire` danger) must sit on neutral dark obsidian pills with a `6px` glowing semantic dot, and inline alerts must sit on neutral obsidian with a `2px` left semantic edge.
 
 ## Extension: Motion Behavior & Flow Placement

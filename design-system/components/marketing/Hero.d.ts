@@ -1,11 +1,11 @@
 import type { Element } from '../elements';
 
 /**
- * Centered landing hero with a top-anchored elemental radial halo.
- * @startingPoint section="Marketing" subtitle="Centered hero with elemental halo" viewport="700x340"
+ * Centered landing hero with a clean, top-anchored directional surface gradient.
+ * @startingPoint section="Marketing" subtitle="Centered hero with clean directional gradient" viewport="700x340"
  */
 export interface HeroProps extends React.HTMLAttributes<HTMLElement> {
-  /** Which halo and title glow to use. Accepts success, warning and info; danger falls back to fire. Default 'fire'. */
+  /** Which directional background gradient and optional title glow to use. Accepts success, warning and info; danger falls back to fire. Default 'fire'. */
   element?: Element | 'success' | 'warning' | 'info';
   /** Badge row above the headline. */
   eyebrow?: React.ReactNode;
@@ -17,8 +17,8 @@ export interface HeroProps extends React.HTMLAttributes<HTMLElement> {
   actions?: React.ReactNode;
   /** Apply the element's text glow to the headline. Default false. */
   glowTitle?: boolean;
-  /** Split the halo onto its own parallax layer so it drifts against the
-   *  content as the page scrolls. Requires assets/motion.js. Default false. */
+  /** Retained for compatibility: wraps content in a gentle parallax layer (0.08)
+   *  without adding a radial halo overlay. Requires assets/motion.js. Default false. */
   parallaxHalo?: boolean;
   children?: React.ReactNode;
 }

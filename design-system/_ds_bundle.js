@@ -492,27 +492,19 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 	//#region design-system/components/marketing/Hero.jsx
 	function Hero({ element: elementProp = "fire", eyebrow, title, subtitle, actions, glowTitle = false, parallaxHalo = false, children, className = "", ...rest }) {
 		const element = resolveElement(elementProp, "fire", false);
-		const halo = "hero-" + element;
+		const bg = "hero-" + element;
 		const content = /* @__PURE__ */ react.default.createElement(react.default.Fragment, null, eyebrow && /* @__PURE__ */ react.default.createElement("div", { className: "hero-eyebrow" }, eyebrow), /* @__PURE__ */ react.default.createElement("h1", { className: ["hero-title", glowTitle && "text-glow-" + element].filter(Boolean).join(" ") }, title), subtitle && /* @__PURE__ */ react.default.createElement("p", { className: "hero-subtitle" }, subtitle), children, actions && /* @__PURE__ */ react.default.createElement("div", { className: "hero-actions" }, actions));
-		if (parallaxHalo) return /* @__PURE__ */ react.default.createElement("section", {
-			className: ["hero", className].filter(Boolean).join(" "),
-			...rest
-		}, /* @__PURE__ */ react.default.createElement("div", {
-			className: "hero-halo-layer " + halo,
-			"data-parallax": "0.35",
-			"aria-hidden": "true"
-		}), /* @__PURE__ */ react.default.createElement("div", {
-			className: "hero-content-layer",
-			"data-parallax": "0.08"
-		}, content));
 		return /* @__PURE__ */ react.default.createElement("section", {
 			className: [
 				"hero",
-				halo,
+				bg,
 				className
 			].filter(Boolean).join(" "),
 			...rest
-		}, content);
+		}, parallaxHalo ? /* @__PURE__ */ react.default.createElement("div", {
+			className: "hero-content-layer",
+			"data-parallax": "0.08"
+		}, content) : content);
 	}
 	//#endregion
 	//#region design-system/components/forms/Input.jsx

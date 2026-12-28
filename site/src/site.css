@@ -208,7 +208,7 @@ main:focus {
   gap: var(--space-4);
 }
 
-/* ---- Overview Hero (dual-layer seamless breathing aura) ---- */
+/* ---- Overview Hero (clean directional surface gradient) ---- */
 .overview-hero-wrap {
   position: relative;
   overflow: hidden;
@@ -224,60 +224,6 @@ main:focus {
   padding: var(--space-24) var(--space-6) var(--space-16);
   overflow: hidden;
   border: 0;
-}
-
-.overview-hero-aura {
-  position: absolute;
-  inset: -6% -8% -6% -8%;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse 52% 40% at 44% 66%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.24) 0%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.1) 42%, transparent 72%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 74%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 74%, transparent 100%);
-  animation: aura-drift-primary 11s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.overview-hero-aura-secondary {
-  position: absolute;
-  inset: -6% -8% -6% -8%;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse 46% 36% at 62% 58%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.22) 0%, transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 74%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 74%, transparent 100%);
-  animation: aura-drift-secondary 17s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.light .overview-hero-aura {
-  background: radial-gradient(ellipse 52% 40% at 44% 66%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.09) 0%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.03) 44%, transparent 68%);
-}
-
-.light .overview-hero-aura-secondary {
-  background: radial-gradient(ellipse 46% 36% at 62% 58%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.06) 0%, transparent 68%);
-}
-
-@keyframes aura-drift-primary {
-  0%, 100% {
-    opacity: 0.78;
-    transform: translate3d(-4%, 2%, 0) scale(0.95);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(5%, -4%, 0) scale(1.08);
-  }
-}
-
-@keyframes aura-drift-secondary {
-  0%, 100% {
-    opacity: 0.58;
-    transform: translate3d(5%, -2%, 0) scale(1.05);
-  }
-  50% {
-    opacity: 0.92;
-    transform: translate3d(-6%, 4%, 0) scale(0.94);
-  }
 }
 
 .overview-hero .hero-content-layer {
@@ -349,13 +295,17 @@ main:focus {
 .energy-stage .card,
 .pillar-card {
   box-shadow: var(--elevation-1), inset 0 0 20px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.14);
-  border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.28);
+  border-right-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.28);
+  border-bottom-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.28);
+  border-left-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.28);
 }
 
 .light .energy-stage .card,
 .light .pillar-card {
   box-shadow: var(--elevation-1), inset 0 0 12px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.04);
-  border-color: rgb(var(--text-primary-rgb) / 0.08);
+  border-right-color: rgb(var(--text-primary-rgb) / 0.08);
+  border-bottom-color: rgb(var(--text-primary-rgb) / 0.08);
+  border-left-color: rgb(var(--text-primary-rgb) / 0.08);
 }
 
 .energy-stage-bar {

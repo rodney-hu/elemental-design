@@ -95,11 +95,8 @@ export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify 
   return (
     <main id="main-content" tabIndex={-1}>
       <div className="overview-hero-wrap">
-        <div className="overview-hero-aura" aria-hidden="true" />
-        <div className="overview-hero-aura-secondary" aria-hidden="true" />
         <Hero
           element={scope}
-          parallaxHalo
           glowTitle={false}
           className="overview-hero"
           eyebrow={<Badge element={scope}>{scopeLabel} Scope · v2.0</Badge>}
@@ -282,10 +279,10 @@ export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify 
             <Card element={scope} spotlight lift className="pillar-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <span className="meta-label">02 · Atmosphere</span>
               <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, letterSpacing: 'var(--tracking-display)' }}>
-                Bottom-Up Breathing Light
+                Clean Directional Surface
               </h3>
               <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
-                Soft dual-layer radial halos dissolve into the canvas inside their containers with zero hard horizontal seams.
+                Subtle top-anchored surface gradients keep headlines and primary CTAs crisp without radial mist.
               </p>
             </Card>
 

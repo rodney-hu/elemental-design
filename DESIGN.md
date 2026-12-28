@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Elemental Design
-description: "Modern quiet-luxury Luminous Obsidian design system for Tailwind CSS v4: deep specular dark surfaces, crisp warm alabaster light mode, sans-only display, single-hue bottom-up halos (Fire default, Water, Earth, Air, Aether), and unified five-state energy motion."
+description: "Modern quiet-luxury Luminous Obsidian design system for Tailwind CSS v4: deep specular dark surfaces, crisp warm alabaster light mode, sans-only display, clean directional hero gradients (Fire default, Water, Earth, Air, Aether), crisp 2px card top borders, and unified five-state energy motion."
 colors:
   primary: "#aa0000"
   secondary: "#0088e0"
@@ -41,8 +41,8 @@ colors:
   fire-500: "#aa0000"
   fire-600: "#8f0000"
   fire-glow: "#e01010"
-  fire-text: "#ff6060"
-  fire-link: "#ff6060"
+  fire-text: "#dd3333"
+  fire-link: "#dd3333"
   water-300: "#4db8ff"
   water-500: "#0088e0"
   water-600: "#006db3"
@@ -65,7 +65,7 @@ colors:
   avatar-glow: "#00ffff"
   avatar-text: "#00ffff"
   avatar-amber: "#ffcc00"
-  danger-text: "#ff6060"
+  danger-text: "#dd3333"
 typography:
   headline-display:
     fontFamily: Inter
@@ -213,7 +213,7 @@ components:
     padding: 0.625rem
   badge:
     backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.fire-text}"
+    textColor: "{colors.on-fill}"
     typography: "{typography.label-sm}"
     rounded: "{rounded.full}"
     padding: 0.25rem
@@ -283,7 +283,7 @@ All colors are authored ONCE as space-separated RGB channel triplets (`--fire-50
   - `elevated` `#21242c` → `#f8f7f4` (modals, sheets, toggle tracks)
   - `overlay` `#2a2e38` → `#ffffff` (tooltips, popovers, mobile nav drawer)
 - **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` derive from active surface triplets and flip automatically under `.light`.
-- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is reserved for fills, borders, glows, and `.light` alabaster text (`>= 6.0:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** (clearing WCAG 2.1 AA `>= 4.59:1` across all five dark Deep Void Specular tiers up to `surface-overlay` `#2a2e38`). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 5.2:1` across all alabaster surfaces and tints).
+- **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is reserved for solid button fills, light-mode `2px` card top borders, and `.light` alabaster text (`>= 6.0:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use true Fire red **`#dd3333`** (`221 51 51`, matching `fire-400`), eliminating salmon-pink shift. `#dd3333` clears WCAG 2.1 AA normal text (`4.51:1`) on `surface-void` (`#030304`) and AA large text (`>= 3.40:1`) on `surface-base` through `surface-elevated`; small text and inline links on raised dark cards/modals/tables stay neutral `--color-text-primary` (with a `var(--color-fire-400)` underline on inline links). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 5.2:1` across all alabaster surfaces and tints).
 
 ## Element Scope & Color Budget
 
@@ -325,7 +325,7 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 
 - **Tight Radius Scale:** `4px` (`sm`, checkboxes/nav links/tooltips), `6px` (`md`, buttons/inputs), `10px` (`lg`, cards/stat cards/tables), `12px` (`xl`, modals/pricing cards). Only badges and toggle switches use `9999px` (`full`). Never round cards past `12px`.
 - **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1a1c22` dark / `#e8e6e2` light) to `default` (`#282b34` / `#d6d3ce`) and `strong` (`#3a3e4a` / `#a8a49e`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
-- **Directional Accents:** Left-border accents appear in one place only — `.sidebar-item-active` (`3px solid var(--color-fire-500)`).
+- **Directional Accents:** Elemental cards carry a crisp `2px` top border (`--color-fire-400` dark / `--color-fire-500` light on `.card-fire` and `.card-danger`, mirrored across Water/Earth/Air/Aether). Left-border accents appear on `.sidebar-item-active` (`3px solid var(--color-fire-500)`) and neutral inline alerts/errors (`2px` semantic bar).
 
 ## Components
 
@@ -350,7 +350,7 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 - **Do** keep one primary `solid` CTA per screen matching the active element scope; use `outline` or `ghost` for secondary actions. `[design-review]`
 - **Do** use `void` for the page canvas and `base` or `raised` for floating planes (max two background surfaces per view, open negative space with no visible grid rails). `[design-review]`
 - **Do** keep standard interactive card interiors pure dark obsidian and light only their outer `1.5px` perimeter rim on hover; reserve dual-layer (external aura + subtle `8-11%` internal reflection) light for one featured section per view. `[design-review]`
-- **Do** use `--fire-text` (`#ff6060` dark / `#aa0000` light) for readable red text and links and AA-compliant button fills (`>= 4.5:1`); reserve `fire-500` (`#aa0000`) on dark for fills, borders, and glows. `[guard: check-design-md]`
+- **Do** use `--fire-text` (`#dd3333` dark on `surface-void` or large text, neutral `--color-text-primary` for small text on raised dark cards; `#aa0000` light) and AA-compliant solid button fills (`>= 4.5:1`); reserve `fire-500` (`#aa0000`) on dark for solid CTA fills and structural borders. `[guard: check-design-md]`
 - **Do** author every color once as an `--*-rgb` triplet in `:root`, derive `rgb(var(--*-rgb))` tokens, and keep `src/`, `design-system/tokens/`, `DESIGN.md`, and `skills/elemental-design/SKILL.md` in 1:1 parity (`npm run build`). `[guard: check-tokens + check-design-md]`
 - **Don't** mix multiple dominant element halos, competing colored card fills, or mismatched hero + primary CTA elements in the same view. `[design-review]`
 - **Don't** use `Elemental Brush` in core product chrome, mix `.brush` inline inside an `Inter` heading, or apply it to labels, body copy, numbers, or below `1.75rem`. `[guard: check-tokens]`
@@ -364,7 +364,7 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 
 All material utilities in `src/elemental-materials.css` (`design-system/tokens/materials.css`) are opt-in and follow the **Ascending Flame Core** light model:
 
-- **Bottom-Up Rising Thermal Halos:** Ambient page/section glow rises softly and dissolves cleanly to `transparent` inside its container (with vertical mask fading on parallax layers and `[data-halo-bloom]`) so upper negative space stays dark and calm with zero horizontal seams. Display headlines and KPI digits stay razor sharp with zero colored `text-shadow` bloom by default (`Hero` `glowTitle={false}`).
+- **Clean Directional Hero & Backdrop Gradients:** Hero sections (`.hero-*`) and `.bg-halo-*` utilities use tight, top-anchored vertical `linear-gradient` washes over stepped surface tiers (`surface-base` to `surface-void`), fading cleanly before the headline and primary CTA so text and solid buttons stay crisp with zero centered radial mist. Display headlines and KPI digits stay razor sharp with zero colored `text-shadow` bloom by default (`Hero` `glowTitle={false}`).
 - **Dual-Lit Planes:** Elevated and featured surfaces pair an overhead `1px` white top specular highlight (`--edge-highlight`) with a bottom-up `1px` elemental ember rim.
 - **Split Flow Placement (Featured vs. Interactive):**
   - **Featured Section (max 1 per view):** Dual-layer physical light combining a breathing external under-aura, a subtle `7s` traveling `1px` outer perimeter rim, and a whisper-quiet `8-11%` internal bottom-up glass reflection.

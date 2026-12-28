@@ -7,7 +7,6 @@ Top-of-page unit for landing and marketing views; headlines are Inter 800. Do no
   actions={<Button size="lg">Get Presets</Button>} />
 ```
 
-96px vertical padding; swap `element` (fire, water, earth, air, avatar, or success/warning/info) to retheme the halo and optional title glow. Display headlines render crisp and unblurred by default (`glowTitle={false}`); pass `glowTitle` to opt into text glow.
+96px vertical padding; swap `element` (fire, water, earth, air, avatar, or success/warning/info) to retheme the clean directional surface gradient and optional title glow. Display headlines render crisp and unblurred by default (`glowTitle={false}`); pass `glowTitle` to opt into text glow.
 
-Add `parallaxHalo` (with `assets/motion.js` loaded) to split the halo onto its
-own layer so it drifts at 0.35 against the content's 0.08 while scrolling.
+`parallaxHalo` is kept for backwards compatibility and gently drifts the hero content layer (0.08) when `assets/motion.js` is loaded, without rendering a radial halo wash behind the headline or CTA.

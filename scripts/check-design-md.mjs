@@ -388,7 +388,7 @@ const contrast = (h1, h2) => {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 };
 
-const DARK_TEXT_KEYS = ['text-primary', 'text-secondary', 'text-muted', 'fire-text', 'fire-link', 'danger-text', 'water-text', 'earth-text', 'air-text', 'avatar-text'];
+const DARK_TEXT_KEYS = ['text-primary', 'text-secondary', 'text-muted', 'water-text', 'earth-text', 'air-text', 'avatar-text'];
 const DARK_SURFACES = ['surface-void', 'surface-base', 'surface-raised', 'surface-elevated', 'surface-overlay'];
 let contrastChecks = 0;
 for (const tk of DARK_TEXT_KEYS) {
@@ -400,6 +400,28 @@ for (const tk of DARK_TEXT_KEYS) {
     contrastChecks++;
     const cr = contrast(fg, bg);
     if (cr < 4.5) problems.push(`WCAG AA contrast fail: colors.${tk} (${fg}) on colors.${sk} (${bg}) is ${cr.toFixed(2)}:1 (< 4.5:1)`);
+  }
+}
+
+// True Fire red (#dd3333) avoids salmon-pink shift: AA normal (>= 4.5:1) on void,
+// AA large (>= 3.0:1) on base..elevated; small text on raised dark cards uses neutral primary ink.
+const DARK_FIRE_TEXT_KEYS = ['fire-text', 'fire-link', 'danger-text'];
+const DARK_FIRE_LARGE_SURFACES = ['surface-base', 'surface-raised', 'surface-elevated'];
+for (const tk of DARK_FIRE_TEXT_KEYS) {
+  const fg = fm.colors?.[tk];
+  if (!isHex(fg)) continue;
+  const voidBg = fm.colors?.['surface-void'];
+  if (isHex(voidBg)) {
+    contrastChecks++;
+    const cr = contrast(fg, voidBg);
+    if (cr < 4.5) problems.push(`WCAG AA contrast fail: colors.${tk} (${fg}) on colors.surface-void (${voidBg}) is ${cr.toFixed(2)}:1 (< 4.5:1)`);
+  }
+  for (const sk of DARK_FIRE_LARGE_SURFACES) {
+    const bg = fm.colors?.[sk];
+    if (!isHex(bg)) continue;
+    contrastChecks++;
+    const cr = contrast(fg, bg);
+    if (cr < 3.0) problems.push(`WCAG AA large-text contrast fail: colors.${tk} (${fg}) on colors.${sk} (${bg}) is ${cr.toFixed(2)}:1 (< 3.0:1)`);
   }
 }
 

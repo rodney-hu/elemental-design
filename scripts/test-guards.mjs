@@ -129,14 +129,32 @@ try {
     assertFail('check-tokens catches oversized glow blur/alpha and 5-stop gradient', res, 'exceeds ceiling');
   }
 
-  // 7. check-design-md: overlay contrast failure
+  // 7. check-design-md: Fire text void contrast failure & neutral surface-overlay contrast failure
+  {
+    const d = makeFixture('fire-void-contrast');
+    for (const rel of ['DESIGN.md', 'src/elemental-preset.css', 'design-system/tokens/colors.css']) {
+      const p = join(d, rel);
+      writeFileSync(
+        p,
+        readFileSync(p, 'utf8')
+          .replace(/(fire-text|fire-link|danger-text):\s*"#dd3333"/g, '$1: "#aa0000"')
+          .replace(/--fire-text-rgb:\s*221 51 51;/g, '--fire-text-rgb: 170 0 0;')
+      );
+    }
+    assertFail('check-design-md catches fire-text WCAG AA contrast failure on surface-void', runNode(CHECK_DESIGN_MD, { envRoot: d }), 'WCAG AA contrast fail');
+  }
   {
     const d = makeFixture('overlay-contrast');
     for (const rel of ['DESIGN.md', 'src/elemental-preset.css', 'design-system/tokens/colors.css']) {
       const p = join(d, rel);
-      writeFileSync(p, readFileSync(p, 'utf8').replace(/#ff6060/g, '#aa0000').replace(/255 96 96/g, '170 0 0'));
+      writeFileSync(
+        p,
+        readFileSync(p, 'utf8')
+          .replace(/(neutral|text-muted):\s*"#969696"/g, '$1: "#555555"')
+          .replace(/--text-muted-rgb:\s*150 150 150;/g, '--text-muted-rgb: 85 85 85;')
+      );
     }
-    assertFail('check-design-md catches surface-overlay WCAG AA contrast failure', runNode(CHECK_DESIGN_MD, { envRoot: d }), 'WCAG AA contrast fail');
+    assertFail('check-design-md catches text-muted surface-overlay WCAG AA contrast failure', runNode(CHECK_DESIGN_MD, { envRoot: d }), 'surface-overlay');
   }
 
   // 8. check-design-md: collapsed surface separation + missing provenance + SKILL.md drift
