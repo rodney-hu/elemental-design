@@ -34,12 +34,22 @@ const TABLE_ROWS = [
 
 const FILTERS = ['all', 'fire', 'water', 'earth', 'air'];
 
-export default function ComponentsScreen({ scope, onToast, onModal }) {
+export default function ComponentsScreen({ scope, onToast, onNotify, onModal, onInstall }) {
   const [saving, setSaving] = React.useState(false);
   const [filter, setFilter] = React.useState('all');
   const [alerts, setAlerts] = React.useState({ active: true, neutral: true });
+  const [scopeId, setScopeId] = React.useState('core-01');
 
   const scopeLabel = SCOPE_LABELS[scope];
+  const trimmedScopeId = scopeId.trim();
+  const scopeIdError = !trimmedScopeId
+    ? 'Enter a scope identifier.'
+    : trimmedScopeId === 'core-01'
+      ? 'Scope identifier is already assigned.'
+      : !/^[a-zA-Z0-9-]+$/.test(trimmedScopeId)
+        ? 'Use letters, numbers, and hyphens only.'
+        : undefined;
+  const scopeIdHint = scopeIdError ? undefined : 'Identifier available.';
 
   const runSave = () => {
     setSaving(true);
@@ -58,7 +68,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
   ]);
 
   return (
-    <main className="shell-main">
+    <main id="main-content" tabIndex={-1} className="shell-main">
       <header className="page-header">
         <p className="mono-kicker">24 React Primitives</p>
         <h1>Components</h1>
@@ -76,15 +86,15 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
           <div>
             <p className="meta-label" style={{ marginBottom: '0.75rem' }}>Variants &amp; Sizes ({scopeLabel})</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
-              <Button element={scope} size="lg">Large</Button>
-              <Button element={scope}>Medium</Button>
-              <Button element={scope} size="sm">Small</Button>
+              <Button type="button" element={scope} size="lg" onClick={() => onNotify?.('Large Button', `${scopeLabel} button interaction confirmed.`)}>Large</Button>
+              <Button type="button" element={scope} onClick={() => onNotify?.('Medium Button', `${scopeLabel} button interaction confirmed.`)}>Medium</Button>
+              <Button type="button" element={scope} size="sm" onClick={() => onNotify?.('Small Button', `${scopeLabel} button interaction confirmed.`)}>Small</Button>
               <Tooltip text={`Secondary action scoped to ${scopeLabel}`}>
-                <Button variant="outline" element={scope}>Outline</Button>
+                <Button type="button" variant="outline" element={scope} onClick={() => onNotify?.('Outline Button', `${scopeLabel} button interaction confirmed.`)}>Outline</Button>
               </Tooltip>
-              <Button variant="ghost" element={scope}>Ghost</Button>
-              <Button element={scope} loading={saving} onClick={runSave}>{saving ? 'Saving' : 'Save'}</Button>
-              <Button element={scope} disabled>Disabled</Button>
+              <Button type="button" variant="ghost" element={scope} onClick={() => onNotify?.('Ghost Button', `${scopeLabel} button interaction confirmed.`)}>Ghost</Button>
+              <Button type="button" element={scope} loading={saving} onClick={runSave}>{saving ? 'Saving' : 'Save'}</Button>
+              <Button type="button" element={scope} disabled>Disabled</Button>
               <Menu
                 label="Item actions"
                 element={scope}
@@ -129,7 +139,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
             <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
               Soft internal warmth paired with an external under-aura for one focal card per view.
             </p>
-            <Button size="sm" element={scope} fullWidth style={{ marginTop: 'auto' }}>Activate</Button>
+            <Button type="button" size="sm" element={scope} fullWidth onClick={() => onNotify?.('Dual-Layer Aura', 'Featured surface action triggered.')} style={{ marginTop: 'auto' }}>Activate</Button>
           </Card>
 
           <Card element={scope} spotlight lift elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -140,7 +150,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
             <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
               Clean surface interior with a 1.5px perimeter rim tracking the cursor on hover.
             </p>
-            <Button size="sm" variant="outline" element={scope} fullWidth style={{ marginTop: 'auto' }}>Inspect</Button>
+            <Button type="button" size="sm" variant="outline" element={scope} fullWidth onClick={() => onNotify?.('Pointer-Lit Rim', 'Interactive card action triggered.')} style={{ marginTop: 'auto' }}>Inspect</Button>
           </Card>
 
           <Card variant="glass" elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -151,7 +161,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
             <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
               Frosted 16px backdrop blur framed by a crisp 1px top-lit edge border.
             </p>
-            <Button size="sm" variant="outline" element={scope} fullWidth onClick={onModal} style={{ marginTop: 'auto' }}>Open Modal</Button>
+            <Button type="button" size="sm" variant="outline" element={scope} fullWidth onClick={onModal} style={{ marginTop: 'auto' }}>Open Modal</Button>
           </Card>
         </div>
       </section>
@@ -172,8 +182,10 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
               element={scope}
               label="Scope Identifier"
               required
-              defaultValue="core-01"
-              error="Scope identifier is already assigned."
+              value={scopeId}
+              onChange={(e) => setScopeId(e.target.value)}
+              error={scopeIdError}
+              hint={scopeIdHint}
             />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -227,11 +239,12 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
               <span className="meta-label">Showing {filteredRows.length} of {TABLE_ROWS.length} tokens</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <Button size="sm" element={scope} onClick={onToast}>Trigger Toast</Button>
-                <Button size="sm" variant="outline" element={scope} onClick={onModal}>Open Modal</Button>
+                <Button type="button" size="sm" element={scope} onClick={onToast}>Trigger Toast</Button>
+                <Button type="button" size="sm" variant="outline" element={scope} onClick={onModal}>Open Modal</Button>
               </div>
             </div>
-            <div className="table-scroll">
+            <span className="scroll-hint">Swipe sideways to view full table</span>
+            <div className="table-scroll" tabIndex={0}>
               <DataTable
                 caption="Design token registry"
                 columns={['Token', 'Scope', 'State', 'Updated']}
@@ -264,7 +277,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
           )}
           {(!alerts.active || !alerts.neutral) && (
             <div>
-              <Button size="sm" variant="ghost" element={scope} onClick={() => setAlerts({ active: true, neutral: true })}>
+              <Button type="button" size="sm" variant="ghost" element={scope} onClick={() => setAlerts({ active: true, neutral: true })}>
                 Restore Alerts
               </Button>
             </div>
@@ -287,7 +300,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
             period="/open"
             description="CSS tokens and Tailwind v4 preset for solo builds."
             features={['Single-source RGB tokens', 'Dark and Light ladders', 'MIT licensed']}
-            action={<Button variant="outline" element={scope} fullWidth style={{ marginTop: 'auto' }}>Use Tokens</Button>}
+            action={<Button type="button" variant="outline" element={scope} fullWidth onClick={onInstall} style={{ marginTop: 'auto' }}>Use Tokens</Button>}
           />
           <PricingCard
             element={scope}
@@ -298,7 +311,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
             period="/team"
             description="Full 24-component library with motion runtime and guards."
             features={['All 24 React primitives', 'Five-state motion runtime', 'Token and a11y checks']}
-            action={<Button element={scope} fullWidth style={{ marginTop: 'auto' }}>Get System</Button>}
+            action={<Button type="button" element={scope} fullWidth onClick={onModal} style={{ marginTop: 'auto' }}>Get System</Button>}
           />
           <PricingCard
             element={scope}
@@ -307,7 +320,7 @@ export default function ComponentsScreen({ scope, onToast, onModal }) {
             period="/org"
             description="Custom scope tuning and multi-brand architecture review."
             features={['Multi-app token sync', 'CI guard configuration', 'Accessibility review']}
-            action={<Button variant="outline" element={scope} fullWidth style={{ marginTop: 'auto' }}>Request Spec</Button>}
+            action={<Button type="button" variant="outline" element={scope} fullWidth onClick={() => onNotify?.('Enterprise Spec', 'Architecture review inquiry recorded in preview.')} style={{ marginTop: 'auto' }}>Request Spec</Button>}
           />
         </div>
 

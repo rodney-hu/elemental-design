@@ -61,11 +61,16 @@ export default function App() {
 
   const activeScopeLabel = SCOPES.find((s) => s.id === scope)?.label || 'Fire';
 
-  const triggerToast = () => push({
-    element: scope,
-    title: `${activeScopeLabel} Scope Updated`,
-    message: 'Token state synced across active surfaces and controls.',
+  const notify = (title, message, elementOverride) => push({
+    element: elementOverride || scope,
+    title,
+    message,
   });
+
+  const triggerToast = () => notify(
+    `${activeScopeLabel} Scope Updated`,
+    'Token state synced across active surfaces and controls.',
+  );
 
   const scrollToInstall = () => {
     const scroll = () => {
@@ -109,13 +114,14 @@ export default function App() {
       return <FoundationsScreen scope={scope} onScopeChange={setScope} light={light} />;
     }
     if (pathname === '/components') {
-      return <ComponentsScreen scope={scope} onToast={triggerToast} onModal={() => setModal(true)} />;
+      return <ComponentsScreen scope={scope} onToast={triggerToast} onNotify={notify} onModal={() => setModal(true)} onInstall={scrollToInstall} />;
     }
-    return <OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} />;
+    return <OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} onNotify={notify} />;
   };
 
   return (
     <div className={`app-shell element-${scope}`}>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar
         scrolled={scrolled}
         onClick={(e) => { if (e.target.closest('.nav-brand')) onNavClick('/')(e); }}
@@ -156,9 +162,9 @@ export default function App() {
 
       <div data-page key={pathname}>
         <Routes>
-          <Route path="/" element={<OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} />} />
+          <Route path="/" element={<OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} onNotify={notify} />} />
           <Route path="/foundations" element={<FoundationsScreen scope={scope} onScopeChange={setScope} light={light} />} />
-          <Route path="/components" element={<ComponentsScreen scope={scope} onToast={triggerToast} onModal={() => setModal(true)} />} />
+          <Route path="/components" element={<ComponentsScreen scope={scope} onToast={triggerToast} onNotify={notify} onModal={() => setModal(true)} onInstall={scrollToInstall} />} />
           <Route path="*" element={renderScreen()} />
         </Routes>
       </div>

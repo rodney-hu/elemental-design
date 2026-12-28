@@ -49,7 +49,7 @@ const INSTALL_SNIPPET = `npm install github:rodney-hu/elemental-design#v2.0.0
 @import "elemental-design";
 import { Button, Card, Badge } from "elemental-design/components";`;
 
-function ThemePreviewCard({ mode, title, caption, scope }) {
+function ThemePreviewCard({ mode, title, caption, scope, onNotify }) {
   const isDark = mode === 'dark';
   return (
     <div className={`theme-preview-shell ${isDark ? 'theme-preview-dark' : 'theme-preview-light light'} element-${scope}`}>
@@ -70,20 +70,30 @@ function ThemePreviewCard({ mode, title, caption, scope }) {
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8125rem', color: 'var(--color-text-primary)', fontVariantNumeric: 'tabular-nums' }}>
             99.94% uptime
           </span>
-          <Button size="sm" element={scope} type="button">Deploy</Button>
+          <Button
+            size="sm"
+            element={scope}
+            type="button"
+            onClick={() => onNotify?.(
+              `${isDark ? 'Dark Obsidian' : 'Warm Alabaster'} Preview`,
+              `Sample deploy triggered under ${SCOPE_LABELS[scope]} scope.`,
+            )}
+          >
+            Deploy
+          </Button>
         </div>
       </div>
     </div>
   );
 }
 
-export default function OverviewScreen({ scope, onNavigate, onInstall }) {
+export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify }) {
   const [energyState, setEnergyState] = React.useState('idle');
   const currentState = ENERGY_STATES.find((s) => s.id === energyState) || ENERGY_STATES[0];
   const scopeLabel = SCOPE_LABELS[scope];
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <div className="overview-hero-wrap">
         <div className="overview-hero-aura" aria-hidden="true" />
         <div className="overview-hero-aura-secondary" aria-hidden="true" />
@@ -171,8 +181,29 @@ export default function OverviewScreen({ scope, onNavigate, onInstall }) {
                   </p>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: 'auto' }}>
-                  <Button size="sm" element={scope} type="button">Activate</Button>
-                  <Button size="sm" variant="outline" element={scope} type="button">Inspect</Button>
+                  <Button
+                    size="sm"
+                    element={scope}
+                    type="button"
+                    onClick={() => {
+                      setEnergyState('active');
+                      onNotify?.('Active State Engaged', 'Diagonal light sweep and accelerated rim orbit running.');
+                    }}
+                  >
+                    Activate
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    element={scope}
+                    type="button"
+                    onClick={() => {
+                      setEnergyState('focus');
+                      onNotify?.('Focus State Engaged', 'Border catch and elevated rim light active.');
+                    }}
+                  >
+                    Inspect
+                  </Button>
                 </div>
               </Card>
 
@@ -214,12 +245,14 @@ export default function OverviewScreen({ scope, onNavigate, onInstall }) {
               title="Dark Obsidian · #030304"
               caption="Deep specular surfaces with quiet rim light and controlled atmospheric halos."
               scope={scope}
+              onNotify={onNotify}
             />
             <ThemePreviewCard
               mode="light"
               title="Warm Alabaster · #f6f5f2"
               caption="Editorial daylight hierarchy with crisp white cards, hairline borders, and soft tinted washes."
               scope={scope}
+              onNotify={onNotify}
             />
           </div>
         </section>

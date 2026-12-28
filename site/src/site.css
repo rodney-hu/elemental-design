@@ -1,8 +1,39 @@
 /* Layout and specimen styles for the Elemental Design v2.0.0 site.
    All design tokens and reusable components live in src/ (single source). */
 
+html {
+  scroll-padding-top: 5.5rem;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 120;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-overlay);
+  color: var(--color-text-primary);
+  border: 1px solid var(--element-primary, var(--color-fire-500));
+  box-shadow: var(--elevation-3);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-enter);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 ::selection {
@@ -596,7 +627,7 @@ body {
 
 .swatch-hex {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
   text-align: center;
   margin-top: 6px;
@@ -689,6 +720,14 @@ body {
   overflow-x: auto;
 }
 
+.scroll-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
 /* ---- Components: Sidebar + DataTable ---- */
 .data-split {
   display: grid;
@@ -752,7 +791,32 @@ body {
   }
 }
 
+@media (max-width: 899.98px) {
+  .navbar-panel[data-open] .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .navbar-panel[data-open] .scope-pill {
+    gap: 6px;
+    padding: 4px;
+    flex-wrap: wrap;
+  }
+  .navbar-panel[data-open] .scope-btn {
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+  }
+  .navbar-panel[data-open] .btn-sm,
+  .state-switcher .btn-sm,
+  .sidebar-btn {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 640px) {
+  .scroll-hint {
+    display: block;
+  }
   .shell-main {
     padding: var(--space-12) var(--space-4) var(--space-16);
     gap: var(--space-12);

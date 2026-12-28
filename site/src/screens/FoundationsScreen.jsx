@@ -90,7 +90,7 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
   };
 
   return (
-    <main className="shell-main">
+    <main id="main-content" tabIndex={-1} className="shell-main">
       <header className="page-header">
         <p className="mono-kicker">Token Architecture</p>
         <h1>Foundations</h1>
@@ -286,13 +286,14 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
               3. Supporting copy follows at one 1.5x stagger beat (beat 2).
             </p>
             <div data-choreo-role="action">
-              <Button type="button" size="sm" element={scope}>4. Primary action lands last</Button>
+              <Button type="button" size="sm" element={scope} onClick={replayChoreo}>4. Primary action lands last</Button>
             </div>
           </div>
         </Card>
 
         <Card data-reveal>
-          <div className="table-scroll">
+          <span className="scroll-hint">Swipe sideways to view full table</span>
+          <div className="table-scroll" tabIndex={0}>
             <table className="token-table">
               <thead>
                 <tr>

@@ -71,7 +71,7 @@ input:checked + .toggle-slider:before{transform:translateX(1.2rem);background-co
 .navbar-links{display:flex;align-items:center;gap:var(--space-6)}
 .navbar-actions{display:flex;align-items:center;gap:var(--space-3)}
 .navbar-panel{display:contents}
-.navbar-toggle{display:none;flex-direction:column;justify-content:center;gap:var(--space-1);width:2.5rem;height:2.5rem;padding:0 var(--space-2-5);margin-left:auto;background:none;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);color:var(--color-text-primary);cursor:pointer}
+.navbar-toggle{display:none;flex-direction:column;justify-content:center;gap:var(--space-1);width:2.75rem;height:2.75rem;padding:0 var(--space-2-5);margin-left:auto;background:none;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);color:var(--color-text-primary);cursor:pointer}
 .navbar-toggle-bar{display:block;height:2px;border-radius:1px;background:currentColor;transition:transform var(--duration-base) var(--ease-enter),opacity var(--duration-fast) var(--ease-enter)}
 .navbar-toggle[aria-expanded="true"] .navbar-toggle-bar:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .navbar-toggle[aria-expanded="true"] .navbar-toggle-bar:nth-child(2){opacity:0}
