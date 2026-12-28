@@ -95,16 +95,16 @@
 .gradient-air{background:linear-gradient(135deg,var(--color-air-500) 0%,var(--color-air-400) 50%,var(--color-air-800) 100%)}
 .gradient-avatar{background:linear-gradient(135deg,var(--color-fire-500) 0%,var(--color-water-500) 33%,var(--color-earth-500) 66%,var(--color-air-500) 100%)}
 
-.bg-halo-fire{background:linear-gradient(180deg,rgb(var(--fire-500-rgb) / 0.14) 0%,rgb(var(--fire-500-rgb) / 0.03) 20%,transparent 45%)}
-.bg-halo-water{background:linear-gradient(180deg,rgb(var(--water-500-rgb) / 0.14) 0%,rgb(var(--water-500-rgb) / 0.03) 20%,transparent 45%)}
-.bg-halo-earth{background:linear-gradient(180deg,rgb(var(--earth-500-rgb) / 0.14) 0%,rgb(var(--earth-500-rgb) / 0.03) 20%,transparent 45%)}
-.bg-halo-air{background:linear-gradient(180deg,rgb(var(--air-500-rgb) / 0.14) 0%,rgb(var(--air-500-rgb) / 0.03) 20%,transparent 45%)}
-.bg-halo-avatar,.bg-halo-aether{background:linear-gradient(180deg,rgb(var(--avatar-glow-rgb) / 0.14) 0%,rgb(var(--avatar-glow-rgb) / 0.03) 20%,transparent 45%)}
-.light .bg-halo-fire{background:linear-gradient(180deg,rgb(var(--fire-500-rgb) / 0.06) 0%,rgb(var(--fire-500-rgb) / 0.015) 20%,transparent 42%)}
-.light .bg-halo-water{background:linear-gradient(180deg,rgb(var(--water-500-rgb) / 0.06) 0%,rgb(var(--water-500-rgb) / 0.015) 20%,transparent 42%)}
-.light .bg-halo-earth{background:linear-gradient(180deg,rgb(var(--earth-500-rgb) / 0.06) 0%,rgb(var(--earth-500-rgb) / 0.015) 20%,transparent 42%)}
-.light .bg-halo-air{background:linear-gradient(180deg,rgb(var(--air-500-rgb) / 0.06) 0%,rgb(var(--air-500-rgb) / 0.015) 20%,transparent 42%)}
-.light .bg-halo-avatar,.light .bg-halo-aether{background:linear-gradient(180deg,rgb(var(--water-500-rgb) / 0.06) 0%,rgb(var(--water-500-rgb) / 0.015) 20%,transparent 42%)}
+.bg-halo-fire{background:linear-gradient(180deg,rgb(var(--fire-500-rgb) / 0.28) 0%,rgb(var(--fire-500-rgb) / 0.11) 20%,transparent 48%)}
+.bg-halo-water{background:linear-gradient(180deg,rgb(var(--water-500-rgb) / 0.28) 0%,rgb(var(--water-500-rgb) / 0.11) 20%,transparent 48%)}
+.bg-halo-earth{background:linear-gradient(180deg,rgb(var(--earth-500-rgb) / 0.28) 0%,rgb(var(--earth-500-rgb) / 0.11) 20%,transparent 48%)}
+.bg-halo-air{background:linear-gradient(180deg,rgb(var(--air-500-rgb) / 0.28) 0%,rgb(var(--air-500-rgb) / 0.11) 20%,transparent 48%)}
+.bg-halo-avatar,.bg-halo-aether{background:linear-gradient(180deg,rgb(var(--avatar-glow-rgb) / 0.2) 0%,rgb(var(--avatar-glow-rgb) / 0.08) 20%,transparent 48%)}
+.light .bg-halo-fire{background:linear-gradient(180deg,rgb(var(--fire-500-rgb) / 0.13) 0%,rgb(var(--fire-500-rgb) / 0.045) 20%,transparent 46%)}
+.light .bg-halo-water{background:linear-gradient(180deg,rgb(var(--water-500-rgb) / 0.13) 0%,rgb(var(--water-500-rgb) / 0.045) 20%,transparent 46%)}
+.light .bg-halo-earth{background:linear-gradient(180deg,rgb(var(--earth-500-rgb) / 0.13) 0%,rgb(var(--earth-500-rgb) / 0.045) 20%,transparent 46%)}
+.light .bg-halo-air{background:linear-gradient(180deg,rgb(var(--air-500-rgb) / 0.13) 0%,rgb(var(--air-500-rgb) / 0.045) 20%,transparent 46%)}
+.light .bg-halo-avatar,.light .bg-halo-aether{background:linear-gradient(180deg,rgb(var(--water-500-rgb) / 0.13) 0%,rgb(var(--water-500-rgb) / 0.045) 20%,transparent 46%)}
 
 .element-fire{--glow-rgb:var(--fire-glow-rgb);--glow-ambient-rgb:var(--fire-500-rgb);--element-rgb:var(--fire-500-rgb);--element-primary:var(--color-fire-500);--element-hover:var(--color-fire-600);--element-active:var(--color-fire-700);--element-glow:rgb(var(--fire-500-rgb) / 0.4);--element-bg:rgb(var(--fire-500-rgb) / 0.08);--element-border:rgb(var(--fire-500-rgb) / 0.3);--element-text:var(--fire-text)}
 .element-water{--edge-light-rgb:var(--water-500-rgb);--glow-rgb:var(--water-glow-rgb);--glow-ambient-rgb:var(--water-500-rgb);--element-rgb:var(--water-500-rgb);--element-primary:var(--color-water-500);--element-hover:var(--color-water-600);--element-active:var(--color-water-700);--element-glow:rgb(var(--water-glow-rgb) / 0.4);--element-bg:rgb(var(--water-500-rgb) / 0.08);--element-border:rgb(var(--water-500-rgb) / 0.3);--element-text:var(--water-text)}

@@ -123,6 +123,7 @@ export default function App() {
     <div className={`app-shell element-${scope}`}>
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar
+        className={pathname === '/' ? 'navbar-blend' : undefined}
         scrolled={scrolled}
         onClick={(e) => { if (e.target.closest('.nav-brand')) onNavClick('/')(e); }}
         brand={<span style={{ letterSpacing: 'var(--tracking-brand)', fontWeight: 800 }}>ELEMENTAL</span>}

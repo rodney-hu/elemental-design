@@ -2,6 +2,14 @@
 
 Newest-first record of design system decisions. Superseded entries stay in place with their reasoning so future audits do not re-introduce old trade-offs.
 
+## 2026-12-28 — Blended Hero Navbar (`.navbar-blend`) & Stronger Directional Gradient
+- **Decision:** Combine Variation 2 (seamless blended desktop navbar at scroll `0`) with Variation 1's stronger top-edge elemental gradient:
+  1. **Stronger top-edge gradient:** Raise `.hero-*` and `.bg-halo-*` directional washes to `0.28` -> `0.11` -> `transparent 48%` on dark (`0.2` / `0.08` for Aether) and `0.13` -> `0.045` -> `transparent 46%` on `.light`, over stepped `surface-base -> surface-void`.
+  2. **Seamless desktop header (`.navbar-blend`):** Add `.navbar.navbar-blend:not(.elevation-2)` at `@media (min-width: 900px)` in `src/elemental-components.css` and `design-system/tokens/components.css` so the navbar drops its fill, blur, and bottom hairline at scroll `0`, letting the hero gradient start at `y = 0` and smoothly restoring frosted glass on scroll. Wire `className={pathname === '/' ? 'navbar-blend' : undefined}` in `site/src/App.jsx` with matching `-4.625rem` desktop overlap on `.overview-hero-wrap`.
+- **Why:** Eliminates the hairline seam between the navbar and hero while giving the active element stronger top presence that still dissolves completely before the headline and primary CTA.
+- **Supersedes:** Earlier `0.14` / `0.06` top-edge gradient alpha stops from `410a32f` and fixed opaque navbar seam on `/`.
+- **Enforced by:** `scripts/check-tokens.mjs`, `scripts/check-design-md.mjs`, `npm run test:guards`, and `npm run check:a11y`.
+
 ## 2026-12-28 — Clean Directional Hero Gradient, 2px Card Top Borders & True Fire Red Text (`#dd3333`)
 - **Decision:** Apply visual findings from the latest hero tests across both Dark (Luminous Obsidian) and Light (Warm Alabaster) modes:
   1. **Clean directional hero & backdrop gradients:** Replace the centered foggy `radial-gradient` wash on `.hero-*` (`src/elemental-components.css` / `design-system/tokens/components.css`) and `.bg-halo-*` (`src/elemental-utilities.css` / `design-system/tokens/materials.css`), delete `.hero-halo-layer` (keeping `parallaxHalo` in `Hero.jsx` for backwards compatibility), and remove the dual radial `.overview-hero-aura*` overlays in `site/src/`. Use crisp top-edge vertical `linear-gradient` washes over stepped `surface-base -> surface-void` layers so the area behind headlines and CTAs stays clear.

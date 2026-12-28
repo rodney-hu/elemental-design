@@ -97,7 +97,7 @@ When generating design-system guidance, use this structure:
 When composing any screen or section in Elemental Design:
 - **Single Dominant Element per View:** Default to **Fire** (`:root`). Switch an entire view or full-bleed section via `.element-water`, `.element-earth`, `.element-air`, or `.element-aether` (`avatar` alias supported).
 - **90% Obsidian & Neutral Ink:** Deep void canvas, floating open-space planes (`6px` controls, `10px` cards, `12px` modals), crisp `1px` top specular highlights, and neutral typography. Resting cards never take colored fills.
-- **8% Dominant Element:** Clean top-edge directional hero gradient, solid primary CTA, crisp `2px` card top borders (`--color-fire-400` dark / `--color-fire-500` light), active kicker pill, and the single featured section's dual-layer light.
+- **8% Dominant Element:** Stronger top-edge directional hero gradient (`0.28` dark / `0.13` light, fading by `46%–48%`, paired with `.navbar-blend` on desktop hero views at scroll `0`), solid primary CTA, crisp `2px` card top borders (`--color-fire-400` dark / `--color-fire-500` light), active kicker pill, and the single featured section's dual-layer light.
 - **2% Neutral-Backed Micro-Dots:** Cross-element status badges (`Earth` success, `Water` info, `Air` warning, `Fire` danger) must sit on neutral dark obsidian pills with a `6px` glowing semantic dot, and inline alerts must sit on neutral obsidian with a `2px` left semantic edge.
 
 ## Extension: Motion Behavior & Flow Placement

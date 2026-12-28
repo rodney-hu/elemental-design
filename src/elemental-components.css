@@ -444,6 +444,19 @@
     position: sticky;
     top: 0;
     z-index: 50;
+    transition: background-color var(--duration-base) var(--ease-enter), border-color var(--duration-base) var(--ease-enter);
+  }
+
+  /* Desktop hero views can add .navbar-blend so the top bar merges seamlessly
+     into the directional hero gradient at scroll 0 and restores frosted glass on scroll. */
+  @media (min-width: 900px) {
+    .navbar.navbar-blend:not(.elevation-2) {
+      background: transparent;
+      border-bottom-color: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+    }
   }
 
   .navbar-links {
@@ -1201,64 +1214,64 @@
 
   .hero-fire {
     background:
-      linear-gradient(180deg, rgb(var(--fire-500-rgb) / 0.14) 0%, rgb(var(--fire-500-rgb) / 0.03) 14%, transparent 32%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 55%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--fire-500-rgb) / 0.28) 0%, rgb(var(--fire-500-rgb) / 0.11) 20%, transparent 48%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .hero-water {
     background:
-      linear-gradient(180deg, rgb(var(--water-500-rgb) / 0.14) 0%, rgb(var(--water-500-rgb) / 0.03) 14%, transparent 32%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 55%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--water-500-rgb) / 0.28) 0%, rgb(var(--water-500-rgb) / 0.11) 20%, transparent 48%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .hero-earth {
     background:
-      linear-gradient(180deg, rgb(var(--earth-500-rgb) / 0.14) 0%, rgb(var(--earth-500-rgb) / 0.03) 14%, transparent 32%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 55%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--earth-500-rgb) / 0.28) 0%, rgb(var(--earth-500-rgb) / 0.11) 20%, transparent 48%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .hero-air {
     background:
-      linear-gradient(180deg, rgb(var(--air-500-rgb) / 0.14) 0%, rgb(var(--air-500-rgb) / 0.03) 14%, transparent 32%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 55%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--air-500-rgb) / 0.28) 0%, rgb(var(--air-500-rgb) / 0.11) 20%, transparent 48%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .hero-avatar,
   .hero-aether {
     background:
-      linear-gradient(180deg, rgb(var(--avatar-glow-rgb) / 0.1) 0%, rgb(var(--avatar-glow-rgb) / 0.025) 14%, transparent 32%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 55%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--avatar-glow-rgb) / 0.2) 0%, rgb(var(--avatar-glow-rgb) / 0.08) 20%, transparent 48%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .light .hero-fire {
     background:
-      linear-gradient(180deg, rgb(var(--fire-500-rgb) / 0.06) 0%, rgb(var(--fire-500-rgb) / 0.015) 14%, transparent 30%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 60%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--fire-500-rgb) / 0.13) 0%, rgb(var(--fire-500-rgb) / 0.045) 20%, transparent 46%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .light .hero-water {
     background:
-      linear-gradient(180deg, rgb(var(--water-500-rgb) / 0.06) 0%, rgb(var(--water-500-rgb) / 0.015) 14%, transparent 30%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 60%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--water-500-rgb) / 0.13) 0%, rgb(var(--water-500-rgb) / 0.045) 20%, transparent 46%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .light .hero-earth {
     background:
-      linear-gradient(180deg, rgb(var(--earth-500-rgb) / 0.06) 0%, rgb(var(--earth-500-rgb) / 0.015) 14%, transparent 30%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 60%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--earth-500-rgb) / 0.13) 0%, rgb(var(--earth-500-rgb) / 0.045) 20%, transparent 46%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .light .hero-air {
     background:
-      linear-gradient(180deg, rgb(var(--air-500-rgb) / 0.06) 0%, rgb(var(--air-500-rgb) / 0.015) 14%, transparent 30%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 60%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--air-500-rgb) / 0.13) 0%, rgb(var(--air-500-rgb) / 0.045) 20%, transparent 46%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .light .hero-avatar,
   .light .hero-aether {
     background:
-      linear-gradient(180deg, rgb(var(--water-500-rgb) / 0.06) 0%, rgb(var(--water-500-rgb) / 0.015) 14%, transparent 30%),
-      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 60%, var(--color-surface-void) 100%);
+      linear-gradient(180deg, rgb(var(--water-500-rgb) / 0.13) 0%, rgb(var(--water-500-rgb) / 0.045) 20%, transparent 46%),
+      linear-gradient(180deg, var(--color-surface-base) 0%, var(--color-surface-void) 62%, var(--color-surface-void) 100%);
   }
 
   .hero-title {

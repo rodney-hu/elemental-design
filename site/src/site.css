@@ -226,6 +226,15 @@ main:focus {
   border: 0;
 }
 
+@media (min-width: 900px) {
+  .overview-hero-wrap {
+    margin-top: -4.625rem;
+  }
+  .overview-hero {
+    padding-top: calc(var(--space-24) + 4.625rem);
+  }
+}
+
 .overview-hero .hero-content-layer {
   max-width: 56rem;
 }
