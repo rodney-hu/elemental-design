@@ -35,9 +35,9 @@
   --color-text-muted: rgb(var(--text-muted-rgb)); /* captions & placeholders on alabaster */
   --color-text-disabled: rgb(var(--text-disabled-rgb)); /* disabled text on alabaster */
 
-  --border-subtle-rgb: 218 215 210; /* light hairline divider channel */
-  --border-default-rgb: 199 195 189; /* light input & container border channel */
-  --border-strong-rgb: 156 151 145; /* light prominent border channel */
+  --border-subtle-rgb: 232 230 226; /* light hairline divider channel (~8% charcoal) */
+  --border-default-rgb: 214 211 206; /* light input & container border channel */
+  --border-strong-rgb: 168 164 158; /* light prominent border channel */
   --color-border-subtle: rgb(var(--border-subtle-rgb)); /* subtle alabaster divider */
   --color-border-default: rgb(var(--border-default-rgb)); /* default alabaster border */
   --color-border-strong: rgb(var(--border-strong-rgb)); /* prominent alabaster border */
@@ -55,18 +55,18 @@
   --avatar-text: var(--color-water-700); /* accessible cyan-substitute on alabaster */
   --aether-text: var(--avatar-text); /* canonical Aether text on alabaster */
 
-  --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent alabaster navbar */
-  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.72); /* translucent light glass card */
+  --surface-nav: rgb(var(--surface-base-rgb) / 0.88); /* translucent alabaster navbar */
+  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.78); /* translucent light glass card */
   --surface-glass-border: rgb(var(--text-primary-rgb) / 0.08); /* dark hairline on light glass */
   --surface-scrim: rgb(var(--light-scrim-rgb) / 0.56); /* cool slate modal backdrop */
 
-  /* Soft luminous halos stay clean on crisp warm alabaster. */
-  --glow-strength: 0.75; /* reduced glow multiplier on alabaster */
-  --shadow-fire: 0 0 22px rgb(var(--fire-500-rgb) / 0.16), 0 8px 36px rgb(var(--fire-glow-rgb) / 0.12); /* light-mode fire halo */
-  --shadow-water: 0 0 22px rgb(var(--water-500-rgb) / 0.16), 0 8px 36px rgb(var(--water-glow-rgb) / 0.12); /* light-mode water halo */
-  --shadow-earth: 0 0 22px rgb(var(--earth-500-rgb) / 0.16), 0 8px 36px rgb(var(--earth-glow-rgb) / 0.12); /* light-mode earth halo */
-  --shadow-air: 0 0 22px rgb(var(--air-500-rgb) / 0.18), 0 8px 36px rgb(var(--air-glow-rgb) / 0.14); /* light-mode air halo */
-  --shadow-avatar: 0 0 22px rgb(var(--water-500-rgb) / 0.16), 0 8px 36px rgb(var(--water-glow-rgb) / 0.12); /* light-mode avatar halo */
+  /* Airy soft-tinted washes stay clean on warm alabaster. */
+  --glow-strength: 0.55; /* reduced glow multiplier on alabaster */
+  --shadow-fire: 0 2px 18px rgb(var(--fire-500-rgb) / 0.09), 0 10px 36px rgb(var(--fire-glow-rgb) / 0.06); /* light-mode fire wash */
+  --shadow-water: 0 2px 18px rgb(var(--water-500-rgb) / 0.09), 0 10px 36px rgb(var(--water-glow-rgb) / 0.06); /* light-mode water wash */
+  --shadow-earth: 0 2px 18px rgb(var(--earth-500-rgb) / 0.09), 0 10px 36px rgb(var(--earth-glow-rgb) / 0.06); /* light-mode earth wash */
+  --shadow-air: 0 2px 18px rgb(var(--air-500-rgb) / 0.11), 0 10px 36px rgb(var(--air-glow-rgb) / 0.07); /* light-mode air wash */
+  --shadow-avatar: 0 2px 18px rgb(var(--water-500-rgb) / 0.09), 0 10px 36px rgb(var(--water-glow-rgb) / 0.06); /* light-mode avatar wash */
 }
 
 /* Base element styles sit in the base layer so component classes

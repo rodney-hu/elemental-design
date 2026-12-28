@@ -15,7 +15,7 @@
    and .btn-* set the `background` shorthand, which resets background-size,
    and the drift classes below must win over them.
 
-   prefers-reduced-motion is honoured: see the block at the end of this file. */
+   All ambient and interactive animations run continuously. */
 
 :root {
   /* DURATION SCALE — pick by distance/size travelled, not by taste. */
@@ -455,6 +455,12 @@ button.popover-item {
   view-transition-name: site-nav;
 }
 
+@media (max-width: 899.98px) {
+  .navbar {
+    view-transition-name: none;
+  }
+}
+
 .nav-link-active {
   view-transition-name: nav-indicator;
 }
@@ -507,14 +513,19 @@ html:not(.vt-supported) [data-page] {
 [data-halo-bloom]::before {
   content: "";
   position: absolute;
-  inset: auto -10% -18% -10%;
-  height: 115%;
+  inset: -6% -8% -6% -8%;
   z-index: -1;
   pointer-events: none;
   opacity: var(--bloom);
-  transform: scale(calc(0.88 + var(--bloom) * 0.12));
+  transform: scale(calc(0.9 + var(--bloom) * 0.1));
   transition: opacity 120ms linear, transform 240ms var(--motion-ease);
-  background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--bloom-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--bloom))) 0%, transparent 72%);
+  background: radial-gradient(ellipse 68% 46% at 50% 62%, rgb(var(--bloom-rgb, var(--fire-glow-rgb)) / calc(0.2 * var(--bloom))) 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 76%, transparent 100%);
+}
+
+.light [data-halo-bloom]::before {
+  background: radial-gradient(ellipse 68% 46% at 50% 62%, rgb(var(--bloom-rgb, var(--fire-glow-rgb)) / calc(0.08 * var(--bloom))) 0%, transparent 66%);
 }
 
 [data-halo-bloom="water"] {
@@ -606,29 +617,89 @@ html:not(.vt-supported) [data-page] {
 
 [data-energy-state="idle"] {
   --energy-cycle: var(--duration-energy-idle);
+  border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.34);
+  box-shadow: var(--elevation-1), inset 0 0 24px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--glow-strength, 1))), 0 10px 32px rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.14 * var(--glow-strength, 1)));
+  background-image: linear-gradient(125deg, transparent 15%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.08) 48%, transparent 80%);
+  background-size: 240% 240%;
+  animation: energy-sweep var(--duration-energy-idle) var(--ease-standard) infinite;
 }
 
 [data-energy-state="focus"] {
   --energy-cycle: var(--duration-energy-focus);
-  border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.55);
+  border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.72);
+  box-shadow: var(--elevation-2), inset 0 0 34px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.28 * var(--glow-strength, 1))), 0 0 0 1px rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.35), 0 12px 38px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--glow-strength, 1)));
+  background-image: linear-gradient(120deg, transparent 16%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.13) 48%, transparent 78%);
+  background-size: 230% 230%;
+  animation: energy-sweep var(--duration-energy-focus) var(--ease-standard) infinite;
 }
 
 [data-energy-state="active"] {
   --energy-cycle: var(--duration-energy-active);
-  border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.7);
-  background-image: linear-gradient(115deg, transparent 22%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.1) 48%, transparent 74%);
+  border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.9);
+  box-shadow: var(--elevation-2), inset 0 0 42px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.36 * var(--glow-strength, 1))), 0 0 34px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.3 * var(--glow-strength, 1)));
+  background-image: linear-gradient(115deg, transparent 14%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.2) 45%, rgb(var(--white-rgb) / 0.09) 52%, transparent 78%);
   background-size: 220% 220%;
   animation: energy-sweep var(--duration-energy-sweep) var(--ease-standard) infinite;
 }
 
 [data-energy-state="complete"] {
   --energy-cycle: var(--duration-energy-complete);
-  border-color: rgb(var(--earth-500-rgb) / 0.6);
+  border-color: rgb(var(--earth-500-rgb) / 0.78);
+  box-shadow: var(--elevation-2), inset 0 0 30px rgb(var(--earth-glow-rgb) / calc(0.26 * var(--glow-strength, 1))), 0 0 28px rgb(var(--earth-glow-rgb) / calc(0.24 * var(--glow-strength, 1)));
+  background-image: radial-gradient(ellipse 70% 48% at 50% 96%, rgb(var(--earth-glow-rgb) / 0.16) 0%, transparent 68%);
 }
 
 [data-energy-state="error"] {
-  border-color: var(--danger-text);
-  box-shadow: inset 2px 0 0 var(--danger-text);
+  border-color: var(--color-border-default);
+  border-left-width: 2px;
+  border-left-color: var(--color-fire-glow);
+  box-shadow: var(--elevation-1), inset 2px 0 0 var(--color-fire-glow);
+  background-color: var(--color-surface-base);
+  background-image: none;
+  animation: none;
+}
+
+.light [data-energy-state="error"] {
+  border-left-color: var(--color-fire-500);
+  box-shadow: var(--elevation-1), inset 2px 0 0 var(--color-fire-500);
+}
+
+.light [data-energy-state="idle"] {
+  border-color: rgb(var(--text-primary-rgb) / 0.08);
+  background-image: linear-gradient(125deg, transparent 18%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.04) 48%, transparent 78%);
+}
+
+.light [data-energy-state="focus"] {
+  background-image: linear-gradient(120deg, transparent 18%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.06) 48%, transparent 78%);
+}
+
+.light [data-energy-state="active"] {
+  background-image: linear-gradient(115deg, transparent 18%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.1) 46%, rgb(var(--white-rgb) / 0.35) 52%, transparent 76%);
+}
+
+.light [data-energy-state="complete"] {
+  background-image: radial-gradient(ellipse 70% 48% at 50% 96%, rgb(var(--earth-glow-rgb) / 0.08) 0%, transparent 68%);
+}
+
+@keyframes aura-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes inner-rim-breathe {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes energy-sweep {
@@ -666,37 +737,4 @@ html:not(.vt-supported) [data-page] {
 .ui-motion:active {
   transform: translateY(var(--ui-press)) scale(var(--ui-press-scale));
   transition-duration: calc(var(--ui-duration) * 0.5);
-}
-
-/* Reduced motion: people who ask their device for less motion get the
-   finished state at once. Content is never hidden waiting for a reveal,
-   nothing moves with scroll or pointer, and idle loops stop.
-   motion.js also skips tilt, parallax, the edge-light orbit and bursts. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .motion-ready [data-reveal],
-  .motion-ready [data-stagger] > *,
-  .motion-ready [data-choreo] [data-choreo-role],
-  .motion-ready [data-choreo][data-choreo-role] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  [data-parallax], [data-tilt] {
-    transform: none !important;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
 }

@@ -232,6 +232,15 @@
     opacity: 0.7;
   }
 
+  .light .edge-light::after {
+    opacity: 0.18;
+    filter: blur(18px);
+  }
+
+  .light .edge-light::before {
+    background: conic-gradient(from var(--edge-angle), rgb(var(--text-primary-rgb) / 0.08) 0deg, rgb(var(--text-primary-rgb) / 0.08) 225deg, rgb(var(--edge-light-rgb) / 0.65) 305deg, rgb(var(--edge-light-rgb) / 0.9) 322deg, rgb(var(--text-primary-rgb) / 0.08) 348deg);
+  }
+
   /* ---- Cursor spotlight (driven by design-system/assets/motion.js: [data-spotlight]) ----
      Standard interactive planes keep a pure calm obsidian interior and illuminate
      only the outer 1.5px perimeter rim nearest the pointer (Stage 6b-B). */
@@ -264,9 +273,15 @@
   .surface-featured {
     position: relative;
     isolation: isolate;
-    background-image: radial-gradient(120% 80% at 50% 104%, rgb(var(--edge-light-rgb) / 0.1) 0%, transparent 58%);
-    border-color: rgb(var(--edge-light-rgb) / 0.34);
-    box-shadow: var(--elevation-3), 0 8px 30px rgb(var(--edge-light-rgb) / calc(0.18 * var(--glow-strength, 1)));
+    background-image: radial-gradient(110% 76% at 50% 100%, rgb(var(--edge-light-rgb) / 0.16) 0%, transparent 62%);
+    border-color: rgb(var(--edge-light-rgb) / 0.48);
+    box-shadow: var(--elevation-3), inset 0 0 28px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.24 * var(--glow-strength, 1))), 0 10px 34px rgb(var(--edge-light-rgb) / calc(0.22 * var(--glow-strength, 1)));
+  }
+
+  .light .surface-featured {
+    background-image: radial-gradient(110% 72% at 50% 100%, rgb(var(--edge-light-rgb) / 0.06) 0%, transparent 60%);
+    border-color: rgb(var(--text-primary-rgb) / 0.08);
+    box-shadow: var(--elevation-2), inset 0 0 16px rgb(var(--edge-light-rgb) / 0.08), 0 10px 30px rgb(var(--edge-light-rgb) / calc(0.12 * var(--glow-strength, 1)));
   }
 
   /* ==========================================
@@ -425,7 +440,7 @@
   }
 
   .field:focus-within .field-label {
-    color: var(--field-text, var(--fire-text));
+    color: var(--color-text-primary);
   }
 
   /* ---- Checkbox: pop + tick draws itself in ---- */

@@ -58,7 +58,7 @@ export function Modal({ open = true, title, onClose, footer, glass = true, child
   const cls = ['modal', 'elevation-4', glass && 'glass-thick border-gradient', className];
   return (
     <div className="modal-backdrop" data-state={state} onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
-      <div ref={dialogRef} tabIndex={-1} className={cls.filter(Boolean).join(' ')} data-state={state} style={{ '--elevation-glow': 'var(--shadow-fire)' }} role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} {...rest}>
+      <div ref={dialogRef} tabIndex={-1} className={cls.filter(Boolean).join(' ')} data-state={state} role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} {...rest}>
         <div className="modal-header">
           <h2 id={titleId} className="modal-title">{title}</h2>
           <button type="button" className="modal-close" onClick={onClose} aria-label="Close">×</button>

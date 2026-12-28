@@ -2,7 +2,7 @@ import React from 'react';
 import { resolveElement } from '../elements.js';
 
 /* Hero has no danger style: danger resolves to fire. */
-export function Hero({ element: elementProp = 'fire', eyebrow, title, subtitle, actions, glowTitle = true, parallaxHalo = false, children, className = '', ...rest }) {
+export function Hero({ element: elementProp = 'fire', eyebrow, title, subtitle, actions, glowTitle = false, parallaxHalo = false, children, className = '', ...rest }) {
   const element = resolveElement(elementProp, 'fire', false);
   const halo = 'hero-' + element;
   const content = (

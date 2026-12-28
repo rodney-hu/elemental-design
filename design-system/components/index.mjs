@@ -295,7 +295,7 @@ function Field({ label, hint, error, required = false, element = "fire", underli
 }
 //#endregion
 //#region design-system/components/marketing/Hero.jsx
-function Hero({ element: elementProp = "fire", eyebrow, title, subtitle, actions, glowTitle = true, parallaxHalo = false, children, className = "", ...rest }) {
+function Hero({ element: elementProp = "fire", eyebrow, title, subtitle, actions, glowTitle = false, parallaxHalo = false, children, className = "", ...rest }) {
 	const element = resolveElement(elementProp, "fire", false);
 	const halo = "hero-" + element;
 	const content = /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -571,7 +571,6 @@ function Modal({ open = true, title, onClose, footer, glass = true, children, cl
 				className
 			].filter(Boolean).join(" "),
 			"data-state": state,
-			style: { "--elevation-glow": "var(--shadow-fire)" },
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": title ? titleId : void 0,
@@ -720,7 +719,7 @@ function PricingCard({ tier, name, price, period = "/mo", description, features 
 				children: name
 			}),
 			/* @__PURE__ */ jsxs("div", {
-				className: ["pricing-price", featured && "text-glow-" + element].filter(Boolean).join(" "),
+				className: "pricing-price",
 				children: [
 					price,
 					" ",
@@ -796,32 +795,23 @@ function SidebarItem({ active = false, icon, children, className = "", ...rest }
 }
 //#endregion
 //#region design-system/components/data/StatCard.jsx
-var TINT = {
-	fire: "var(--fire-text)",
-	water: "var(--water-text)",
-	earth: "var(--earth-text)",
-	air: "var(--air-text)",
-	avatar: "var(--avatar-text)",
-	danger: "var(--danger-text)",
-	none: "var(--color-text-primary)"
-};
-var GLOW = {
-	fire: "text-glow-fire",
-	water: "text-glow-water",
-	earth: "text-glow-earth",
-	air: "text-glow-air",
-	avatar: "text-glow-avatar",
-	danger: "text-glow-fire",
-	none: ""
-};
 var BORDER = {
-	fire: "rgb(var(--fire-500-rgb) / 0.3)",
-	water: "rgb(var(--water-500-rgb) / 0.3)",
-	earth: "rgb(var(--earth-500-rgb) / 0.3)",
-	air: "rgb(var(--air-500-rgb) / 0.3)",
-	avatar: "rgb(var(--avatar-glow-rgb) / 0.3)",
-	danger: "rgb(var(--danger-500-rgb) / 0.3)",
+	fire: "rgb(var(--fire-500-rgb) / 0.4)",
+	water: "rgb(var(--water-500-rgb) / 0.4)",
+	earth: "rgb(var(--earth-500-rgb) / 0.4)",
+	air: "rgb(var(--air-500-rgb) / 0.4)",
+	avatar: "rgb(var(--avatar-glow-rgb) / 0.4)",
+	danger: "rgb(var(--danger-500-rgb) / 0.4)",
 	none: "var(--color-border-subtle)"
+};
+var INSET_GLOW = {
+	fire: "inset 0 0 18px rgb(var(--fire-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+	water: "inset 0 0 18px rgb(var(--water-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+	earth: "inset 0 0 18px rgb(var(--earth-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+	air: "inset 0 0 18px rgb(var(--air-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+	avatar: "inset 0 0 18px rgb(var(--avatar-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+	danger: "inset 0 0 18px rgb(var(--danger-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+	none: void 0
 };
 function parse(v) {
 	if (typeof v === "number") return {
@@ -850,7 +840,7 @@ function fmt(p, n) {
 	return p.pre + s + p.post;
 }
 var easeOut = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-var reducedMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var reducedMotion = () => false;
 function StatCard({ label, value, delta, element: elementProp, countUp = true, flash = true, duration = 1100, className = "", style, ...rest }) {
 	const element = resolveElement(elementProp, "none");
 	const cardRef = React.useRef(null);
@@ -899,9 +889,14 @@ function StatCard({ label, value, delta, element: elementProp, countUp = true, f
 	React.useEffect(() => () => cancelAnimationFrame(raf.current), []);
 	return /* @__PURE__ */ jsxs("div", {
 		ref: cardRef,
-		className: ["stat-card", className].filter(Boolean).join(" "),
+		className: [
+			"stat-card",
+			element !== "none" && "element-" + element,
+			className
+		].filter(Boolean).join(" "),
 		style: {
 			borderColor: BORDER[element],
+			boxShadow: INSET_GLOW[element],
 			...style
 		},
 		onAnimationEnd: (e) => {
@@ -915,13 +910,13 @@ function StatCard({ label, value, delta, element: elementProp, countUp = true, f
 			}),
 			/* @__PURE__ */ jsx("span", {
 				ref: valRef,
-				className: ["stat-value", GLOW[element]].filter(Boolean).join(" "),
-				style: { color: TINT[element] },
+				className: "stat-value",
+				style: { color: "var(--color-text-primary)" },
 				children: parsed ? fmt(parsed, parsed.n) : value
 			}),
 			delta && /* @__PURE__ */ jsx("span", {
 				className: "stat-delta",
-				style: element === "none" ? void 0 : { color: TINT[element] },
+				style: { color: "var(--color-text-secondary)" },
 				children: delta
 			})
 		]

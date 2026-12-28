@@ -58,7 +58,7 @@ The voice is confident, in-world, and slightly theatrical. Product nouns are rep
 - **Magnetic tilt** — `data-tilt` rotates a card up to ±7° toward the pointer and tracks a 420px specular sheen across it. 90ms linear while tracking, 320ms expo on release.
 - **Gradient drift** — `.motion-gradient-drift` crawls an oversized elemental gradient over 18s (32s for the `-slow` variant), giving ambient life with no visible loop point.
 
-The runtime adds `.motion-ready` to `<html>`, so nothing is hidden if the script fails to load, and it re-scans on DOM mutation so React-rendered screens are picked up automatically. `prefers-reduced-motion` is honoured: content shows at once, idle loops stop, and the runtime skips tilt, parallax, the edge-light orbit and bursts.
+The runtime adds `.motion-ready` to `<html>`, so nothing is hidden if the script fails to load, and it re-scans on DOM mutation so React-rendered screens are picked up automatically. All animations run continuously without a reduced-motion kill switch.
 
 **Motion restraint.** The brand reads premium because motion is slow and sparse. One bloom per section, one reveal per content block, tilt on card grids only. Do not stack reveal, tilt and drift on the same element.
 
@@ -206,6 +206,6 @@ No slide template exists in the source, so no sample slides were authored.
 
 ## Caveats
 
-- **Reduced motion is honoured.** The `@media (prefers-reduced-motion: reduce)` block at the end of `tokens/motion.css` shows revealed content at once, stops idle loops and view transitions, and pins parallax and tilt. `assets/motion.js` reads the same setting live and skips tilt, parallax, the edge-light orbit and click bursts.
+- **Continuous motion.** Animations, drifting halos, parallax, tilt, and edge-light orbits run continuously without a `prefers-reduced-motion: reduce` kill switch.
 - **Fonts.** `Inter` and `JetBrains Mono` load from the Google CDN. **Cinzel** (`SIL OFL`, `assets/fonts/LICENSE-Cinzel.txt`) and **Elemental Brush** (released as Avatar Airbender by FontGet.com) are vendored in `assets/fonts/`. Elemental Brush is free for personal and commercial use, with a FontGet.com credit required if the font file is redistributed (`assets/fonts/LICENSE-AvatarAirbender.txt`); it is a display face with limited glyph coverage, so check any new brush string at size.
 - **System lockup vs. personal brand.** Elemental Design's own lockup is plain `Inter` type (`ELEMENTAL DESIGN`); Rodney Hu's synced personal brand assets live in `site/src/brand/`.

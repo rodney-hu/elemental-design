@@ -1,134 +1,323 @@
-import React from "react";
-import { Badge } from "@ds/core/Badge.jsx";
-import { Button } from "@ds/core/Button.jsx";
-import { Card } from "@ds/core/Card.jsx";
-import { Input } from "@ds/forms/Input.jsx";
-import { Select } from "@ds/forms/Select.jsx";
-import { Textarea } from "@ds/forms/Textarea.jsx";
-import { Checkbox } from "@ds/forms/Checkbox.jsx";
-import { ToggleSwitch } from "@ds/forms/ToggleSwitch.jsx";
-import { Tooltip } from "@ds/feedback/Tooltip.jsx";
-import { Alert } from "@ds/feedback/Alert.jsx";
-import { Menu } from "@ds/navigation/Menu.jsx";
+import React from 'react';
+import { Badge } from '@ds/core/Badge.jsx';
+import { Button } from '@ds/core/Button.jsx';
+import { Card } from '@ds/core/Card.jsx';
+import { Input } from '@ds/forms/Input.jsx';
+import { Select } from '@ds/forms/Select.jsx';
+import { Textarea } from '@ds/forms/Textarea.jsx';
+import { Checkbox } from '@ds/forms/Checkbox.jsx';
+import { ToggleSwitch } from '@ds/forms/ToggleSwitch.jsx';
+import { Tooltip } from '@ds/feedback/Tooltip.jsx';
+import { Alert } from '@ds/feedback/Alert.jsx';
+import { Menu } from '@ds/navigation/Menu.jsx';
+import { Sidebar } from '@ds/navigation/Sidebar.jsx';
+import { StatCard } from '@ds/data/StatCard.jsx';
+import { DataTable } from '@ds/data/DataTable.jsx';
+import { PricingCard } from '@ds/marketing/PricingCard.jsx';
+import { TestimonialCard } from '@ds/marketing/TestimonialCard.jsx';
 
-export default function ComponentsScreen({ onModal }) {
-  const elements = ['fire', 'water', 'earth', 'air', 'avatar'];
+const SCOPE_LABELS = {
+  fire: 'Fire',
+  water: 'Water',
+  earth: 'Earth',
+  air: 'Air',
+};
+
+const TABLE_ROWS = [
+  { name: 'Primary CTA Token', element: 'fire', state: 'Active', updated: '2m ago' },
+  { name: 'Info Stream Rail', element: 'water', state: 'Idle', updated: '14m ago' },
+  { name: 'Success Confirm Ring', element: 'earth', state: 'Complete', updated: '1h ago' },
+  { name: 'Warning Inline Bar', element: 'air', state: 'Focus', updated: '3h ago' },
+  { name: 'Validation Edge Cue', element: 'fire', state: 'Error', updated: '5h ago' },
+  { name: 'Docs Sync Status', element: 'water', state: 'Complete', updated: '1d ago' },
+];
+
+const FILTERS = ['all', 'fire', 'water', 'earth', 'air'];
+
+export default function ComponentsScreen({ scope, onToast, onModal }) {
   const [saving, setSaving] = React.useState(false);
-  const save = () => { setSaving(true); setTimeout(() => setSaving(false), 1500); };
+  const [filter, setFilter] = React.useState('all');
+  const [alerts, setAlerts] = React.useState({ active: true, neutral: true });
+
+  const scopeLabel = SCOPE_LABELS[scope];
+
+  const runSave = () => {
+    setSaving(true);
+    setTimeout(() => setSaving(false), 1400);
+  };
+
+  const filteredRows = filter === 'all'
+    ? TABLE_ROWS
+    : TABLE_ROWS.filter((row) => row.element === filter);
+
+  const tableData = filteredRows.map((row) => [
+    row.name,
+    <Badge element={row.element} dot>{SCOPE_LABELS[row.element]}</Badge>,
+    row.state,
+    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>{row.updated}</span>,
+  ]);
+
   return (
     <main className="shell-main">
-      <h1 className="sr-only">Components</h1>
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-halo-bloom>
+      <header className="page-header">
+        <p className="mono-kicker">24 React Primitives</p>
+        <h1>Components</h1>
+        <p>Every control, surface, and data view responds to the active {scopeLabel} scope across both themes.</p>
+      </header>
+
+      <section aria-labelledby="actions-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div className="sec-head" data-reveal>
-          <Badge element="water" style={{ width: 'fit-content' }}>03. Buttons &amp; Actions</Badge>
-          <h2>Elemental Action Buttons</h2>
-          <p>Elemental hover glows, tactile active states, and custom variants.</p>
+          <p className="mono-kicker">Actions &amp; Controls</p>
+          <h2 id="actions-heading">Buttons, Menus &amp; Status Dots</h2>
+          <p>Solid buttons carry a diagonal hover sheen. Cross-element badges stay neutral with 6px dots.</p>
         </div>
-        <Card style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }} data-reveal>
+
+        <Card style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }} data-reveal>
           <div>
-            <h3 className="stat-label" style={{ margin: '0 0 0.75rem' }}>Elements</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-              {elements.map((e) => (
-                <Button key={e} element={e}>{e === 'avatar' ? 'Elemental' : e[0].toUpperCase() + e.slice(1)}</Button>
-              ))}
+            <p className="meta-label" style={{ marginBottom: '0.75rem' }}>Variants &amp; Sizes ({scopeLabel})</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+              <Button element={scope} size="lg">Large</Button>
+              <Button element={scope}>Medium</Button>
+              <Button element={scope} size="sm">Small</Button>
+              <Tooltip text={`Secondary action scoped to ${scopeLabel}`}>
+                <Button variant="outline" element={scope}>Outline</Button>
+              </Tooltip>
+              <Button variant="ghost" element={scope}>Ghost</Button>
+              <Button element={scope} loading={saving} onClick={runSave}>{saving ? 'Saving' : 'Save'}</Button>
+              <Button element={scope} disabled>Disabled</Button>
+              <Menu
+                label="Item actions"
+                element={scope}
+                items={[
+                  { label: 'Duplicate token set', onSelect: onToast },
+                  { label: 'Inspect props', onSelect: () => {} },
+                  { label: 'Archive (locked)', disabled: true },
+                ]}
+              />
             </div>
           </div>
-          <div>
-            <h3 className="stat-label" style={{ margin: '0 0 0.75rem' }}>Styles &amp; sizes</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
-              <Button size="lg">Large Fire</Button>
-              <Button>Medium Fire</Button>
-              <Button size="sm">Small Fire</Button>
-              <Tooltip text="Secondary action, fire outline on hover"><Button variant="outline">Outline</Button></Tooltip>
-              <Button variant="ghost">Ghost Link</Button>
-              <Button disabled>Disabled</Button>
-            </div>
-          </div>
-          <div>
-            <h3 className="stat-label" style={{ margin: '0 0 0.75rem' }}>Status names</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
-              {['success', 'warning', 'info', 'danger'].map((s) => (
-                <Badge key={s} element={s} dot>{s}</Badge>
-              ))}
-              <Button element="danger" variant="outline" size="sm">Delete entry</Button>
-              <Menu label="Item actions" items={[
-                { label: 'Copy to archive', onSelect: () => {} },
-                { label: 'Share workspace link', onSelect: () => {} },
-                { label: 'Remove (locked)', disabled: true },
-              ]} />
+
+          <div style={{ borderTop: '1px solid var(--color-border-subtle)', paddingTop: '1.25rem' }}>
+            <p className="meta-label" style={{ marginBottom: '0.75rem' }}>90/8/2 Micro-Dot Status Badges</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+              <Badge element="fire" dot>Fire</Badge>
+              <Badge element="water" dot>Water</Badge>
+              <Badge element="earth" dot>Earth</Badge>
+              <Badge element="air" dot>Air</Badge>
+              <Badge element="success" dot>Success</Badge>
+              <Badge element="info" dot>Info</Badge>
+              <Badge element="warning" dot>Warning</Badge>
+              <Badge element="danger" dot>Danger</Badge>
             </div>
           </div>
         </Card>
       </section>
 
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-halo-bloom="earth">
+      <section aria-labelledby="surfaces-comp-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div className="sec-head" data-reveal>
-          <Badge element="earth" style={{ width: 'fit-content' }}>04. Cards &amp; Containers</Badge>
-          <h2>Layered Surfaces &amp; Flow</h2>
-          <p>Deep obsidian planes with dual-layer featured aura and outer-rim interactive light.</p>
+          <p className="mono-kicker">Surfaces</p>
+          <h2 id="surfaces-comp-heading">Aura, Rim Light &amp; Glass</h2>
+          <p>One featured container carries a dual-layer aura while sibling cards stay calm with outer-rim hover light.</p>
         </div>
-        <div className="grid3" data-stagger>
-          <Card element="fire" featured elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Badge element="fire">Featured · Fire</Badge>
-            </div>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Radiant Core</h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Dual-layer physical light reserved for one focal container per view.</p>
-            <Button size="sm" fullWidth>Activate Core</Button>
+
+        <div className="grid3" data-spotlight-group="" data-stagger>
+          <Card element={scope} featured elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            <Badge element={scope} style={{ width: 'fit-content' }}>Featured · {scopeLabel}</Badge>
+            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, letterSpacing: 'var(--tracking-display)' }}>
+              Dual-Layer Aura
+            </h3>
+            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+              Soft internal warmth paired with an external under-aura for one focal card per view.
+            </p>
+            <Button size="sm" element={scope} fullWidth style={{ marginTop: 'auto' }}>Activate</Button>
           </Card>
-          <Card element="water" elevation={2} spotlight lift style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Badge element="water" dot>Water Scope</Badge>
-            </div>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Interactive Plane</h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Pure obsidian interior with outer 1.5px pointer-lit perimeter rim.</p>
-            <Button element="water" size="sm" fullWidth>Inspect Scope</Button>
+
+          <Card element={scope} spotlight lift elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            <Badge element={scope} dot style={{ width: 'fit-content' }}>Spotlight Rim</Badge>
+            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, letterSpacing: 'var(--tracking-display)' }}>
+              Pointer-Lit Edge
+            </h3>
+            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+              Clean surface interior with a 1.5px perimeter rim tracking the cursor on hover.
+            </p>
+            <Button size="sm" variant="outline" element={scope} fullWidth style={{ marginTop: 'auto' }}>Inspect</Button>
           </Card>
-          <Card variant="glass" elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Badge element="aether">Aether Glass</Badge>
-            </div>
-            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>Translucent Overlay</h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>Backdrop blur at 16px with crisp 1px top specular border.</p>
-            <Button element="aether" size="sm" fullWidth onClick={onModal}>Open Modal</Button>
+
+          <Card variant="glass" elevation={2} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            <Badge element={scope} dot style={{ width: 'fit-content' }}>Glass Surface</Badge>
+            <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, letterSpacing: 'var(--tracking-display)' }}>
+              Translucent Panel
+            </h3>
+            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+              Frosted 16px backdrop blur framed by a crisp 1px top-lit edge border.
+            </p>
+            <Button size="sm" variant="outline" element={scope} fullWidth onClick={onModal} style={{ marginTop: 'auto' }}>Open Modal</Button>
           </Card>
         </div>
-        <Alert element="warning" neutral title="90/8/2 Neutral Micro-Alert">
-          Cross-element notices stay on neutral obsidian with a 2px left semantic edge so colors never clash.
-        </Alert>
       </section>
 
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} data-halo-bloom>
+      <section aria-labelledby="forms-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div className="sec-head" data-reveal>
-          <Badge element="fire" style={{ width: 'fit-content' }}>05. Forms &amp; Inputs</Badge>
-          <h2>Form Controls</h2>
-          <p>Inputs with elemental focus halos, custom toggles, and select menus.</p>
+          <p className="mono-kicker">Forms</p>
+          <h2 id="forms-heading">Inputs &amp; Focus Bloom</h2>
+          <p>Animated underline sweeps, active focus halos, and inline validation paired with screen-reader wiring.</p>
         </div>
+
         <Card className="grid2" data-reveal>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <Input id="display-name" label="Display Name" defaultValue="Alex" placeholder="e.g. Alex, Jordan, Sam" />
-            <Select id="primary-element" element="water" label="Primary Element" options={['Fire', 'Water', 'Earth', 'Air']} />
+            <Input id="workspace-slug" element={scope} label="Workspace Name" defaultValue="Studio Core" placeholder="Enter workspace name" />
+            <Select id="active-scope" element={scope} label="Default Element" defaultValue={scopeLabel} options={['Fire', 'Water', 'Earth', 'Air']} />
+            <Input
+              id="scope-id"
+              element={scope}
+              label="Scope Identifier"
+              required
+              defaultValue="core-01"
+              error="Scope identifier is already assigned."
+            />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <Textarea id="workspace-notes" element="earth" label="Workspace Notes" placeholder="Record system rules or layout notes..." />
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.5rem' }}>
-              <Checkbox id="aether-accent" element="aether" label="Enable Aether Accent" defaultChecked />
-              <ToggleSwitch id="ambient-glow" label="Ambient Halo" defaultChecked />
+            <Textarea id="release-notes" element={scope} label="Release Notes" rows={4} placeholder="Capture token updates or verification steps..." />
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', paddingTop: '0.25rem' }}>
+              <Checkbox id="sync-light" element={scope} label="Sync Light Mode" defaultChecked />
+              <ToggleSwitch id="ambient-aura" element={scope} label="Ambient Aura" defaultChecked />
             </div>
           </div>
         </Card>
-        <Card data-reveal style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h3 className="stat-label" style={{ margin: 0 }}>Validation &amp; loading</h3>
-          <div className="grid2">
-            <Input id="member-name" label="Member Name" required defaultValue="Alex" error="That name is already taken." />
-            <Select id="scope" label="Default Scope" hint="Default accent scope for this workspace." options={['Fire', 'Water', 'Earth', 'Air']} />
+      </section>
+
+      <section aria-labelledby="data-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div className="sec-head" data-reveal>
+          <p className="mono-kicker">Data &amp; Feedback</p>
+          <h2 id="data-heading">Metrics, Filtering &amp; Alerts</h2>
+          <p>Sharp tabular numerals, a working sidebar filter, interactive overlays, and neutral inline banners.</p>
+        </div>
+
+        <div className="grid4" data-stagger>
+          <StatCard label="Components" value="24" delta="Typed React primitives" element={scope} countUp={false} />
+          <StatCard label="Token Sync" value="499" delta="Shared properties" element="earth" countUp={false} />
+          <StatCard label="Contrast Checks" value="93" delta="WCAG 2.1 AA passing" element="water" countUp={false} />
+          <StatCard label="Idle Cycle" value="6,000ms" delta="Unified timing scale" countUp={false} />
+        </div>
+
+        <div className="data-split" data-reveal>
+          <Sidebar
+            as="nav"
+            aria-label="Filter tokens by element"
+            header={<span className="meta-label" style={{ padding: '0 1rem 0.5rem' }}>Filter Scope</span>}
+          >
+            {FILTERS.map((item) => {
+              const label = item === 'all' ? 'All Elements' : SCOPE_LABELS[item];
+              const isActive = filter === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  className={['sidebar-item sidebar-btn', isActive && 'sidebar-item-active'].filter(Boolean).join(' ')}
+                  aria-pressed={isActive}
+                  onClick={() => setFilter(item)}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </Sidebar>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <span className="meta-label">Showing {filteredRows.length} of {TABLE_ROWS.length} tokens</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <Button size="sm" element={scope} onClick={onToast}>Trigger Toast</Button>
+                <Button size="sm" variant="outline" element={scope} onClick={onModal}>Open Modal</Button>
+              </div>
+            </div>
+            <div className="table-scroll">
+              <DataTable
+                caption="Design token registry"
+                columns={['Token', 'Scope', 'State', 'Updated']}
+                rows={tableData}
+              />
+            </div>
           </div>
-          <div>
-            <Button loading={saving} onClick={save}>Save Profile</Button>
-          </div>
-        </Card>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }} data-reveal>
+          {alerts.active && (
+            <Alert
+              element={scope}
+              neutral
+              title={`${scopeLabel} Scope Active`}
+              onDismiss={() => setAlerts((prev) => ({ ...prev, active: false }))}
+            >
+              Neutral-backed banner with a 2px left edge keeps competing colors quiet inside dense screens.
+            </Alert>
+          )}
+          {alerts.neutral && (
+            <Alert
+              element="warning"
+              neutral
+              title="Contrast Guard Enabled"
+              onDismiss={() => setAlerts((prev) => ({ ...prev, neutral: false }))}
+            >
+              Every build verifies dark and alabaster surface separation before bundling.
+            </Alert>
+          )}
+          {(!alerts.active || !alerts.neutral) && (
+            <div>
+              <Button size="sm" variant="ghost" element={scope} onClick={() => setAlerts({ active: true, neutral: true })}>
+                Restore Alerts
+              </Button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="pricing-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div className="sec-head" data-reveal>
+          <p className="mono-kicker">Pricing &amp; Proof</p>
+          <h2 id="pricing-heading">Three-Tier Layout &amp; Quote</h2>
+          <p>One featured center plan uses the orbiting edge rim while flanking tiers stay calm.</p>
+        </div>
+
+        <div className="grid3" style={{ alignItems: 'stretch' }} data-spotlight-group="" data-stagger>
+          <PricingCard
+            element={scope}
+            name="Core"
+            price="$0"
+            period="/open"
+            description="CSS tokens and Tailwind v4 preset for solo builds."
+            features={['Single-source RGB tokens', 'Dark and Light ladders', 'MIT licensed']}
+            action={<Button variant="outline" element={scope} fullWidth style={{ marginTop: 'auto' }}>Use Tokens</Button>}
+          />
+          <PricingCard
+            element={scope}
+            featured
+            ribbon={<Badge element={scope}>Featured</Badge>}
+            name="System"
+            price="$49"
+            period="/team"
+            description="Full 24-component library with motion runtime and guards."
+            features={['All 24 React primitives', 'Five-state motion runtime', 'Token and a11y checks']}
+            action={<Button element={scope} fullWidth style={{ marginTop: 'auto' }}>Get System</Button>}
+          />
+          <PricingCard
+            element={scope}
+            name="Enterprise"
+            price="$199"
+            period="/org"
+            description="Custom scope tuning and multi-brand architecture review."
+            features={['Multi-app token sync', 'CI guard configuration', 'Accessibility review']}
+            action={<Button variant="outline" element={scope} fullWidth style={{ marginTop: 'auto' }}>Request Spec</Button>}
+          />
+        </div>
+
+        <TestimonialCard
+          quote="Keeping ninety percent of every view neutral lets one element carry the mood without tiring the eye."
+          author="System Design Note"
+          role="Elemental v2.0.0 Specification"
+          data-reveal
+        />
       </section>
     </main>
   );
 }
-

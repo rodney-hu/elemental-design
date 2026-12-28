@@ -8,12 +8,12 @@
   --surface-elevated-rgb: 33 36 44; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
   --surface-overlay-rgb: 42 46 56; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
 
-  /* Stepped 5-tier crisp warm alabaster channels (>= 1.05:1 adjacent separation) */
-  --surface-light-void-rgb: 229 227 223; /* @kind color · light mode page canvas */
-  --surface-light-base-rgb: 236 234 230; /* @kind color · light mode resting cards & navbar */
-  --surface-light-raised-rgb: 243 241 238; /* @kind color · light mode inputs & raised cards */
-  --surface-light-elevated-rgb: 249 248 246; /* @kind color · light mode modals & elevated panels */
-  --surface-light-overlay-rgb: 255 255 255; /* @kind color · light mode tooltips & popovers */
+  /* Stepped 5-tier editorial warm alabaster channels (>= 1.05:1 adjacent separation) */
+  --surface-light-void-rgb: 246 245 242; /* @kind color · light mode page canvas */
+  --surface-light-base-rgb: 255 255 255; /* @kind color · light mode cards & header */
+  --surface-light-raised-rgb: 239 237 233; /* @kind color · light mode recessed inputs, wells, table headers */
+  --surface-light-elevated-rgb: 248 247 244; /* @kind color · light mode modals & sheets */
+  --surface-light-overlay-rgb: 255 255 255; /* @kind color · light mode popovers, tooltips & mobile menu */
 
   /* Derived active surfaces */
   --color-surface-void: rgb(var(--surface-void-rgb)); /* page canvas background */
@@ -59,9 +59,9 @@
   --color-text-muted: rgb(var(--text-muted-rgb)); /* captions & placeholders on alabaster */
   --color-text-disabled: rgb(var(--text-disabled-rgb)); /* disabled text on alabaster */
 
-  --border-subtle-rgb: 218 215 210; /* @kind color · light hairline divider channel */
-  --border-default-rgb: 199 195 189; /* @kind color · light input & container border channel */
-  --border-strong-rgb: 156 151 145; /* @kind color · light prominent border channel */
+  --border-subtle-rgb: 232 230 226; /* @kind color · light hairline divider channel (~8% charcoal) */
+  --border-default-rgb: 214 211 206; /* @kind color · light input & container border channel */
+  --border-strong-rgb: 168 164 158; /* @kind color · light prominent border channel */
   --color-border-subtle: rgb(var(--border-subtle-rgb)); /* subtle alabaster divider */
   --color-border-default: rgb(var(--border-default-rgb)); /* default alabaster border */
   --color-border-strong: rgb(var(--border-strong-rgb)); /* prominent alabaster border */
@@ -79,8 +79,8 @@
   --avatar-text: var(--color-water-700); /* accessible cyan-substitute on alabaster */
   --aether-text: var(--avatar-text); /* canonical Aether text on alabaster */
 
-  --surface-nav: rgb(var(--surface-base-rgb) / 0.85); /* translucent alabaster navbar */
-  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.72); /* translucent light glass card */
+  --surface-nav: rgb(var(--surface-base-rgb) / 0.88); /* translucent alabaster navbar */
+  --surface-glass: rgb(var(--surface-overlay-rgb) / 0.78); /* translucent light glass card */
   --surface-glass-border: rgb(var(--text-primary-rgb) / 0.08); /* dark hairline on light glass */
   --surface-scrim: rgb(var(--light-scrim-rgb) / 0.56); /* cool slate modal backdrop */
 }

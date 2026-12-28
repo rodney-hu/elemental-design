@@ -81,12 +81,12 @@
   --surface-elevated-rgb: 33 36 44; /* @kind color · Tier 3 modals, elevated panels, toggle tracks */
   --surface-overlay-rgb: 42 46 56; /* @kind color · Tier 4 tooltips, popovers, mobile nav drawer */
 
-  /* Stepped 5-tier crisp warm alabaster surfaces (>= 1.05:1 adjacent separation) */
-  --surface-light-void-rgb: 229 227 223; /* @kind color · light mode page canvas */
-  --surface-light-base-rgb: 236 234 230; /* @kind color · light mode resting cards & navbar */
-  --surface-light-raised-rgb: 243 241 238; /* @kind color · light mode inputs & raised cards */
-  --surface-light-elevated-rgb: 249 248 246; /* @kind color · light mode modals & elevated panels */
-  --surface-light-overlay-rgb: 255 255 255; /* @kind color · light mode tooltips & popovers */
+  /* Stepped 5-tier editorial warm alabaster surfaces (>= 1.05:1 adjacent separation) */
+  --surface-light-void-rgb: 246 245 242; /* @kind color · light mode page canvas */
+  --surface-light-base-rgb: 255 255 255; /* @kind color · light mode cards & header */
+  --surface-light-raised-rgb: 239 237 233; /* @kind color · light mode recessed inputs, wells, table headers */
+  --surface-light-elevated-rgb: 248 247 244; /* @kind color · light mode modals & sheets */
+  --surface-light-overlay-rgb: 255 255 255; /* @kind color · light mode popovers, tooltips & mobile menu */
 
   /* Dark-mode text & border channels */
   --text-primary-rgb: 243 244 246; /* @kind color · primary headings and body copy on dark */

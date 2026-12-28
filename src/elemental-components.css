@@ -85,8 +85,8 @@
   .btn-fire {
     background: linear-gradient(135deg, var(--color-fire-500) 0%, var(--color-fire-400) 100%);
     color: var(--color-on-fill);
-    box-shadow: 0 4px 14px rgb(var(--fire-500-rgb) / 0.35);
-    border-color: var(--fill-edge);
+    box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / 0.24), inset 0 0 14px rgb(var(--fire-glow-rgb) / 0.35), 0 4px 16px rgb(var(--fire-500-rgb) / 0.38);
+    border-color: rgb(var(--fire-glow-rgb) / 0.45);
   }
 
   .btn-fire:hover {
@@ -107,8 +107,8 @@
   .btn-water {
     background: linear-gradient(135deg, var(--color-water-700) 0%, var(--color-water-600) 100%);
     color: var(--color-on-fill);
-    box-shadow: 0 4px 14px rgb(var(--water-500-rgb) / 0.35);
-    border-color: var(--fill-edge);
+    box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / 0.24), inset 0 0 14px rgb(var(--water-glow-rgb) / 0.35), 0 4px 16px rgb(var(--water-500-rgb) / 0.38);
+    border-color: rgb(var(--water-glow-rgb) / 0.45);
   }
 
   .btn-water:hover {
@@ -120,8 +120,8 @@
   .btn-earth {
     background: linear-gradient(135deg, var(--color-earth-800) 0%, var(--color-earth-700) 100%);
     color: var(--color-on-fill);
-    box-shadow: 0 4px 14px rgb(var(--earth-500-rgb) / 0.35);
-    border-color: var(--fill-edge);
+    box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / 0.24), inset 0 0 14px rgb(var(--earth-glow-rgb) / 0.32), 0 4px 16px rgb(var(--earth-500-rgb) / 0.38);
+    border-color: rgb(var(--earth-glow-rgb) / 0.42);
   }
 
   .btn-earth:hover {
@@ -134,7 +134,7 @@
     background: linear-gradient(135deg, var(--color-air-600) 0%, var(--color-air-500) 100%);
     color: var(--color-ink);
     font-weight: 700;
-    box-shadow: 0 4px 14px rgb(var(--air-500-rgb) / 0.35);
+    box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / 0.34), inset 0 0 12px rgb(var(--air-glow-rgb) / 0.35), 0 4px 16px rgb(var(--air-500-rgb) / 0.36);
     border-color: var(--fill-edge-strong);
   }
 
@@ -161,8 +161,8 @@
   .btn-danger {
     background: linear-gradient(135deg, var(--color-danger-500) 0%, var(--color-danger-400) 100%);
     color: var(--color-on-fill);
-    box-shadow: 0 4px 14px rgb(var(--danger-500-rgb) / 0.35);
-    border-color: var(--fill-edge);
+    box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / 0.24), inset 0 0 14px rgb(var(--danger-glow-rgb) / 0.35), 0 4px 16px rgb(var(--danger-500-rgb) / 0.38);
+    border-color: rgb(var(--danger-glow-rgb) / 0.45);
   }
 
   .btn-danger:hover {
@@ -183,9 +183,9 @@
 
   /* Outline hover takes the element color from an .element-<el> scope; fire otherwise. */
   .btn-outline:hover {
-    border-color: var(--element-primary, var(--color-fire-500));
-    color: var(--element-text, var(--fire-link));
-    box-shadow: 0 0 15px rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.25);
+    border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.85);
+    color: var(--color-text-primary);
+    box-shadow: inset 0 0 12px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.2), 0 0 15px rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.25);
   }
 
   .btn-ghost {
@@ -458,8 +458,16 @@
   }
 
   @media (max-width: 899.98px) {
-    .navbar {
+    .navbar,
+    .navbar.glass-thin,
+    .navbar.glass,
+    .navbar.glass-thick {
       padding: var(--space-3) var(--space-4);
+      background: rgb(var(--surface-base-rgb) / 0.97);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      isolation: auto;
+      view-transition-name: none;
     }
 
     .navbar-toggle {
@@ -475,12 +483,15 @@
       top: 100%;
       left: 0;
       right: 0;
+      z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: stretch;
       gap: var(--space-4);
       padding: var(--space-4);
-      background: var(--color-surface-overlay);
+      background: rgb(var(--surface-overlay-rgb) / 0.97);
+      -webkit-backdrop-filter: var(--glass-thick-blur);
+      backdrop-filter: var(--glass-thick-blur);
       border-bottom: 1px solid var(--color-border-subtle);
       box-shadow: var(--elevation-2);
       transform-origin: top center;
@@ -522,15 +533,32 @@
   }
 
   .nav-link:hover {
-    color: var(--fire-link);
-    background: rgb(var(--fire-500-rgb) / 0.08);
+    color: var(--color-text-primary);
+    background: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.14);
+    box-shadow: inset 0 0 12px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.18);
   }
 
   .nav-link-active {
-    color: var(--fire-text);
+    color: var(--color-on-fill);
     font-weight: 600;
-    background: rgb(var(--fire-500-rgb) / 0.12);
-    border-bottom: 2px solid var(--color-fire-500);
+    background: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.24);
+    border: 1px solid rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.45);
+    border-bottom: 2px solid var(--element-primary, var(--color-fire-500));
+    box-shadow: inset 0 0 16px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.36), 0 0 16px rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.22);
+  }
+
+  .light .nav-link:hover {
+    color: var(--color-text-primary);
+    background: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.08);
+    box-shadow: none;
+  }
+
+  .light .nav-link-active {
+    color: var(--element-text, var(--fire-text));
+    background: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.1);
+    border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.24);
+    border-bottom: 2px solid var(--element-primary, var(--color-fire-500));
+    box-shadow: inset 0 0 10px rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.08);
   }
 
   .sidebar {
@@ -566,7 +594,7 @@
   .sidebar-item:hover, .sidebar-item-active {
     color: var(--color-text-primary);
     background: var(--color-surface-raised);
-    border-left: 3px solid var(--color-fire-500);
+    border-left: 3px solid var(--element-primary, var(--color-fire-500));
   }
 
   .breadcrumb {
@@ -631,7 +659,14 @@
     font-size: var(--text-xs);
     line-height: 1.4;
     font-weight: 500;
-    color: var(--danger-text);
+    color: var(--color-text-primary);
+    border-left: 2px solid var(--color-fire-glow);
+    padding-left: var(--space-2);
+  }
+
+  .light .field-error {
+    color: var(--color-fire-500);
+    border-left-color: var(--color-fire-500);
   }
 
   .stat-value {
@@ -662,27 +697,31 @@
   }
 
   .badge-fire {
-    background: rgb(var(--fire-500-rgb) / 0.15);
-    color: var(--fire-text);
-    border: 1px solid rgb(var(--fire-500-rgb) / 0.35);
+    background: rgb(var(--fire-500-rgb) / 0.28);
+    color: var(--color-on-fill);
+    border: 1px solid rgb(var(--fire-glow-rgb) / 0.55);
+    box-shadow: inset 0 0 12px rgb(var(--fire-glow-rgb) / 0.34), 0 0 14px rgb(var(--fire-500-rgb) / 0.2);
   }
 
   .badge-water {
-    background: rgb(var(--water-500-rgb) / 0.15);
-    color: var(--water-text);
-    border: 1px solid rgb(var(--water-500-rgb) / 0.35);
+    background: rgb(var(--water-500-rgb) / 0.28);
+    color: var(--color-on-fill);
+    border: 1px solid rgb(var(--water-glow-rgb) / 0.55);
+    box-shadow: inset 0 0 12px rgb(var(--water-glow-rgb) / 0.34), 0 0 14px rgb(var(--water-500-rgb) / 0.2);
   }
 
   .badge-earth {
-    background: rgb(var(--earth-500-rgb) / 0.15);
-    color: var(--earth-text);
-    border: 1px solid rgb(var(--earth-500-rgb) / 0.35);
+    background: rgb(var(--earth-500-rgb) / 0.28);
+    color: var(--color-on-fill);
+    border: 1px solid rgb(var(--earth-glow-rgb) / 0.55);
+    box-shadow: inset 0 0 12px rgb(var(--earth-glow-rgb) / 0.34), 0 0 14px rgb(var(--earth-500-rgb) / 0.2);
   }
 
   .badge-air {
-    background: rgb(var(--air-500-rgb) / 0.15);
-    color: var(--air-text);
-    border: 1px solid rgb(var(--air-500-rgb) / 0.35);
+    background: rgb(var(--air-500-rgb) / 0.28);
+    color: var(--color-on-fill);
+    border: 1px solid rgb(var(--air-glow-rgb) / 0.55);
+    box-shadow: inset 0 0 12px rgb(var(--air-glow-rgb) / 0.34), 0 0 14px rgb(var(--air-500-rgb) / 0.2);
   }
 
   .badge-avatar,
@@ -694,16 +733,54 @@
   }
 
   .badge-danger {
-    background: rgb(var(--danger-500-rgb) / 0.15);
+    background: rgb(var(--danger-500-rgb) / 0.28);
+    color: var(--color-on-fill);
+    border: 1px solid rgb(var(--danger-glow-rgb) / 0.55);
+    box-shadow: inset 0 0 12px rgb(var(--danger-glow-rgb) / 0.34), 0 0 14px rgb(var(--danger-500-rgb) / 0.2);
+  }
+
+  .light .badge-fire {
+    background: rgb(var(--fire-500-rgb) / 0.1);
+    color: var(--fire-text);
+    border-color: rgb(var(--fire-500-rgb) / 0.28);
+    box-shadow: inset 0 0 8px rgb(var(--fire-500-rgb) / 0.06);
+  }
+
+  .light .badge-water {
+    background: rgb(var(--water-500-rgb) / 0.1);
+    color: var(--water-text);
+    border-color: rgb(var(--water-500-rgb) / 0.28);
+    box-shadow: inset 0 0 8px rgb(var(--water-500-rgb) / 0.06);
+  }
+
+  .light .badge-earth {
+    background: rgb(var(--earth-500-rgb) / 0.1);
+    color: var(--earth-text);
+    border-color: rgb(var(--earth-500-rgb) / 0.28);
+    box-shadow: inset 0 0 8px rgb(var(--earth-500-rgb) / 0.06);
+  }
+
+  .light .badge-air {
+    background: rgb(var(--air-500-rgb) / 0.12);
+    color: var(--air-text);
+    border-color: rgb(var(--air-500-rgb) / 0.34);
+    box-shadow: inset 0 0 8px rgb(var(--air-500-rgb) / 0.08);
+  }
+
+  .light .badge-danger {
+    background: rgb(var(--danger-500-rgb) / 0.1);
     color: var(--danger-text);
-    border: 1px solid rgb(var(--danger-500-rgb) / 0.35);
+    border-color: rgb(var(--danger-500-rgb) / 0.28);
+    box-shadow: inset 0 0 8px rgb(var(--danger-500-rgb) / 0.06);
   }
 
   /* 90/8/2 Neutral-Backed Micro-Dot Semantic Pills (Stage 5A) */
-  .badge-dot {
+  .badge-dot,
+  .light .badge-dot {
     background: var(--color-surface-raised);
     color: var(--color-text-primary);
     border: 1px solid var(--color-border-default);
+    box-shadow: none;
   }
 
   .badge-dot::before {
@@ -712,14 +789,19 @@
     height: 6px;
     border-radius: var(--radius-full);
     flex: none;
-    background: var(--badge-dot-color, var(--fire-text));
+    background: var(--badge-dot-color, var(--color-fire-glow));
     box-shadow: 0 0 8px rgb(var(--badge-dot-rgb, var(--fire-glow-rgb)) / 0.6);
   }
 
   .badge-dot.badge-fire,
   .badge-dot.badge-danger {
-    --badge-dot-color: var(--fire-text);
+    --badge-dot-color: var(--color-fire-glow);
     --badge-dot-rgb: var(--fire-glow-rgb);
+  }
+
+  .light .badge-dot.badge-fire,
+  .light .badge-dot.badge-danger {
+    --badge-dot-color: var(--color-fire-500);
   }
 
   .badge-dot.badge-water {
@@ -839,27 +921,31 @@
   }
 
   .alert-fire {
-    background: rgb(var(--fire-500-rgb) / 0.1);
-    border-color: rgb(var(--fire-500-rgb) / 0.4);
-    color: var(--fire-text);
+    background: rgb(var(--fire-500-rgb) / 0.16);
+    border-color: rgb(var(--fire-glow-rgb) / 0.5);
+    color: var(--color-on-fill);
+    box-shadow: inset 0 0 18px rgb(var(--fire-glow-rgb) / 0.24);
   }
 
   .alert-water {
-    background: rgb(var(--water-500-rgb) / 0.1);
-    border-color: rgb(var(--water-500-rgb) / 0.4);
-    color: var(--water-text);
+    background: rgb(var(--water-500-rgb) / 0.16);
+    border-color: rgb(var(--water-glow-rgb) / 0.5);
+    color: var(--color-on-fill);
+    box-shadow: inset 0 0 18px rgb(var(--water-glow-rgb) / 0.24);
   }
 
   .alert-earth {
-    background: rgb(var(--earth-500-rgb) / 0.1);
-    border-color: rgb(var(--earth-500-rgb) / 0.4);
-    color: var(--earth-text);
+    background: rgb(var(--earth-500-rgb) / 0.16);
+    border-color: rgb(var(--earth-glow-rgb) / 0.5);
+    color: var(--color-on-fill);
+    box-shadow: inset 0 0 18px rgb(var(--earth-glow-rgb) / 0.24);
   }
 
   .alert-air {
-    background: rgb(var(--air-500-rgb) / 0.1);
-    border-color: rgb(var(--air-500-rgb) / 0.4);
-    color: var(--air-text);
+    background: rgb(var(--air-500-rgb) / 0.16);
+    border-color: rgb(var(--air-glow-rgb) / 0.5);
+    color: var(--color-on-fill);
+    box-shadow: inset 0 0 18px rgb(var(--air-glow-rgb) / 0.24);
   }
 
   .alert-avatar,
@@ -870,22 +956,65 @@
   }
 
   .alert-danger {
-    background: rgb(var(--danger-500-rgb) / 0.1);
-    border-color: rgb(var(--danger-500-rgb) / 0.4);
+    background: rgb(var(--danger-500-rgb) / 0.16);
+    border-color: rgb(var(--danger-glow-rgb) / 0.5);
+    color: var(--color-on-fill);
+    box-shadow: inset 0 0 18px rgb(var(--danger-glow-rgb) / 0.24);
+  }
+
+  .light .alert-fire {
+    background: rgb(var(--fire-500-rgb) / 0.08);
+    border-color: rgb(var(--fire-500-rgb) / 0.3);
+    color: var(--fire-text);
+    box-shadow: inset 0 0 10px rgb(var(--fire-500-rgb) / 0.06);
+  }
+
+  .light .alert-water {
+    background: rgb(var(--water-500-rgb) / 0.08);
+    border-color: rgb(var(--water-500-rgb) / 0.3);
+    color: var(--water-text);
+    box-shadow: inset 0 0 10px rgb(var(--water-500-rgb) / 0.06);
+  }
+
+  .light .alert-earth {
+    background: rgb(var(--earth-500-rgb) / 0.08);
+    border-color: rgb(var(--earth-500-rgb) / 0.3);
+    color: var(--earth-text);
+    box-shadow: inset 0 0 10px rgb(var(--earth-500-rgb) / 0.06);
+  }
+
+  .light .alert-air {
+    background: rgb(var(--air-500-rgb) / 0.1);
+    border-color: rgb(var(--air-500-rgb) / 0.34);
+    color: var(--air-text);
+    box-shadow: inset 0 0 10px rgb(var(--air-500-rgb) / 0.08);
+  }
+
+  .light .alert-danger {
+    background: rgb(var(--danger-500-rgb) / 0.08);
+    border-color: rgb(var(--danger-500-rgb) / 0.3);
     color: var(--danger-text);
+    box-shadow: inset 0 0 10px rgb(var(--danger-500-rgb) / 0.06);
   }
 
   /* 90/8/2 Neutral-Backed Inline Alert with 2px Left Semantic Edge (Stage 5A) */
-  .alert-neutral {
+  .alert-neutral,
+  .light .alert-neutral {
     background: var(--color-surface-base);
     border-color: var(--color-border-default);
     border-left-width: 2px;
     color: var(--color-text-primary);
+    box-shadow: none;
   }
 
   .alert-neutral.alert-fire,
   .alert-neutral.alert-danger {
-    border-left-color: var(--fire-text);
+    border-left-color: var(--color-fire-glow);
+  }
+
+  .light .alert-neutral.alert-fire,
+  .light .alert-neutral.alert-danger {
+    border-left-color: var(--color-fire-500);
   }
 
   .alert-neutral.alert-water {
@@ -924,8 +1053,8 @@
 
   .modal {
     background: var(--color-surface-elevated);
-    border: 1px solid var(--color-fire-500);
-    box-shadow: var(--shadow-fire);
+    border: 1px solid var(--element-primary, var(--color-fire-500));
+    box-shadow: var(--elevation-4), inset 0 0 24px rgb(var(--glow-rgb, var(--fire-glow-rgb)) / calc(0.18 * var(--glow-strength, 1))), 0 0 36px rgb(var(--glow-ambient-rgb, var(--fire-500-rgb)) / calc(0.22 * var(--glow-strength, 1)));
     border-radius: var(--radius-xl);
     width: 90%;
     max-width: 540px;
@@ -947,7 +1076,7 @@
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 700;
-    color: var(--fire-text);
+    color: var(--color-text-primary);
   }
 
   .modal-close {
@@ -1019,24 +1148,45 @@
   }
 
   .hero-fire {
-    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--fire-glow-rgb) / 0.22) 0%, rgb(var(--fire-500-rgb) / 0.08) 45%, transparent 74%);
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--fire-glow-rgb) / 0.2) 0%, rgb(var(--fire-500-rgb) / 0.08) 42%, transparent 70%);
   }
 
   .hero-water {
-    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--water-glow-rgb) / 0.22) 0%, rgb(var(--water-500-rgb) / 0.08) 45%, transparent 74%);
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--water-glow-rgb) / 0.2) 0%, rgb(var(--water-500-rgb) / 0.08) 42%, transparent 70%);
   }
 
   .hero-earth {
-    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--earth-glow-rgb) / 0.22) 0%, rgb(var(--earth-500-rgb) / 0.08) 45%, transparent 74%);
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--earth-glow-rgb) / 0.2) 0%, rgb(var(--earth-500-rgb) / 0.08) 42%, transparent 70%);
   }
 
   .hero-air {
-    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--air-glow-rgb) / 0.22) 0%, rgb(var(--air-500-rgb) / 0.08) 45%, transparent 74%);
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--air-glow-rgb) / 0.2) 0%, rgb(var(--air-500-rgb) / 0.08) 42%, transparent 70%);
   }
 
   .hero-avatar,
   .hero-aether {
-    background: radial-gradient(ellipse 85% 68% at 50% 104%, rgb(var(--avatar-glow-rgb) / 0.18) 0%, rgb(var(--avatar-glow-rgb) / 0.06) 45%, transparent 74%);
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--avatar-glow-rgb) / 0.16) 0%, rgb(var(--avatar-glow-rgb) / 0.06) 42%, transparent 70%);
+  }
+
+  .light .hero-fire {
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--fire-glow-rgb) / 0.1) 0%, rgb(var(--fire-500-rgb) / 0.04) 42%, transparent 68%);
+  }
+
+  .light .hero-water {
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--water-glow-rgb) / 0.1) 0%, rgb(var(--water-500-rgb) / 0.04) 42%, transparent 68%);
+  }
+
+  .light .hero-earth {
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--earth-glow-rgb) / 0.1) 0%, rgb(var(--earth-500-rgb) / 0.04) 42%, transparent 68%);
+  }
+
+  .light .hero-air {
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--air-glow-rgb) / 0.11) 0%, rgb(var(--air-500-rgb) / 0.04) 42%, transparent 68%);
+  }
+
+  .light .hero-avatar,
+  .light .hero-aether {
+    background: radial-gradient(ellipse 74% 46% at 50% 66%, rgb(var(--avatar-glow-rgb) / 0.09) 0%, rgb(var(--avatar-glow-rgb) / 0.03) 42%, transparent 68%);
   }
 
   .hero-title {
@@ -1081,6 +1231,8 @@
     right: 0;
     pointer-events: none;
     z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%);
   }
 
   .hero-content-layer {
@@ -1121,7 +1273,7 @@
   }
 
   .pricing-featured .pricing-price {
-    color: var(--element-text, var(--fire-text));
+    color: var(--color-text-primary);
   }
 
   .pricing-ribbon {
@@ -1211,11 +1363,12 @@
 .code-block {
   background: var(--color-surface-void);
   border: 1px solid var(--color-border-subtle);
+  border-left: 2px solid var(--element-primary, var(--color-fire-500));
   border-radius: var(--radius-md);
   padding: var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  color: var(--fire-text);
+  color: var(--color-text-primary);
   overflow-x: auto;
   position: relative;
 }

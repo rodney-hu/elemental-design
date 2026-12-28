@@ -44,12 +44,12 @@
   --field-rgb: var(--fire-500-rgb); /* active focus halo channel for form controls */
 }
 .light {
-  --glow-strength: 0.75; /* @kind other · reduced glow multiplier on alabaster */
-  --shadow-fire: 0 0 22px rgb(var(--fire-500-rgb) / 0.16), 0 8px 36px rgb(var(--fire-glow-rgb) / 0.12); /* light-mode fire halo */
-  --shadow-water: 0 0 22px rgb(var(--water-500-rgb) / 0.16), 0 8px 36px rgb(var(--water-glow-rgb) / 0.12); /* light-mode water halo */
-  --shadow-earth: 0 0 22px rgb(var(--earth-500-rgb) / 0.16), 0 8px 36px rgb(var(--earth-glow-rgb) / 0.12); /* light-mode earth halo */
-  --shadow-air: 0 0 22px rgb(var(--air-500-rgb) / 0.18), 0 8px 36px rgb(var(--air-glow-rgb) / 0.14); /* light-mode air halo */
-  --shadow-avatar: 0 0 22px rgb(var(--water-500-rgb) / 0.16), 0 8px 36px rgb(var(--water-glow-rgb) / 0.12); /* light-mode avatar halo */
+  --glow-strength: 0.55; /* @kind other · reduced glow multiplier on alabaster */
+  --shadow-fire: 0 2px 18px rgb(var(--fire-500-rgb) / 0.09), 0 10px 36px rgb(var(--fire-glow-rgb) / 0.06); /* light-mode fire wash */
+  --shadow-water: 0 2px 18px rgb(var(--water-500-rgb) / 0.09), 0 10px 36px rgb(var(--water-glow-rgb) / 0.06); /* light-mode water wash */
+  --shadow-earth: 0 2px 18px rgb(var(--earth-500-rgb) / 0.09), 0 10px 36px rgb(var(--earth-glow-rgb) / 0.06); /* light-mode earth wash */
+  --shadow-air: 0 2px 18px rgb(var(--air-500-rgb) / 0.11), 0 10px 36px rgb(var(--air-glow-rgb) / 0.07); /* light-mode air wash */
+  --shadow-avatar: 0 2px 18px rgb(var(--water-500-rgb) / 0.09), 0 10px 36px rgb(var(--water-glow-rgb) / 0.06); /* light-mode avatar wash */
   --edge-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9); /* @kind shadow · crisp bright inner edge on alabaster */
   --elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(20, 20, 24, 0.06), 0 2px 8px rgba(20, 20, 24, 0.05); /* light resting shadow */
   --elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(20, 20, 24, 0.07), 0 10px 28px rgba(20, 20, 24, 0.08); /* light raised shadow */
@@ -78,8 +78,8 @@
 .glow-hover,.glow-fire-hover,.glow-water-hover,.glow-earth-hover,.glow-air-hover{transition:box-shadow var(--duration-base) var(--ease-enter),border-color var(--duration-base) var(--ease-enter),transform var(--duration-base) var(--ease-enter)}
 .glow-hover:hover,.glow-fire-hover:hover,.glow-water-hover:hover,.glow-earth-hover:hover,.glow-air-hover:hover{box-shadow:var(--_glow-hot);border-color:rgb(var(--glow-rgb,var(--fire-glow-rgb)) / 0.8)}
 .glow-sm{--glow-size:0.5}.glow-md{--glow-size:1}.glow-lg{--glow-size:1.6}.glow-xl{--glow-size:2.4}
-.light .glow,.light .glow-fire,.light .glow-water,.light .glow-earth,.light .glow-air,.light .glow-avatar,.light .glow-aether,.light.glow{box-shadow:0 0 calc(20px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.18 * var(--_s))),0 calc(6px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.12 * var(--_s)))}
-.light .glow-hover:hover,.light .glow-fire-hover:hover,.light .glow-water-hover:hover,.light .glow-earth-hover:hover,.light .glow-air-hover:hover{box-shadow:0 0 calc(24px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.24 * var(--_s))),0 calc(10px * var(--_g)) calc(42px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.16 * var(--_s)))}
+.light .glow,.light .glow-fire,.light .glow-water,.light .glow-earth,.light .glow-air,.light .glow-avatar,.light .glow-aether,.light.glow{box-shadow:0 2px calc(18px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.12 * var(--_s))),0 calc(8px * var(--_g)) calc(32px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.07 * var(--_s)))}
+.light .glow-hover:hover,.light .glow-fire-hover:hover,.light .glow-water-hover:hover,.light .glow-earth-hover:hover,.light .glow-air-hover:hover{box-shadow:0 2px calc(22px * var(--_g)) rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.18 * var(--_s))),0 calc(10px * var(--_g)) calc(38px * var(--_g)) rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.10 * var(--_s)))}
 
 .text-glow,.text-glow-fire,.text-glow-water,.text-glow-earth,.text-glow-air,.text-glow-avatar,.text-glow-aether{--_s:var(--glow-strength,1);text-shadow:0 0 12px rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.7 * var(--_s))),0 0 25px rgb(var(--glow-ambient-rgb,var(--fire-500-rgb)) / calc(0.45 * var(--_s)))}
 .text-glow-fire{--glow-rgb:var(--fire-glow-rgb);--glow-ambient-rgb:var(--fire-400-rgb)}
@@ -95,11 +95,16 @@
 .gradient-air{background:linear-gradient(135deg,var(--color-air-500) 0%,var(--color-air-400) 50%,var(--color-air-800) 100%)}
 .gradient-avatar{background:linear-gradient(135deg,var(--color-fire-500) 0%,var(--color-water-500) 33%,var(--color-earth-500) 66%,var(--color-air-500) 100%)}
 
-.bg-halo-fire{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--fire-glow-rgb) / 0.24) 0%,rgb(var(--fire-500-rgb) / 0.1) 44%,transparent 74%)}
-.bg-halo-water{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--water-glow-rgb) / 0.24) 0%,rgb(var(--water-500-rgb) / 0.1) 44%,transparent 74%)}
-.bg-halo-earth{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--earth-glow-rgb) / 0.24) 0%,rgb(var(--earth-500-rgb) / 0.1) 44%,transparent 74%)}
-.bg-halo-air{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--air-glow-rgb) / 0.24) 0%,rgb(var(--air-500-rgb) / 0.1) 44%,transparent 74%)}
-.bg-halo-avatar,.bg-halo-aether{background:radial-gradient(ellipse 85% 68% at 50% 104%,rgb(var(--avatar-glow-rgb) / 0.24) 0%,rgb(var(--avatar-glow-rgb) / 0.1) 44%,transparent 74%)}
+.bg-halo-fire{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--fire-glow-rgb) / 0.2) 0%,rgb(var(--fire-500-rgb) / 0.08) 42%,transparent 70%)}
+.bg-halo-water{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--water-glow-rgb) / 0.2) 0%,rgb(var(--water-500-rgb) / 0.08) 42%,transparent 70%)}
+.bg-halo-earth{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--earth-glow-rgb) / 0.2) 0%,rgb(var(--earth-500-rgb) / 0.08) 42%,transparent 70%)}
+.bg-halo-air{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--air-glow-rgb) / 0.2) 0%,rgb(var(--air-500-rgb) / 0.08) 42%,transparent 70%)}
+.bg-halo-avatar,.bg-halo-aether{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--avatar-glow-rgb) / 0.2) 0%,rgb(var(--avatar-glow-rgb) / 0.08) 42%,transparent 70%)}
+.light .bg-halo-fire{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--fire-glow-rgb) / 0.09) 0%,rgb(var(--fire-500-rgb) / 0.03) 42%,transparent 68%)}
+.light .bg-halo-water{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--water-glow-rgb) / 0.09) 0%,rgb(var(--water-500-rgb) / 0.03) 42%,transparent 68%)}
+.light .bg-halo-earth{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--earth-glow-rgb) / 0.09) 0%,rgb(var(--earth-500-rgb) / 0.03) 42%,transparent 68%)}
+.light .bg-halo-air{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--air-glow-rgb) / 0.1) 0%,rgb(var(--air-500-rgb) / 0.04) 42%,transparent 68%)}
+.light .bg-halo-avatar,.light .bg-halo-aether{background:radial-gradient(ellipse 72% 48% at 50% 68%,rgb(var(--avatar-glow-rgb) / 0.09) 0%,rgb(var(--avatar-glow-rgb) / 0.03) 42%,transparent 68%)}
 
 .element-fire{--glow-rgb:var(--fire-glow-rgb);--glow-ambient-rgb:var(--fire-500-rgb);--element-rgb:var(--fire-500-rgb);--element-primary:var(--color-fire-500);--element-hover:var(--color-fire-600);--element-active:var(--color-fire-700);--element-glow:rgb(var(--fire-500-rgb) / 0.4);--element-bg:rgb(var(--fire-500-rgb) / 0.08);--element-border:rgb(var(--fire-500-rgb) / 0.3);--element-text:var(--fire-text)}
 .element-water{--edge-light-rgb:var(--water-500-rgb);--glow-rgb:var(--water-glow-rgb);--glow-ambient-rgb:var(--water-500-rgb);--element-rgb:var(--water-500-rgb);--element-primary:var(--color-water-500);--element-hover:var(--color-water-600);--element-active:var(--color-water-700);--element-glow:rgb(var(--water-glow-rgb) / 0.4);--element-bg:rgb(var(--water-500-rgb) / 0.08);--element-border:rgb(var(--water-500-rgb) / 0.3);--element-text:var(--water-text)}
@@ -135,6 +140,8 @@
 .edge-light{position:relative;isolation:isolate;border-color:transparent!important}
 .edge-light::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--edge-angle),rgb(var(--edge-light-rgb) / 0.12) 0deg,rgb(var(--edge-light-rgb) / 0.12) 220deg,rgb(var(--edge-light-rgb) / 0.9) 300deg,rgb(var(--white-rgb) / 0.95) 320deg,rgb(var(--edge-light-rgb) / 0.12) 345deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .edge-light::after{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;pointer-events:none;background:conic-gradient(from var(--edge-angle),transparent 0deg,transparent 260deg,rgb(var(--edge-light-rgb) / 0.55) 315deg,transparent 350deg);filter:blur(14px);opacity:0.7}
+.light .edge-light::after{opacity:0.18;filter:blur(18px)}
+.light .edge-light::before{background:conic-gradient(from var(--edge-angle),rgb(var(--text-primary-rgb) / 0.08) 0deg,rgb(var(--text-primary-rgb) / 0.08) 225deg,rgb(var(--edge-light-rgb) / 0.65) 305deg,rgb(var(--edge-light-rgb) / 0.9) 322deg,rgb(var(--text-primary-rgb) / 0.08) 348deg)}
 
 /* Standard interactive planes: outer 1.5px perimeter rim only (Stage 6b-B). */
 [data-spotlight]{position:relative;isolation:isolate}
@@ -142,7 +149,8 @@
 [data-spotlight]::before{padding:1.5px;background:radial-gradient(calc(var(--spotlight-size) * 0.55) circle at var(--pointer-x) var(--pointer-y),rgb(var(--edge-light-rgb) / 0.9),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2}
 
 /* Featured section (max 1 per view): dual-layer external aura + 10% inner warmth (Stage 6b-C). */
-.surface-featured{position:relative;isolation:isolate;background-image:radial-gradient(120% 80% at 50% 104%,rgb(var(--edge-light-rgb) / 0.1) 0%,transparent 58%);border-color:rgb(var(--edge-light-rgb) / 0.34);box-shadow:var(--elevation-3),0 8px 30px rgb(var(--edge-light-rgb) / calc(0.18 * var(--glow-strength,1)))}
+.surface-featured{position:relative;isolation:isolate;background-image:radial-gradient(110% 76% at 50% 100%,rgb(var(--edge-light-rgb) / 0.16) 0%,transparent 62%);border-color:rgb(var(--edge-light-rgb) / 0.48);box-shadow:var(--elevation-3),inset 0 0 28px rgb(var(--glow-rgb,var(--fire-glow-rgb)) / calc(0.24 * var(--glow-strength,1))),0 10px 34px rgb(var(--edge-light-rgb) / calc(0.22 * var(--glow-strength,1)))}
+.light .surface-featured{background-image:radial-gradient(110% 72% at 50% 100%,rgb(var(--edge-light-rgb) / 0.06) 0%,transparent 60%);border-color:rgb(var(--text-primary-rgb) / 0.08);box-shadow:var(--elevation-2),inset 0 0 16px rgb(var(--edge-light-rgb) / 0.08),0 10px 30px rgb(var(--edge-light-rgb) / calc(0.12 * var(--glow-strength,1)))}
 
 /* ---- Micro-interactions: button sheen, fields, checkboxes, toggles, stat flash ---- */
 .btn{position:relative;overflow:hidden;isolation:isolate}
@@ -168,7 +176,7 @@
 .field-line{position:absolute;left:10%;right:10%;bottom:0;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgb(var(--field-rgb)) 25%,rgb(var(--field-rgb)) 75%,transparent);box-shadow:0 0 10px rgb(var(--field-rgb) / 0.6);transform:scaleX(0);transform-origin:left center;opacity:0;transition:transform var(--duration-moderate) var(--ease-enter),opacity var(--duration-fast) var(--ease-enter)}
 .field-control:focus-within .field-line{transform:scaleX(1);opacity:1}
 .field-label{transition:color var(--duration-fast) var(--ease-enter)}
-.field:focus-within .field-label{color:var(--field-text,var(--fire-text))}
+.field:focus-within .field-label{color:var(--color-text-primary)}
 
 .check{position:relative;display:inline-grid;place-items:center;flex:none}
 .check>.checkbox{appearance:none;-webkit-appearance:none;margin:0;grid-area:1/1;display:block;transition:background-color var(--duration-fast) var(--ease-enter),border-color var(--duration-fast) var(--ease-enter),box-shadow var(--duration-base) var(--ease-enter)}

@@ -6,98 +6,183 @@ import { NavLink } from '@ds/navigation/NavLink.jsx';
 import { Button } from '@ds/core/Button.jsx';
 import { Modal } from '@ds/feedback/Modal.jsx';
 import { useToasts, ToastStack } from '@ds/feedback/Toast.jsx';
-import LandingScreen from './screens/LandingScreen.jsx';
+import OverviewScreen from './screens/OverviewScreen.jsx';
+import FoundationsScreen from './screens/FoundationsScreen.jsx';
 import ComponentsScreen from './screens/ComponentsScreen.jsx';
-import DataScreen from './screens/DataScreen.jsx';
-import LandingBlocksScreen from './screens/LandingBlocksScreen.jsx';
-import BrandScreen from './screens/BrandScreen.jsx';
-import TweaksPanel from './TweaksPanel.jsx';
 
 const TABS = [
-  { path: '/', label: 'Colors' },
+  { path: '/', label: 'Overview' },
+  { path: '/foundations', label: 'Foundations' },
   { path: '/components', label: 'Components' },
-  { path: '/data', label: 'Data' },
-  { path: '/landing', label: 'Landing Blocks' },
-  { path: '/brand', label: 'Brand' },
 ];
+
+const SCOPES = [
+  { id: 'fire', label: 'Fire' },
+  { id: 'water', label: 'Water' },
+  { id: 'earth', label: 'Earth' },
+  { id: 'air', label: 'Air' },
+];
+
+const THEME_STORAGE_KEY = 'elemental-theme';
+
+function readInitialLight() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light';
+  } catch {
+    return false;
+  }
+}
 
 export default function App() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [light, setLight] = React.useState(false);
+  const [scope, setScope] = React.useState('fire');
+  const [light, setLight] = React.useState(readInitialLight);
   const [modal, setModal] = React.useState(false);
-  const [tweaksOpen, setTweaksOpen] = React.useState(false);
-  const { toasts, push, dismiss } = useToasts({ duration: 3500 });
   const [scrolled, setScrolled] = React.useState(false);
+  const { toasts, push, dismiss } = useToasts({ duration: 3500 });
 
   React.useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   React.useEffect(() => {
     document.body.classList.toggle('light', light);
+    document.documentElement.style.colorScheme = light ? 'light' : 'dark';
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, light ? 'light' : 'dark');
+    } catch {
+      // Ignore storage quota or private-mode errors.
+    }
   }, [light]);
 
-  const fireToast = () => push({ element: 'fire', title: 'Core Action Complete', message: 'Component action completed successfully.' });
+  const activeScopeLabel = SCOPES.find((s) => s.id === scope)?.label || 'Fire';
 
-  // Route changes run inside a view transition (crossfade + shared nav
-  // indicator). flushSync makes React commit before the "after" snapshot.
+  const triggerToast = () => push({
+    element: scope,
+    title: `${activeScopeLabel} Scope Updated`,
+    message: 'Token state synced across active surfaces and controls.',
+  });
+
+  const scrollToInstall = () => {
+    const scroll = () => {
+      const target = document.getElementById('install');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    if (pathname === '/') {
+      scroll();
+      return;
+    }
+    const swap = () => flushSync(() => navigate('/'));
+    if (window.ElementalMotion && !document.hidden) {
+      window.ElementalMotion.transition(swap).then(() => requestAnimationFrame(scroll));
+    } else {
+      swap();
+      requestAnimationFrame(scroll);
+    }
+  };
+
   const go = (path) => {
     if (path === pathname) return;
-    const swap = () => flushSync(() => { navigate(path); window.scrollTo(0, 0); });
-    // A hidden document can't run view transitions (they abort), so swap directly.
-    if (window.ElementalMotion && !document.hidden) window.ElementalMotion.transition(swap); else swap();
+    const swap = () => flushSync(() => {
+      navigate(path);
+      window.scrollTo(0, 0);
+    });
+    if (window.ElementalMotion && !document.hidden) {
+      window.ElementalMotion.transition(swap);
+    } else {
+      swap();
+    }
   };
+
   const onNavClick = (path) => (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     go(path);
   };
 
+  const renderScreen = () => {
+    if (pathname === '/foundations') {
+      return <FoundationsScreen scope={scope} onScopeChange={setScope} light={light} />;
+    }
+    if (pathname === '/components') {
+      return <ComponentsScreen scope={scope} onToast={triggerToast} onModal={() => setModal(true)} />;
+    }
+    return <OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} />;
+  };
+
   return (
-    <>
+    <div className={`app-shell element-${scope}`}>
       <Navbar
         scrolled={scrolled}
         onClick={(e) => { if (e.target.closest('.nav-brand')) onNavClick('/')(e); }}
-        brand={<span style={{ letterSpacing: 'var(--tracking-brand)' }}>ELEMENTAL <span className="brand-wordmark" style={{ color: 'var(--fire-link)', fontWeight: 800 }}>DESIGN</span></span>}
+        brand={<span style={{ letterSpacing: 'var(--tracking-brand)', fontWeight: 800 }}>ELEMENTAL</span>}
         actions={<>
-          <Button variant="outline" size="sm" onClick={() => setLight(!light)}>{light ? 'Dark Mode' : 'Light Mode'}</Button>
-          <Button variant="outline" size="sm" burst={false} aria-expanded={tweaksOpen} aria-controls="tweaks" onClick={() => setTweaksOpen(!tweaksOpen)}>Tweaks</Button>
-          <Button size="sm" onClick={() => go('/landing')}>Get Presets</Button>
+          <div className="scope-pill" role="group" aria-label="Element scope">
+            {SCOPES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="scope-btn"
+                data-scope={item.id}
+                aria-pressed={scope === item.id}
+                onClick={() => setScope(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            element={scope}
+            aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
+            onClick={() => setLight((prev) => !prev)}
+          >
+            {light ? 'Dark' : 'Light'}
+          </Button>
+          <Button size="sm" element={scope} onClick={scrollToInstall}>Install</Button>
         </>}
       >
         {TABS.map((t) => (
-          <NavLink key={t.path} href={t.path} active={pathname === t.path} onClick={onNavClick(t.path)}>{t.label}</NavLink>
+          <NavLink key={t.path} href={t.path} active={pathname === t.path} onClick={onNavClick(t.path)}>
+            {t.label}
+          </NavLink>
         ))}
       </Navbar>
 
       <div data-page key={pathname}>
         <Routes>
-          <Route path="/" element={<LandingScreen onToast={fireToast} onModal={() => setModal(true)} />} />
-          <Route path="/components" element={<ComponentsScreen onModal={() => setModal(true)} />} />
-          <Route path="/data" element={<DataScreen />} />
-          <Route path="/landing" element={<LandingBlocksScreen />} />
-          <Route path="/brand" element={<BrandScreen onNavigate={go} />} />
-          <Route path="*" element={<LandingScreen onToast={fireToast} onModal={() => setModal(true)} />} />
+          <Route path="/" element={<OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} />} />
+          <Route path="/foundations" element={<FoundationsScreen scope={scope} onScopeChange={setScope} light={light} />} />
+          <Route path="/components" element={<ComponentsScreen scope={scope} onToast={triggerToast} onModal={() => setModal(true)} />} />
+          <Route path="*" element={renderScreen()} />
         </Routes>
       </div>
 
-      <footer className="footer">Elemental Design — dark-first, token-driven, four elements.</footer>
+      <footer className="footer">
+        <div className="footer-inner">
+          <span>Elemental v2.0.0 — Tailwind CSS v4 + 24 React primitives.</span>
+          <span className="meta-label">{activeScopeLabel} scope · {light ? 'Warm Alabaster' : 'Dark Obsidian'}</span>
+        </div>
+      </footer>
 
-      <TweaksPanel open={tweaksOpen} onClose={() => setTweaksOpen(false)} />
-
-      <Modal open={modal} title="Confirm Scope Update" onClose={() => setModal(false)}
+      <Modal
+        open={modal}
+        title="Confirm Scope Update"
+        onClose={() => setModal(false)}
         footer={<>
-          <Button variant="ghost" size="sm" onClick={() => setModal(false)}>Cancel</Button>
-          <Button size="sm" onClick={() => setModal(false)}>Apply Change</Button>
-        </>}>
-        Applying this update syncs active tokens across dark obsidian and alabaster light surfaces.
+          <Button variant="ghost" size="sm" element={scope} onClick={() => setModal(false)}>Cancel</Button>
+          <Button size="sm" element={scope} onClick={() => { setModal(false); triggerToast(); }}>Apply Change</Button>
+        </>}
+      >
+        Applying this update propagates the {activeScopeLabel} scope across buttons, focus rings, borders, and active surfaces in both themes.
       </Modal>
 
       <ToastStack toasts={toasts} onDismiss={dismiss} />
-    </>
+    </div>
   );
 }

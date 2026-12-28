@@ -13,8 +13,8 @@ const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const PORT = Number(process.env.A11Y_PORT || 4179);
 const BASE = `http://localhost:${PORT}`;
-const ROUTES = ['/', '/components', '/data', '/landing', '/brand'];
-const MOBILE_ROUTES = ['/', '/landing', '/components'];
+const ROUTES = ['/', '/foundations', '/components'];
+const MOBILE_ROUTES = ['/', '/foundations', '/components'];
 const CAPTURE_DIR = process.env.CAPTURE_DIR || '';
 if (CAPTURE_DIR) mkdirSync(CAPTURE_DIR, { recursive: true });
 
@@ -90,9 +90,9 @@ try {
       if (theme === 'light') await page.evaluate(() => document.body.classList.add('light'));
     };
     for (const route of ROUTES) { await open(route); await scan(page, `${theme} ${route}`); }
-    await open('/');
+    await open('/components');
     await page.getByRole('button', { name: 'Trigger Toast' }).click();
-    await page.getByRole('button', { name: 'Open Modal' }).click();
+    await page.getByRole('button', { name: 'Open Modal' }).first().click();
     await page.waitForTimeout(600);
     await scan(page, `${theme} modal + toast`);
     await open('/components');

@@ -7,10 +7,8 @@
   var root = document.documentElement;
   root.classList.add('motion-ready');
 
-  /* Reduced motion: no tilt, parallax, edge-light orbit, bursts or view
-     transitions. Read live, so changing the OS setting applies at once. */
-  var rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  function reduced() { return !!(rmq && rmq.matches); }
+  /* Keep all motion running continuously regardless of OS reduced-motion setting. */
+  function reduced() { return false; }
 
   var REVEAL = '[data-reveal],[data-stagger],[data-choreo]';
   var seenBy = {};
@@ -29,7 +27,7 @@
     entries.forEach(function (e) {
       if (e.isIntersecting) reveal(e.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.02, rootMargin: '0px 0px -2% 0px' });
 
   /* Anything the viewport has already moved PAST never gets a forward crossing
      of the threshold — anchor jumps, restored scroll, tab switches and fast
@@ -39,7 +37,7 @@
     for (var i = pendingReveal.length - 1; i >= 0; i--) {
       var el = pendingReveal[i];
       var r = el.getBoundingClientRect();
-      if (r.top <= 0 || r.bottom <= window.innerHeight * 0.92) reveal(el);
+      if (r.top <= window.innerHeight * 0.96) reveal(el);
     }
   }
 
@@ -177,6 +175,7 @@
       setTimeout(function () { el.classList.add('is-revealed'); }, 120);
     });
     onScroll();
+    requestAnimationFrame(catchUp);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });

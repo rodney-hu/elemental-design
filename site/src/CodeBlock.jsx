@@ -14,7 +14,7 @@ export default function CodeBlock({ children }) {
       <Button variant="ghost" size="sm" burst={false} className="copy-btn" style={copied ? { color: 'var(--color-earth-400)' } : undefined} onClick={copy}>
         {copied ? 'Copied!' : 'Copy'}
       </Button>
-      <pre style={{ margin: 0 }}><code>{children}</code></pre>
+      <pre tabIndex={0} style={{ margin: 0 }}><code>{children}</code></pre>
     </div>
   );
 }

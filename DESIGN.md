@@ -15,17 +15,17 @@ colors:
   surface-raised: "#181a20"
   surface-elevated: "#21242c"
   surface-overlay: "#2a2e38"
-  light-surface-void: "#e5e3df"
-  light-surface-base: "#eceae6"
-  light-surface-raised: "#f3f1ee"
-  light-surface-elevated: "#f9f8f6"
+  light-surface-void: "#f6f5f2"
+  light-surface-base: "#ffffff"
+  light-surface-raised: "#efede9"
+  light-surface-elevated: "#f8f7f4"
   light-surface-overlay: "#ffffff"
   light-text-primary: "#141416"
   light-text-secondary: "#4b4a50"
   light-text-muted: "#5c5b62"
-  light-border-subtle: "#dad7d2"
-  light-border-default: "#c7c3bd"
-  light-border-strong: "#9c9791"
+  light-border-subtle: "#e8e6e2"
+  light-border-default: "#d6d3ce"
+  light-border-strong: "#a8a49e"
   light-air-text: "#6e5900"
   text-primary: "#f3f4f6"
   text-secondary: "#9ca3af"
@@ -255,7 +255,7 @@ Elemental Design is a **Luminous Obsidian Minimalism** design system for web app
 - **Visual philosophy (Obsidian & Energy):** Energy is never created or destroyed; it transforms, flows, and radiates. Deep obsidian surfaces and generous negative space carry ~90% of every view, while color behaves as contained bottom-up light (rising thermal halos, crisp `1px` specular edges, and controlled perimeter glow) rather than flat paint or loud neon.
 - **Audience & tone:** Builders, founders, and operators who want quiet, disciplined, architectural interfaces. Copy is direct, grounded, and systems-first ("Activate Core", "Read Spec", "Begin Sequence"), avoiding corporate filler and literal fandom cosplay.
 - **Elemental modes (abstracted, single-scope):** **Fire** (`#aa0000`) is the default dominant element; **Water** (`#0088e0`), **Earth** (`#27ae34`), and **Air** (`#e6bf00`) act as switchable view scopes or micro-semantic status signals; **Aether** (currently tokenized as `avatar`, `#00ffff`) is reserved for one peak transition or focal moment per view.
-- **Themes:** Dark obsidian is the default (`:root`). Adding `.light` switches surfaces to crisp warm alabaster (`#e5e3df` to `#ffffff`) with dark ink and clean soft halos so luminous energy stays visible in daylight.
+- **Themes:** Dark obsidian is the default (`:root`). Adding `.light` switches surfaces to warm alabaster (`#f6f5f2` to `#ffffff`) with dark ink and airy soft-tinted washes so luminous energy stays crisp in daylight.
 
 ## Style Foundations
 
@@ -276,12 +276,12 @@ All colors are authored ONCE as space-separated RGB channel triplets (`--fire-50
 - **Air (`#e6bf00`, observed):** Warning and highlight states; filled Air buttons use dark ink (`#0d0d0d`) on `#b89700`–`#e6bf00` for contrast.
 - **Elemental State (`#00ffff`, Avatar, observed):** One restrained cyan highlight (`aether`) per view.
 - **Neutral & Registry Aliases (`neutral: #969696`, `error: #aa0000`, `success` → `earth`, `warning` → `air`, `info` → `water`, derived):** Registry aliases mapped from `text-muted`, `fire-500`, and element tokens.
-- **Surfaces (dark Deep Void Specular Obsidian → `.light` crisp warm alabaster, observed 5-tier luminance scale):**
-  - `void` `#030304` → `#e5e3df` (page canvas)
-  - `base` `#0f1014` → `#eceae6` (resting cards, navbar, sidebar)
-  - `raised` `#181a20` → `#f3f1ee` (inputs, table headers, hover surfaces)
-  - `elevated` `#21242c` → `#f9f8f6` (modals, toggle tracks)
-  - `overlay` `#2a2e38` → `#ffffff` (tooltips, mobile nav drawer)
+- **Surfaces (dark Deep Void Specular Obsidian → `.light` editorial warm alabaster, observed 5-tier luminance scale):**
+  - `void` `#030304` → `#f6f5f2` (page canvas)
+  - `base` `#0f1014` → `#ffffff` (resting cards, navbar, sidebar)
+  - `raised` `#181a20` → `#efede9` (recessed inputs, wells, table headers)
+  - `elevated` `#21242c` → `#f8f7f4` (modals, sheets, toggle tracks)
+  - `overlay` `#2a2e38` → `#ffffff` (tooltips, popovers, mobile nav drawer)
 - **Translucent theme tokens:** `--surface-nav`, `--surface-glass`, `--surface-glass-border`, and `--surface-scrim` derive from active surface triplets and flip automatically under `.light`.
 - **WCAG AA Fire Text Rule:** `fire-500` (`#aa0000`) is reserved for fills, borders, glows, and `.light` alabaster text (`>= 6.0:1`). On dark surfaces, `--fire-text`, `--fire-link`, `--danger-text`, and `--danger-link` use **`#ff6060`** (clearing WCAG 2.1 AA `>= 4.59:1` across all five dark Deep Void Specular tiers up to `surface-overlay` `#2a2e38`). Under `.light`, `--air-text` shifts to `#6e5900` (`>= 5.2:1` across all alabaster surfaces and tints).
 
@@ -317,14 +317,14 @@ Core 2-font architectural stack (**Modern Quiet-Luxury Sans**): `Inter` (`400`-`
 
 Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top highlights rather than heavy opaque drop shadows.
 
-- **Colored Halos (`.glow-*` / `--shadow-*`):** A tight `20px` core in the element's `-glow` step (`35%` alpha) plus a `60px` ambient bloom in its `500` step (`18%` alpha), scaled by `--glow-strength` (`1` dark, `0.75` light). In `.light` mode on crisp warm alabaster, halos stay soft luminous glows at lower opacity instead of heavy drop shadows.
+- **Colored Halos (`.glow-*` / `--shadow-*`):** A tight `20px` core in the element's `-glow` step (`35%` alpha) plus a `60px` ambient bloom in its `500` step (`18%` alpha), scaled by `--glow-strength` (`1` dark, `0.55` light). In `.light` mode on warm alabaster, halos shift into airy soft-tinted washes with hairline neutral borders (`rgba(20, 20, 22, 0.08)`).
 - **Elevation Scale (`.elevation-0` through `.elevation-4`):** Stacks a `1px` top inner highlight (`--edge-highlight`), a key shadow, and an ambient shadow: `0` flat, `1` resting card, `2` raised/hovered card (`.elevation-lift` animates `1` → `3` on hover), `3` popover/dropdown, `4` modal. Compose with element glows via `--elevation-glow`.
 - **Glass Tiers:** `.glass-thin` (`8px` blur, chips/tooltips), `.glass` (`16px` blur, cards/nav), `.glass-thick` (`28px` blur, modals/sheets) with backdrop saturation.
 
 ## Shapes
 
 - **Tight Radius Scale:** `4px` (`sm`, checkboxes/nav links/tooltips), `6px` (`md`, buttons/inputs), `10px` (`lg`, cards/stat cards/tables), `12px` (`xl`, modals/pricing cards). Only badges and toggle switches use `9999px` (`full`). Never round cards past `12px`.
-- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1a1c22` dark / `#dad7d2` light) to `default` (`#282b34` / `#c7c3bd`) and `strong` (`#3a3e4a` / `#9c9791`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
+- **1px Border Cadence:** Neutral borders step from `--color-border-subtle` (`#1a1c22` dark / `#e8e6e2` light) to `default` (`#282b34` / `#d6d3ce`) and `strong` (`#3a3e4a` / `#a8a49e`). Elemental containers use `30%` alpha borders that brighten to `70%` on hover; solid buttons carry a `15%` white top/inner edge (`--fill-edge`).
 - **Directional Accents:** Left-border accents appear in one place only — `.sidebar-item-active` (`3px solid var(--color-fire-500)`).
 
 ## Components
@@ -358,13 +358,13 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 - **Don't** combine `.border-gradient`, `.edge-light`, and `[data-spotlight]` on the same element (all three draw on `::before`). Never apply `[data-spotlight]` to `.gradient-*` backgrounds. `[guard: check-tokens]`
 - **Don't** use `.edge-light` on more than one featured surface per view, or stack `data-reveal`, `data-tilt`, and `.motion-gradient-drift` on a single element. `[design-review]`
 - **Don't** introduce icon fonts, SVG icon packs, or emojis into UI labels; the system uses text labels, `×`, and `↑`/`↓` deltas. `[guard: check-tokens]`
-- **Don't** write raw `ease`, `.3s`, or literal `#hex` / `rgba()` values inside component CSS/JSX or duplicate raw hexes in READMEs; reference tokens and respect `prefers-reduced-motion`. `[guard: check-tokens + check-docs]`
+- **Don't** write raw `ease`, `.3s`, or literal `#hex` / `rgba()` values inside component CSS/JSX or duplicate raw hexes in READMEs; reference tokens for all motion and color values. `[guard: check-tokens + check-docs]`
 
 ## Glows & Materials
 
 All material utilities in `src/elemental-materials.css` (`design-system/tokens/materials.css`) are opt-in and follow the **Ascending Flame Core** light model:
 
-- **Bottom-Up Rising Thermal Halos:** Ambient page/section glow rises from the bottom center (`50% 104%`, `33%` glow core + `18%` inner hearth fading cleanly into the upper obsidian void) so upper negative space stays dark and calm. `.text-glow` / `.text-glow-<el>` is reserved for hero titles and stat values only.
+- **Bottom-Up Rising Thermal Halos:** Ambient page/section glow rises softly and dissolves cleanly to `transparent` inside its container (with vertical mask fading on parallax layers and `[data-halo-bloom]`) so upper negative space stays dark and calm with zero horizontal seams. Display headlines and KPI digits stay razor sharp with zero colored `text-shadow` bloom by default (`Hero` `glowTitle={false}`).
 - **Dual-Lit Planes:** Elevated and featured surfaces pair an overhead `1px` white top specular highlight (`--edge-highlight`) with a bottom-up `1px` elemental ember rim.
 - **Split Flow Placement (Featured vs. Interactive):**
   - **Featured Section (max 1 per view):** Dual-layer physical light combining a breathing external under-aura, a subtle `7s` traveling `1px` outer perimeter rim, and a whisper-quiet `8-11%` internal bottom-up glass reflection.
@@ -373,7 +373,7 @@ All material utilities in `src/elemental-materials.css` (`design-system/tokens/m
 
 ## Motion & Interaction States
 
-`design-system/tokens/motion.css`, `design-system/tokens/materials.css`, and `design-system/assets/motion.js` implement **one unified, calm, five-state energy flow** (`idle`, `focus`, `active`, `complete`, `error`). Element color scopes shift hue only; motion physics stay constant across Fire, Water, Earth, Air, and Aether. All motion fails open if JS is absent and halts immediately under `prefers-reduced-motion: reduce`.
+`design-system/tokens/motion.css`, `design-system/tokens/materials.css`, and `design-system/assets/motion.js` implement **one unified, calm, five-state energy flow** (`idle`, `focus`, `active`, `complete`, `error`). Element color scopes shift hue only; motion physics stay constant across Fire, Water, Earth, Air, and Aether. All motion fails open if JS is absent and runs continuously at rest without a reduced-motion kill switch.
 
 | State | Trigger | Timing / Cycle | Behavior |
 | :--- | :--- | :--- | :--- |

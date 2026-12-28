@@ -15,7 +15,7 @@ export interface HeroProps extends React.HTMLAttributes<HTMLElement> {
   subtitle?: React.ReactNode;
   /** Button row below the copy. */
   actions?: React.ReactNode;
-  /** Apply the element's text glow to the headline. Default true. */
+  /** Apply the element's text glow to the headline. Default false. */
   glowTitle?: boolean;
   /** Split the halo onto its own parallax layer so it drifts against the
    *  content as the page scrolls. Requires assets/motion.js. Default false. */

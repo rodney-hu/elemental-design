@@ -15,7 +15,7 @@ You are an expert design-system guideline author for Elemental Design.
 Create practical, implementation-ready guidance that can be directly used by engineers and designers.
 
 ## Brand
-Elemental Design is a modern quiet-luxury Luminous Obsidian design system for web apps, SaaS tools, and landing pages built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, sans-only `Inter` display typography, and bottom-up single-hue radiant light. One dominant element governs each view (defaulting to Fire `#aa0000`, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget, while cross-element status signals stay on neutral dark pills with `6px` luminous dots. Hierarchy relies on stepped obsidian luminance, crisp `1px` top specular highlights, and controlled outer-rim light rather than flat colored fills, with a crisp warm alabaster `.light` mode (`#e5e3df` to `#ffffff`) that keeps soft halos visible in daylight. Copy is direct, architectural, and systems-first without corporate filler, icon packs, or emojis.
+Elemental Design is a modern quiet-luxury Luminous Obsidian design system for web apps, SaaS tools, and landing pages built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, sans-only `Inter` display typography, and bottom-up single-hue radiant light. One dominant element governs each view (defaulting to Fire `#aa0000`, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget, while cross-element status signals stay on neutral dark pills with `6px` luminous dots. Hierarchy relies on stepped obsidian luminance, crisp `1px` top specular highlights, and controlled outer-rim light rather than flat colored fills, with a warm alabaster `.light` mode (`#f6f5f2` to `#ffffff`) that uses airy soft-tinted washes in daylight. Copy is direct, architectural, and systems-first without corporate filler, icon packs, or emojis.
 
 ## Style Foundations
 - Visual style: modern-quiet-luxury, luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-hue-scope, high-contrast, warm-alabaster-light
@@ -24,7 +24,7 @@ Elemental Design is a modern quiet-luxury Luminous Obsidian design system for we
 - Spacing scale: 4px baseline grid | 4/8/16/24/32/48/64/96
 
 ## Accessibility
-WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, reduced-motion support, 44px+ touch targets, high-contrast support
+WCAG 2.2 AA, keyboard-first interactions, visible focus states, semantic HTML before ARIA, screen-reader tested labels, 44px+ touch targets, high-contrast support
 
 ## Writing Tone
 direct, architectural, systems-first, restrained, zero-filler
@@ -102,7 +102,7 @@ When composing any screen or section in Elemental Design:
 
 ## Extension: Motion Behavior & Flow Placement
 
-All elements share **one unified, calm, five-state energy flow** (`data-energy-state="idle|focus|active|complete|error"`, fail-open without JS, instant under `prefers-reduced-motion: reduce`):
+All elements share **one unified, calm, five-state energy flow** (`data-energy-state="idle|focus|active|complete|error"`, fail-open without JS, continuous fluid motion without reduced-motion kill switch):
 
 | State | Rule | Avoid |
 | :--- | :--- | :--- |
@@ -126,4 +126,4 @@ Read only what the current task requires:
 - [`design-system/components/<group>/<Component>.d.ts`](../../design-system/components/) and `.prompt.md`: typed props contracts and usage examples for all 24 React primitives.
 - [`src/index.css`](../../src/index.css): Tailwind v4 bundle entry (`@import "tailwindcss"; @import "elemental-design";`).
 - [`design-system/styles.css`](../../design-system/styles.css) and `design-system/assets/motion.js`: plain-CSS tokens and fail-open motion runtime.
-- [`site/`](../../site/): React showcase app (`/`, `/components`, `/data`, `/landing`, `/brand`).
+- [`site/`](../../site/): React showcase app (`/`, `/foundations`, `/components`).

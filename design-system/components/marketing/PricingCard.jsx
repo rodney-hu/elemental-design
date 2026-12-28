@@ -10,7 +10,7 @@ export function PricingCard({ tier, name, price, period = '/mo', description, fe
       {ribbon && <div className="pricing-ribbon">{ribbon}</div>}
       {tier}
       <h3 className="pricing-name">{name}</h3>
-      <div className={['pricing-price', featured && 'text-glow-' + element].filter(Boolean).join(' ')}>
+      <div className="pricing-price">
         {price} <span className="pricing-period">{period}</span>
       </div>
       {description && <p className="pricing-desc">{description}</p>}

@@ -11,10 +11,8 @@
   var root = document.documentElement;
   root.classList.add('motion-ready');
 
-  /* Reduced motion: no tilt, parallax, edge-light orbit, bursts or view
-     transitions. Read live, so changing the OS setting applies at once. */
-  var rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  function reduced() { return !!(rmq && rmq.matches); }
+  /* Keep all motion running continuously regardless of OS reduced-motion setting. */
+  function reduced() { return false; }
 
   var REVEAL = '[data-reveal],[data-stagger],[data-choreo]';
   var seenBy = {};
@@ -33,7 +31,7 @@
     entries.forEach(function (e) {
       if (e.isIntersecting) reveal(e.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.02, rootMargin: '0px 0px -2% 0px' });
 
   /* Anything the viewport has already moved PAST never gets a forward crossing
      of the threshold — anchor jumps, restored scroll, tab switches and fast
@@ -43,7 +41,7 @@
     for (var i = pendingReveal.length - 1; i >= 0; i--) {
       var el = pendingReveal[i];
       var r = el.getBoundingClientRect();
-      if (r.top <= 0 || r.bottom <= window.innerHeight * 0.92) reveal(el);
+      if (r.top <= window.innerHeight * 0.96) reveal(el);
     }
   }
 
@@ -181,6 +179,7 @@
       setTimeout(function () { el.classList.add('is-revealed'); }, 120);
     });
     onScroll();
+    requestAnimationFrame(catchUp);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -491,7 +490,7 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 	}
 	//#endregion
 	//#region design-system/components/marketing/Hero.jsx
-	function Hero({ element: elementProp = "fire", eyebrow, title, subtitle, actions, glowTitle = true, parallaxHalo = false, children, className = "", ...rest }) {
+	function Hero({ element: elementProp = "fire", eyebrow, title, subtitle, actions, glowTitle = false, parallaxHalo = false, children, className = "", ...rest }) {
 		const element = resolveElement(elementProp, "fire", false);
 		const halo = "hero-" + element;
 		const content = /* @__PURE__ */ react.default.createElement(react.default.Fragment, null, eyebrow && /* @__PURE__ */ react.default.createElement("div", { className: "hero-eyebrow" }, eyebrow), /* @__PURE__ */ react.default.createElement("h1", { className: ["hero-title", glowTitle && "text-glow-" + element].filter(Boolean).join(" ") }, title), subtitle && /* @__PURE__ */ react.default.createElement("p", { className: "hero-subtitle" }, subtitle), children, actions && /* @__PURE__ */ react.default.createElement("div", { className: "hero-actions" }, actions));
@@ -736,7 +735,6 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 			tabIndex: -1,
 			className: cls.filter(Boolean).join(" "),
 			"data-state": state,
-			style: { "--elevation-glow": "var(--shadow-fire)" },
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": title ? titleId : void 0,
@@ -839,7 +837,7 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 			].filter(Boolean).join(" "),
 			...spotlight && !featured ? { "data-spotlight": "" } : {},
 			...rest
-		}, ribbon && /* @__PURE__ */ react.default.createElement("div", { className: "pricing-ribbon" }, ribbon), tier, /* @__PURE__ */ react.default.createElement("h3", { className: "pricing-name" }, name), /* @__PURE__ */ react.default.createElement("div", { className: ["pricing-price", featured && "text-glow-" + element].filter(Boolean).join(" ") }, price, " ", /* @__PURE__ */ react.default.createElement("span", { className: "pricing-period" }, period)), description && /* @__PURE__ */ react.default.createElement("p", { className: "pricing-desc" }, description), features.length > 0 && /* @__PURE__ */ react.default.createElement("ul", { className: "pricing-features" }, features.map((f, i) => /* @__PURE__ */ react.default.createElement("li", { key: i }, f))), action);
+		}, ribbon && /* @__PURE__ */ react.default.createElement("div", { className: "pricing-ribbon" }, ribbon), tier, /* @__PURE__ */ react.default.createElement("h3", { className: "pricing-name" }, name), /* @__PURE__ */ react.default.createElement("div", { className: "pricing-price" }, price, " ", /* @__PURE__ */ react.default.createElement("span", { className: "pricing-period" }, period)), description && /* @__PURE__ */ react.default.createElement("p", { className: "pricing-desc" }, description), features.length > 0 && /* @__PURE__ */ react.default.createElement("ul", { className: "pricing-features" }, features.map((f, i) => /* @__PURE__ */ react.default.createElement("li", { key: i }, f))), action);
 	}
 	//#endregion
 	//#region design-system/components/forms/Select.jsx
@@ -884,32 +882,23 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 	}
 	//#endregion
 	//#region design-system/components/data/StatCard.jsx
-	var TINT = {
-		fire: "var(--fire-text)",
-		water: "var(--water-text)",
-		earth: "var(--earth-text)",
-		air: "var(--air-text)",
-		avatar: "var(--avatar-text)",
-		danger: "var(--danger-text)",
-		none: "var(--color-text-primary)"
-	};
-	var GLOW = {
-		fire: "text-glow-fire",
-		water: "text-glow-water",
-		earth: "text-glow-earth",
-		air: "text-glow-air",
-		avatar: "text-glow-avatar",
-		danger: "text-glow-fire",
-		none: ""
-	};
 	var BORDER = {
-		fire: "rgb(var(--fire-500-rgb) / 0.3)",
-		water: "rgb(var(--water-500-rgb) / 0.3)",
-		earth: "rgb(var(--earth-500-rgb) / 0.3)",
-		air: "rgb(var(--air-500-rgb) / 0.3)",
-		avatar: "rgb(var(--avatar-glow-rgb) / 0.3)",
-		danger: "rgb(var(--danger-500-rgb) / 0.3)",
+		fire: "rgb(var(--fire-500-rgb) / 0.4)",
+		water: "rgb(var(--water-500-rgb) / 0.4)",
+		earth: "rgb(var(--earth-500-rgb) / 0.4)",
+		air: "rgb(var(--air-500-rgb) / 0.4)",
+		avatar: "rgb(var(--avatar-glow-rgb) / 0.4)",
+		danger: "rgb(var(--danger-500-rgb) / 0.4)",
 		none: "var(--color-border-subtle)"
+	};
+	var INSET_GLOW = {
+		fire: "inset 0 0 18px rgb(var(--fire-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+		water: "inset 0 0 18px rgb(var(--water-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+		earth: "inset 0 0 18px rgb(var(--earth-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+		air: "inset 0 0 18px rgb(var(--air-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+		avatar: "inset 0 0 18px rgb(var(--avatar-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+		danger: "inset 0 0 18px rgb(var(--danger-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))",
+		none: void 0
 	};
 	function parse(v) {
 		if (typeof v === "number") return {
@@ -938,7 +927,7 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 		return p.pre + s + p.post;
 	}
 	var easeOut = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-	var reducedMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	var reducedMotion = () => false;
 	function StatCard({ label, value, delta, element: elementProp, countUp = true, flash = true, duration = 1100, className = "", style, ...rest }) {
 		const element = resolveElement(elementProp, "none");
 		const cardRef = react.default.useRef(null);
@@ -987,9 +976,14 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 		react.default.useEffect(() => () => cancelAnimationFrame(raf.current), []);
 		return /* @__PURE__ */ react.default.createElement("div", {
 			ref: cardRef,
-			className: ["stat-card", className].filter(Boolean).join(" "),
+			className: [
+				"stat-card",
+				element !== "none" && "element-" + element,
+				className
+			].filter(Boolean).join(" "),
 			style: {
 				borderColor: BORDER[element],
+				boxShadow: INSET_GLOW[element],
 				...style
 			},
 			onAnimationEnd: (e) => {
@@ -998,11 +992,11 @@ var ElementalUIDesignSystem_5d6c38 = (function(exports, react) {
 			...rest
 		}, /* @__PURE__ */ react.default.createElement("span", { className: "stat-label" }, label), /* @__PURE__ */ react.default.createElement("span", {
 			ref: valRef,
-			className: ["stat-value", GLOW[element]].filter(Boolean).join(" "),
-			style: { color: TINT[element] }
+			className: "stat-value",
+			style: { color: "var(--color-text-primary)" }
 		}, parsed ? fmt(parsed, parsed.n) : value), delta && /* @__PURE__ */ react.default.createElement("span", {
 			className: "stat-delta",
-			style: element === "none" ? void 0 : { color: TINT[element] }
+			style: { color: "var(--color-text-secondary)" }
 		}, delta));
 	}
 	//#endregion

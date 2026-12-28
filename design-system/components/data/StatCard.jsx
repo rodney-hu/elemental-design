@@ -1,10 +1,17 @@
 import React from 'react';
 import { resolveElement } from '../elements.js';
 
-/* Text reads the per-element text tokens, which pass contrast in both themes. */
-const TINT = { fire: 'var(--fire-text)', water: 'var(--water-text)', earth: 'var(--earth-text)', air: 'var(--air-text)', avatar: 'var(--avatar-text)', danger: 'var(--danger-text)', none: 'var(--color-text-primary)' };
-const GLOW = { fire: 'text-glow-fire', water: 'text-glow-water', earth: 'text-glow-earth', air: 'text-glow-air', avatar: 'text-glow-avatar', danger: 'text-glow-fire', none: '' };
-const BORDER = { fire: 'rgb(var(--fire-500-rgb) / 0.3)', water: 'rgb(var(--water-500-rgb) / 0.3)', earth: 'rgb(var(--earth-500-rgb) / 0.3)', air: 'rgb(var(--air-500-rgb) / 0.3)', avatar: 'rgb(var(--avatar-glow-rgb) / 0.3)', danger: 'rgb(var(--danger-500-rgb) / 0.3)', none: 'var(--color-border-subtle)' };
+/* Values stay crisp white/charcoal inside an element-scoped border & inner glow. */
+const BORDER = { fire: 'rgb(var(--fire-500-rgb) / 0.4)', water: 'rgb(var(--water-500-rgb) / 0.4)', earth: 'rgb(var(--earth-500-rgb) / 0.4)', air: 'rgb(var(--air-500-rgb) / 0.4)', avatar: 'rgb(var(--avatar-glow-rgb) / 0.4)', danger: 'rgb(var(--danger-500-rgb) / 0.4)', none: 'var(--color-border-subtle)' };
+const INSET_GLOW = {
+  fire: 'inset 0 0 18px rgb(var(--fire-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))',
+  water: 'inset 0 0 18px rgb(var(--water-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))',
+  earth: 'inset 0 0 18px rgb(var(--earth-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))',
+  air: 'inset 0 0 18px rgb(var(--air-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))',
+  avatar: 'inset 0 0 18px rgb(var(--avatar-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))',
+  danger: 'inset 0 0 18px rgb(var(--danger-glow-rgb) / calc(0.16 * var(--glow-strength, 1)))',
+  none: undefined,
+};
 
 /* "1,420 L/s" -> { pre:'', n:1420, dec:0, comma:true, post:' L/s' } */
 function parse(v) {
@@ -19,7 +26,7 @@ function fmt(p, n) {
   return p.pre + s + p.post;
 }
 const easeOut = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
-const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = () => false;
 
 export function StatCard({ label, value, delta, element: elementProp, countUp = true, flash = true, duration = 1100, className = '', style, ...rest }) {
   /* Neutral unless an element is given. */
@@ -65,10 +72,10 @@ export function StatCard({ label, value, delta, element: elementProp, countUp = 
   React.useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   return (
-    <div ref={cardRef} className={['stat-card', className].filter(Boolean).join(' ')} style={{ borderColor: BORDER[element], ...style }} onAnimationEnd={(e) => { if (e.target === cardRef.current) e.currentTarget.removeAttribute('data-flash'); }} {...rest}>
+    <div ref={cardRef} className={['stat-card', element !== 'none' && 'element-' + element, className].filter(Boolean).join(' ')} style={{ borderColor: BORDER[element], boxShadow: INSET_GLOW[element], ...style }} onAnimationEnd={(e) => { if (e.target === cardRef.current) e.currentTarget.removeAttribute('data-flash'); }} {...rest}>
       <span className="stat-label">{label}</span>
-      <span ref={valRef} className={['stat-value', GLOW[element]].filter(Boolean).join(' ')} style={{ color: TINT[element] }}>{parsed ? fmt(parsed, parsed.n) : value}</span>
-      {delta && <span className="stat-delta" style={element === 'none' ? undefined : { color: TINT[element] }}>{delta}</span>}
+      <span ref={valRef} className="stat-value" style={{ color: 'var(--color-text-primary)' }}>{parsed ? fmt(parsed, parsed.n) : value}</span>
+      {delta && <span className="stat-delta" style={{ color: 'var(--color-text-secondary)' }}>{delta}</span>}
     </div>
   );
 }
