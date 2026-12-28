@@ -408,7 +408,7 @@ Tokens and stylesheets organize into five clear architectural categories:
 
 ## Agent Quick-Start
 
-Install via a versioned tag (`npm install github:rodney-hu/elemental-design#v2.0.0`), import the stylesheet in Tailwind v4, and import React primitives from `elemental-design/components`:
+Install via a versioned tag (`npm install github:rodney-hu/elemental-design#v2.0.1`), import the stylesheet in Tailwind v4, and import React primitives from `elemental-design/components`:
 
 ```css
 @import "tailwindcss";

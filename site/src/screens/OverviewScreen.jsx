@@ -45,7 +45,7 @@ const ENERGY_STATES = [
   },
 ];
 
-const INSTALL_SNIPPET = `npm install github:rodney-hu/elemental-design#v2.0.0
+const INSTALL_SNIPPET = `npm install github:rodney-hu/elemental-design#v2.0.1
 @import "elemental-design";
 import { Button, Card, Badge } from "elemental-design/components";`;
 

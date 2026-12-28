@@ -1,6 +1,6 @@
 {
   "name": "elemental-design",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Elemental Design: a dark-first elemental design system for Tailwind CSS v4",
   "type": "module",
   "main": "src/index.css",

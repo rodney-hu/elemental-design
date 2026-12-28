@@ -171,7 +171,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>Elemental v2.0.0 — Tailwind CSS v4 + 24 React primitives.</span>
+          <span>Elemental v2.0.1 — Tailwind CSS v4 + 24 React primitives.</span>
           <span className="meta-label">{activeScopeLabel} scope · {light ? 'Warm Alabaster' : 'Dark Obsidian'}</span>
         </div>
       </footer>

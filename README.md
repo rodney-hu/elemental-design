@@ -16,7 +16,7 @@ A **Luminous Obsidian Minimalism** design system for web apps, landing pages, an
 Install a versioned release tag (never pin a moving branch):
 
 ```bash
-npm install github:rodney-hu/elemental-design#v2.0.0
+npm install github:rodney-hu/elemental-design#v2.0.1
 ```
 
 Import the stylesheet in your main CSS:
