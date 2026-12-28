@@ -52,15 +52,17 @@ const ENERGY_STATES = [
 ];
 
 const MOTION_TOKENS = [
-  { token: '--duration-instant', value: '120ms', use: 'Tiny color and opacity shifts' },
-  { token: '--duration-fast', value: '240ms', use: 'Hover lift, press, and focus border' },
-  { token: '--duration-base', value: '320ms', use: 'Toggles, tooltips, dropdowns' },
+  { token: '--duration-instant', value: '120ms', use: 'Tiny color, opacity shifts, and press scale' },
+  { token: '--duration-fast', value: '240ms', use: 'Hover lift, focus, tooltips, popovers, dropdowns' },
+  { token: '--duration-base', value: '320ms', use: 'Toggles and compact overlay transitions' },
   { token: '--duration-moderate', value: '500ms', use: 'Modals, toasts, cards' },
-  { token: '--duration-slow', value: '560ms', use: 'Scroll reveals (24px rise)' },
-  { token: '--duration-energy-idle', value: '6000ms', use: 'Resting ambient breath cycle' },
-  { token: '--ease-enter', value: 'cubic-bezier(0.16, 1, 0.3, 1)', use: 'Arriving UI (expo-out)' },
-  { token: '--ease-exit', value: 'cubic-bezier(0.7, 0, 0.84, 0)', use: 'Departing UI at 0.7x duration' },
-  { token: '--ease-standard', value: 'cubic-bezier(0.65, 0, 0.35, 1)', use: 'Continuous sweeps and moves' },
+  { token: '--duration-slow', value: '560ms', use: 'Marketing scroll reveals (24px rise)' },
+  { token: '--choreo-step', value: '75ms', use: 'Cascade beat (capped at 5 stagger steps)' },
+  { token: '--duration-energy-idle', value: '6000ms', use: 'Resting ambient breath (max 1 featured surface)' },
+  { token: '--ease-enter', value: 'cubic-bezier(0.16, 1, 0.3, 1)', use: 'Arriving UI and in-place exits (0.7x)' },
+  { token: '--ease-exit', value: 'cubic-bezier(0.7, 0, 0.84, 0)', use: 'Off-screen departures (toast, page) at 0.7x' },
+  { token: '--ease-standard', value: 'cubic-bezier(0.65, 0, 0.35, 1)', use: 'Continuous sweeps and on-screen moves' },
+  { token: '--ease-spring', value: 'linear(...)', use: 'Small tactile controls only (toggle, check, delta)' },
 ];
 
 export default function FoundationsScreen({ scope, onScopeChange, light }) {
@@ -235,7 +237,7 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
         <div className="sec-head" data-reveal>
           <p className="mono-kicker">Motion Lab</p>
           <h2 id="motion-heading">Five-State Physics &amp; Choreography</h2>
-          <p>All four element scopes share one calm timing scale and stay continuously alive at rest.</p>
+          <p>All four element scopes share one calm timing scale and degrade gracefully under reduced motion.</p>
         </div>
 
         <Card element={scope} data-energy-state={energyState} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }} data-reveal>
@@ -283,7 +285,7 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
               2. Heading arrives next (beat 1)
             </h3>
             <p data-choreo-role="body" style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
-              3. Supporting copy follows at one 1.5x stagger beat (beat 2).
+              3. Supporting copy follows at one 75ms stagger beat (beat 2).
             </p>
             <div data-choreo-role="action">
               <Button type="button" size="sm" element={scope} onClick={replayChoreo}>4. Primary action lands last</Button>

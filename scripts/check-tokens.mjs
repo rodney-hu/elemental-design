@@ -87,6 +87,56 @@ for (const rel of ['src/elemental-components.css', 'src/index.css']) {
   }
 }
 
+// 3b. No transition: all, omitted transition properties, layout-property animations, or scale(0) in CSS.
+const LAYOUT_ANIM_PROPS = new Set([
+  'width', 'height', 'top', 'right', 'bottom', 'left',
+  'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
+  'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+  'border-width', 'font-size',
+]);
+const OMITTED_TRANSITION_PROP_RE = /^(?:var\(--duration|calc\(|0?\.\d+s\b|\d+ms\b|\d+s\b)/;
+const SCALE_ZERO_RE = /(?<![a-zA-Z-])scale\(\s*0(?:\s*,\s*0)?\s*\)/;
+
+for (const file of [...cssIn('src'), ...cssIn('design-system/tokens')]) {
+  const rel = relative(root, file);
+  const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, prop, value] of css.matchAll(/(?<=[{;\n])\s*(transition|transition-property)\s*:\s*([^;{}]+)/g)) {
+    const trimmed = value.trim();
+    if (/^(?:none|initial|inherit|unset)$/i.test(trimmed)) continue;
+    if (prop === 'transition-property') {
+      for (const rawItem of splitTopLevelCommas(trimmed)) {
+        const tok = rawItem.trim().toLowerCase();
+        if (tok === 'all') problems.push(`${rel}: \`transition-property: ${trimmed}\` uses disallowed \`all\`; name exact properties`);
+        if (LAYOUT_ANIM_PROPS.has(tok)) problems.push(`${rel}: \`transition-property: ${trimmed}\` animates layout property \`${tok}\``);
+      }
+      continue;
+    }
+    for (const rawItem of splitTopLevelCommas(trimmed)) {
+      const firstToken = rawItem.trim().split(/\s+/)[0]?.toLowerCase() || '';
+      if (firstToken === 'all' || OMITTED_TRANSITION_PROP_RE.test(firstToken)) {
+        problems.push(`${rel}: \`transition: ${trimmed}\` uses \`all\` or omits property name; list exact properties`);
+      } else if (LAYOUT_ANIM_PROPS.has(firstToken)) {
+        problems.push(`${rel}: \`transition: ${trimmed}\` animates layout property \`${firstToken}\``);
+      }
+    }
+  }
+  for (const [, kfName, kfBody] of css.matchAll(/@keyframes\s+([a-zA-Z0-9_-]+)\s*\{((?:[^{}]*|\{[^{}]*\})*)\}/g)) {
+    for (const [, kfProp] of kfBody.matchAll(/(?:^|[;{\n])\s*([a-zA-Z-]+)\s*:/g)) {
+      if (LAYOUT_ANIM_PROPS.has(kfProp.toLowerCase())) {
+        problems.push(`${rel}: @keyframes \`${kfName}\` animates layout property \`${kfProp}\``);
+      }
+    }
+    if (SCALE_ZERO_RE.test(kfBody)) {
+      problems.push(`${rel}: @keyframes \`${kfName}\` uses disallowed \`scale(0)\`; start from scale(0.9-0.97)`);
+    }
+  }
+  if (['src/elemental-motion.css', 'src/elemental-animations.css', 'design-system/tokens/motion.css'].includes(rel)) {
+    if (SCALE_ZERO_RE.test(css)) {
+      problems.push(`${rel}: uses disallowed \`scale(0)\`; start from scale(0.9-0.97)`);
+    }
+  }
+}
+
 // 4. Component & showcase JSX checks: no literal colors, arbitrary Tailwind, icon packs, emojis, inline .brush, or static ::before conflicts.
 const compJsx = walk(join(root, 'design-system/components'), ['.jsx', '.js', '.tsx', '.ts']);
 for (const file of compJsx) {
@@ -108,6 +158,10 @@ for (const file of [...compJsx, ...walk(join(root, 'site/src'), ['.jsx', '.tsx']
   const lines = readFileSync(file, 'utf8').split('\n');
   lines.forEach((line, i) => {
     const ln = i + 1;
+    const uncommented = line.replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+    if (/\btransition-all\b/.test(uncommented)) {
+      problems.push(`${rel}:${ln}: Tailwind \`transition-all\` is disallowed; specify exact transition properties`);
+    }
     if (/<span\b[^>]*\bclassName\s*=\s*["'][^"']*\bbrush\b/.test(line)) {
       problems.push(`${rel}:${ln}: inline <span className="...brush..."> breaks standalone .brush rule`);
     }
@@ -146,6 +200,8 @@ if (!existsSync(motionJsPath)) {
       if (!m) continue;
       jsTokens[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
     }
+    const normMotionVal = (v) =>
+      v?.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
     const MOTION_PARITY = [
       ['durInstant', '--duration-instant', (v) => `${v}ms`],
       ['durFast', '--duration-fast', (v) => `${v}ms`],
@@ -159,15 +215,16 @@ if (!existsSync(motionJsPath)) {
       ['easeEnter', '--ease-enter', (v) => v],
       ['easeExit', '--ease-exit', (v) => v],
       ['easeStandard', '--ease-standard', (v) => v],
+      ['easeSpring', '--ease-spring', (v) => v],
     ];
     for (const [jsKey, cssVar, fmt] of MOTION_PARITY) {
       if (!(jsKey in jsTokens)) {
         problems.push(`design-system/assets/motion.js: MOTION_TOKENS missing \`${jsKey}\``);
         continue;
       }
-      const expected = fmt(jsTokens[jsKey]).replace(/\s+/g, '');
-      const srcVal = resolveCssToken(src, cssVar)?.replace(/\s+/g, '');
-      const dsVal = resolveCssToken(ds, cssVar)?.replace(/\s+/g, '');
+      const expected = normMotionVal(fmt(jsTokens[jsKey]));
+      const srcVal = normMotionVal(resolveCssToken(src, cssVar));
+      const dsVal = normMotionVal(resolveCssToken(ds, cssVar));
       if (srcVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== src ${cssVar}=${srcVal}`);
       if (dsVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== design-system ${cssVar}=${dsVal}`);
     }
@@ -254,17 +311,19 @@ for (const [aetherVar, avatarVar] of AETHER_PARITY) {
   }
 }
 
-// 5c. Ban legacy jarring and retired per-element animations on default component or motion rules
-const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle|tide|air-float)\b/;
-for (const rel of ['src/elemental-components.css', 'src/elemental-motion.css']) {
+// 5c. Ban retired legacy animations, keyframes, and utility classes across shipped CSS
+const LEGACY_ANIM_RE = /\b(?:ember-flicker|ember-pulse|water-flow|earth-rumble|avatar-state-cycle|tide|air-float|animate-ember|animate-water-flow|animate-earth-rumble|animate-air-float|animate-avatar-state)\b/;
+for (const rel of [
+  'src/elemental-components.css',
+  'src/elemental-motion.css',
+  'src/elemental-animations.css',
+  'design-system/tokens/components.css',
+  'design-system/tokens/motion.css',
+]) {
   const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  // Strip @keyframes definitions so only actual animation/variable bindings are checked
-  const withoutKeyframes = css.replace(/@keyframes\s+[a-zA-Z0-9_-]+\s*\{(?:[^{}]*|\{[^{}]*\})*\}/g, '');
-  for (const [, prop, val] of withoutKeyframes.matchAll(/(?<=[{;\n])\s*(animation|--element-idle)\s*:\s*([^;{}]+)/g)) {
-    const m = val.match(LEGACY_ANIM_RE);
-    if (m) {
-      problems.push(`${rel}: default rule binds deprecated legacy animation \`${m[0]}\` in \`${prop}\``);
-    }
+  const m = css.match(LEGACY_ANIM_RE);
+  if (m) {
+    problems.push(`${rel}: contains deprecated legacy animation \`${m[0]}\``);
   }
 }
 

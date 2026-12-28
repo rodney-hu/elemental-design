@@ -48,17 +48,17 @@ The voice is confident, in-world, and slightly theatrical. Product nouns are rep
 
 **Transparency and blur.** Blur is used in three places only: the navbar (85% base + `blur(12px)`), glass cards (`blur(16px)`), and the modal backdrop (80% black + `blur(8px)`). Alpha tints follow a consistent ladder: 8% for hover washes, 10–15% for badge and alert fills, 30–40% for borders.
 
-**Animation.** Easing is `cubic-bezier(0.16,1,0.3,1)` for interactions (0.2s) and `ease` for glows (0.25s). Ambient loops are slow and never jumpy: `ember-pulse` 3s, `air-float` 4s (8px rise), `water-flow` 6s (background position), `avatar-state-cycle` 8s linear (border and glow cycle through all four elements). `earth-rumble` is a 0.3s hover-only shake. Entrances: `fade-in-up` 0.4s (16px rise) and `scale-in` 0.25s (0.95 → 1). No bounce, no spring.
+**Animation.** All element scopes share one unified five-state energy flow (`data-energy-state="idle|focus|active|complete|error"`): `idle` (`6000ms` calm breathing, max 1 featured surface per view), `focus` (`4200ms` cycle / `240ms` `--ease-enter` lift), `active` (`2800ms` diagonal sweep), `complete` (`1100ms` settle), and static `error` (`2px` left edge bar). Retired v1 loops (`ember-pulse`, `air-float`, `water-flow`, `avatar-state-cycle`, `earth-rumble`) are removed. Entrances: `.animate-fade-in-up` (`--duration-moderate`, `--travel-md` rise) and `.animate-scale-in` (`--duration-moderate`, `0.95` to `1`).
 
-**Motion (scroll and pointer choreography).** A second, richer motion layer sits on top of those ambient loops — `tokens/motion.css` plus the runtime in `assets/motion.js`. It is tuned *cinematic*: 700ms base duration, 40px reveal travel, the same expo-out easing as the rest of the system, and no bounce or spring anywhere. Five effects, each opt-in via a data attribute:
+**Motion (scroll and pointer choreography).** `tokens/motion.css` plus the runtime in `assets/motion.js` add opt-in marketing choreography (`560ms` `--duration-slow`, `24px` rise, `75ms` stagger capped at 5 steps):
 
-- **Scroll reveal** — `data-reveal` fades an element up 40px on viewport entry (12% threshold, fires once). `data-stagger` on a container does the same to its children with a 90ms cascade, so grids arrive as a wave.
-- **Halo bloom** — `data-halo-bloom` drives a `--bloom` channel from 0 to 1 as the element crosses the viewport centre; the section's radial halo rides it in both alpha (peak 0.26) and scale, so a section ignites as it arrives. Pass an element name (`data-halo-bloom="water"`) to retint.
-- **Parallax layers** — `data-parallax="0.35"` separates halo from content by depth over an 80px range. Transform only; never `top` or margin.
-- **Magnetic tilt** — `data-tilt` rotates a card up to ±7° toward the pointer and tracks a 420px specular sheen across it. 90ms linear while tracking, 320ms expo on release.
-- **Gradient drift** — `.motion-gradient-drift` crawls an oversized elemental gradient over 18s (32s for the `-slow` variant), giving ambient life with no visible loop point.
+- **Scroll reveal & stagger:** `data-reveal` fades an element up on viewport entry. `data-stagger` cascades children with `--i` capped at `5` (`<= 375ms` max delay). `data-clip-reveal` (`up|down|left|right`) and `data-path-draw` (SVG `pathLength="100"`) activate through the same observer.
+- **Native scroll-driven primitives:** `[data-scroll-progress]`, `[data-scroll-reveal]`, and `[data-scroll-parallax]` use `@supports (animation-timeline: view())` with `linear` timing and `prefers-reduced-motion: no-preference`.
+- **Halo bloom:** `data-halo-bloom` drives `--bloom` from `0` to `1` as the element crosses the viewport centre.
+- **Parallax & tilt:** `data-parallax` separates layers over `--motion-parallax-range` (`80px`), and `data-tilt` tracks pointer tilt up to `7deg`.
+- **Gradient drift:** `.motion-gradient-drift` crawls an oversized gradient over `18s` (`32s` for `-slow`).
 
-The runtime adds `.motion-ready` to `<html>`, so nothing is hidden if the script fails to load, and it re-scans on DOM mutation so React-rendered screens are picked up automatically. All animations run continuously without a reduced-motion kill switch.
+The runtime adds `.motion-ready` to `<html>`, so nothing is hidden if the script fails to load, and re-scans on DOM mutation while pruning disconnected nodes and running `orbit()` lazily only when visible `.edge-light` surfaces exist. Motion degrades gracefully under `prefers-reduced-motion: reduce`: opacity, color, and `data-energy-state` cues remain legible while spatial travel, stagger delays, parallax, tilt, and continuous loops pause.
 
 **Motion restraint.** The brand reads premium because motion is slow and sparse. One bloom per section, one reveal per content block, tilt on card grids only. Do not stack reveal, tilt and drift on the same element.
 
@@ -74,20 +74,13 @@ The runtime adds `.motion-ready` to `<html>`, so nothing is hidden if the script
 
 `tokens/motion.css`.
 
-- **Durations are chosen by distance travelled:** instant 120ms (color/opacity), fast 200ms (hover, press, focus), base 320ms (toggles, tooltips, dropdowns), moderate 500ms (cards, modals, toasts), slow 700ms (section reveals, the cinematic default), slower 1100ms (hero entrances), ambient 6s (idle loops). Exits run at `--duration-exit-ratio` (0.7×) of their enter duration.
-- **Four easings:** `--ease-enter` (expo-out, for arrivals), `--ease-exit` (expo-in, for departures), `--ease-standard` (in-out, for on-screen moves) and `--ease-spring` (`linear()` overshoot and settle). Don't write raw `ease` or `.3s`. `--ease-out-expo` and `--motion-*` remain as aliases.
-- **Exits:** `.animate-scale-out` and `.animate-fade-out-down` mirror their enter animations.
+- **Durations are chosen by distance and frequency:** keyboard/100+x/day actions run at `0ms`. Frequent Product UI stays under `300ms`: instant `120ms` (color/opacity/press scale), fast `240ms` (hover, focus, tooltips, popovers, dropdowns). Occasional overlays use base `320ms` and moderate `500ms` (modals, toasts, cards). Marketing reveals use slow `560ms`, slower `1100ms` (heroes), and ambient `6000ms` (max 1 featured surface). Exits run at `--duration-exit-ratio` (`0.7x`) of their enter duration.
+- **Four easings:** `--ease-enter` (expo-out, arrivals and in-place exits), `--ease-exit` (expo-in, off-screen departures like `toast-out` and `page-out`), `--ease-standard` (in-out, on-screen moves and sweeps) and `--ease-spring` (`linear()` overshoot, small tactile controls and rare state confirmations only). Never write raw `ease` or `.3s`.
+- **Exits:** `.animate-scale-out` and `.animate-fade-out-down` mirror their enter animations using `--ease-enter` at `0.7x`.
 
-### Element personalities
+### Unified five-state energy flow
 
-Each `.element-*` scope, plus `.btn-<el>` and `.card-<el>`, retunes the shared channels (`--motion-duration`, `--motion-ease`, `--motion-rise`, `--motion-stagger`, `--ui-duration`, `--ui-ease`, `--ui-lift`, `--ui-press`, `--ui-press-scale`). Reveals, hovers and presses inside a scope then move in character.
-
-- **Fire:** 560ms, expo-out, 28px rise, 160ms snappy UI, presses to 0.97. Idle: ember flicker.
-- **Water:** 950ms sine, 44px rise, 420ms UI, 2px lift. Idle: tide.
-- **Earth:** 620ms quart-out, 14px rise, no hover lift, presses sink 2px with a rumble. No idle.
-- **Air:** 900ms spring, 56px rise, 480ms spring UI, 4px lift. Idle: float.
-
-Add `.ui-motion` to any custom interactive surface to inherit the personality. Add `.element-idle` for the element's idle signature (hero marks and featured surfaces only).
+All `.element-*` scopes share one calm motion physics. Element scopes shift hue only; `[data-energy-state="idle|focus|active|complete|error"]` communicates state (`idle` breathing max 1 featured surface per view, `focus` tighter halo and lift, `active` diagonal sweep, `complete` calm settle, `error` static `2px` left edge bar). Add `.ui-motion` to custom interactive surfaces (hover lift is gated behind `@media (hover: hover) and (pointer: fine)` while `:active` press scale stays ungated).
 
 ## Micro-interactions
 
@@ -101,20 +94,20 @@ Add `.ui-motion` to any custom interactive surface to inherit the personality. A
 
 ### Choreography
 
-`tokens/transitions.css`. Mark a container with `data-choreo` and tag its pieces with `data-choreo-role`. They arrive in order: **surface** (0), **heading** (1), **body** and **media** (2), then **action** (3). Beats are `--choreo-step` apart (1.5× the active element's stagger). The container reveals on scroll and needs `assets/motion.js`.
+`tokens/motion.css`. Mark a container with `data-choreo` and tag its pieces with `data-choreo-role`. They arrive in order: **surface** (0), **heading** (1), **body** and **media** (2), then **action** (3). Beats are `--choreo-step` apart (`75ms`, equal to `--motion-stagger`). The container reveals on scroll and needs `assets/motion.js`.
 
 - **Travel by size:** `--travel-xs` 4px (tooltips, badges, popovers), `-sm` 8px (buttons, inputs, text lines), `-md` 16px (cards, toasts, modals), `-lg` 32px (sections, media), `-xl` 56px (hero).
-- **Concurrency:** at most three groups in motion per viewport, one hero moment per view, one or two idle loops visible.
-- **Never animate:** the navbar, text while it's being read, table rows on sort or filter (flash the changed cell instead), the focus ring's position.
+- **Concurrency:** one entrance per container, at most three groups in motion per viewport, one hero moment per view, max one featured `.edge-light` / `idle` loop visible.
+- **Never animate:** keyboard shortcuts, command palettes, the navbar, text while it is being read, table rows on sort or filter (flash the changed cell instead), the focus ring position.
 
 ### Exits & overlays
 
-Exits use `--ease-exit` at 0.7× of the enter duration and never stagger. Components flip `data-state="open"` to `"closed"`, wait, then unmount.
+In-place exits (`.modal`, `.popover`, `.tooltip-text`) use `--ease-enter` at `0.7x` of their enter duration for immediate frame-1 response and never stagger. Off-screen departures (`toast-out`, `page-out`) use `--ease-exit` at `0.7x`. Components flip `data-state="open"` to `"closed"`, wait, then unmount.
 
-- **Modal:** the backdrop fades and the surface rises 16px and scales from 0.97. The header, body and footer follow one beat apart. With `open={false}`, it scales out over about 350ms before unmounting. Escape closes it.
-- **Tooltip:** there's a 120ms hover delay before entry, and it leaves immediately. It slides 4px toward the trigger. Use `side="top|bottom"`.
-- **Popover / dropdown:** `.popover` with `data-side` and `data-align` grows from the edge that touches its trigger. Use `.popover-item` for rows.
-- **Toast stack:** use `.toast-stack > .toast-slot[data-state] > .toast-slot-inner > .toast-pad > .alert.toast`. Slot heights animate, so neighbours glide to make room and close the gap. Remove a toast 600ms after setting `closed`.
+- **Modal:** the backdrop fades and the surface rises `16px` and scales from `0.97`. The header, body and footer follow one beat apart. With `open={false}`, it scales out over `350ms` (`EXIT_MS = 360` in `Modal.jsx`) before unmounting. Escape closes it.
+- **Tooltip:** `120ms` hover intent before entry (`--duration-fast` `240ms`), leaves in `168ms` (`0.7x`). Hover reveal is gated behind `@media (hover: hover) and (pointer: fine)`; `:focus-within` stays ungated. Use `side="top|bottom"`.
+- **Popover / dropdown:** `.popover` with `data-side` and `data-align` uses interruptible CSS transitions + `@starting-style` (`240ms` enter, `168ms` exit, `EXIT_MS = 180` in `Menu.jsx`) with `visibility: hidden; pointer-events: none` when closed. Use `.popover-item` for rows.
+- **Toast stack:** use `.toast-stack > .toast-slot[data-state] > .toast-slot-inner > .toast-pad > .alert.toast`. Slot heights animate, so neighbours glide to make room and close the gap. Remove a toast `600ms` after setting `closed`.
 
 ### Page transitions
 
@@ -206,6 +199,6 @@ No slide template exists in the source, so no sample slides were authored.
 
 ## Caveats
 
-- **Continuous motion.** Animations, drifting halos, parallax, tilt, and edge-light orbits run continuously without a `prefers-reduced-motion: reduce` kill switch.
+- **Graceful reduced motion.** Under `prefers-reduced-motion: reduce`, opacity, color, and `data-energy-state` border cues remain legible while spatial travel, stagger delays, parallax, tilt, scroll-scrubs, and continuous sweeps/orbits pause cleanly (including `StatCard` count-up and `motion.js` `orbit()`).
 - **Fonts.** `Inter` and `JetBrains Mono` load from the Google CDN. **Cinzel** (`SIL OFL`, `assets/fonts/LICENSE-Cinzel.txt`) and **Elemental Brush** (released as Avatar Airbender by FontGet.com) are vendored in `assets/fonts/`. Elemental Brush is free for personal and commercial use, with a FontGet.com credit required if the font file is redistributed (`assets/fonts/LICENSE-AvatarAirbender.txt`); it is a display face with limited glyph coverage, so check any new brush string at size.
 - **System lockup vs. personal brand.** Elemental Design's own lockup is plain `Inter` type (`ELEMENTAL DESIGN`); Rodney Hu's synced personal brand assets live in `site/src/brand/`.

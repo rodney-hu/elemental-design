@@ -122,9 +122,11 @@
     transition: box-shadow var(--duration-base) var(--motion-ease), transform var(--duration-base) var(--motion-ease);
   }
 
-  .elevation-lift:hover {
-    box-shadow: var(--elevation-3), var(--elevation-glow, 0 0 transparent);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .elevation-lift:hover {
+      box-shadow: var(--elevation-3), var(--elevation-glow, 0 0 transparent);
+      transform: translateY(-2px);
+    }
   }
 
   /* ---- Glass tiers ----
@@ -305,9 +307,11 @@
     transition: transform 0s linear var(--duration-slow);
   }
 
-  .btn:hover::after {
-    transform: translateX(110%);
-    transition: transform calc(var(--ui-duration) * 3.2) var(--ease-standard);
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::after {
+      transform: translateX(110%);
+      transition: transform calc(var(--ui-duration) * 3.2) var(--ease-standard);
+    }
   }
 
   .btn-outline, .btn-ghost {
@@ -320,24 +324,6 @@
 
   .btn-no-sheen::after, .btn:disabled::after {
     display: none;
-  }
-
-  /* ---- Click burst layer (particles spawned by design-system/assets/motion.js) ---- */
-  .em-burst-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2147483000;
-    overflow: visible;
-  }
-
-  .em-burst-layer>i {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: block;
-    border-radius: 50%;
-    will-change: transform, opacity;
   }
 
   /* ---- Fields: focus bloom + underline sweep ----

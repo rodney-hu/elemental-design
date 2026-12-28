@@ -56,7 +56,32 @@ const consumerDeclared = collectDeclaredVars(consumerCssFiles);
 const knownTokens = new Set([...elementalTokens, ...consumerDeclared]);
 
 const ELEMENTAL_PREFIX_RE = /^--(?:color|space|radius|duration|dur|ease|text|font|shadow|surface|fire|water|earth|air|avatar|aether|danger|leading|tracking|weight|gutter|max-width|glow|elevation|glass|grain|edge-light|spotlight|fill|ui|motion|travel|choreo|field)-/;
-const LEGACY_ANIM_RE = /\b(?:ember-flicker|earth-rumble|avatar-state-cycle|tide|air-float|animate-ember|animate-earth-rumble|animate-avatar-state|animate-air-float|animate-water-flow)\b/;
+const LEGACY_ANIM_RE = /\b(?:ember-flicker|ember-pulse|water-flow|earth-rumble|avatar-state-cycle|tide|air-float|animate-ember|animate-earth-rumble|animate-avatar-state|animate-air-float|animate-water-flow)\b/;
+const LAYOUT_ANIM_PROPS = new Set([
+  'width', 'height', 'top', 'right', 'bottom', 'left',
+  'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
+  'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+  'border-width', 'font-size',
+]);
+const OMITTED_TRANSITION_PROP_RE = /^(?:var\(--duration|calc\(|0?\.\d+s\b|\d+ms\b|\d+s\b)/;
+const SCALE_ZERO_RE = /(?<![a-zA-Z-])scale\(\s*0(?:\s*,\s*0)?\s*\)/;
+
+function splitTopLevelCommas(str) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      parts.push(str.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(str.slice(start).trim());
+  return parts.filter(Boolean);
+}
 
 function parseAllow(line) {
   if (!line) return new Set();
@@ -84,9 +109,27 @@ for (const file of sourceFiles) {
     // Strip CSS block comments preserving line numbers
     const stripped = raw.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
     const lines = stripped.split('\n');
+    let inKeyframes = false;
+    let kfDepth = 0;
     lines.forEach((line, i) => {
       const ln = i + 1;
+      const legHdr = line.match(/@keyframes\s+([a-zA-Z0-9_-]+)/);
+      if (legHdr) {
+        const legMatch = legHdr[1].match(LEGACY_ANIM_RE);
+        if (legMatch) report(rel, ln, 'no-legacy-animation', `deprecated legacy @keyframes \`${legMatch[0]}\``, rawLines);
+      }
+      if (!inKeyframes && /@keyframes\b/.test(line)) {
+        inKeyframes = true;
+        kfDepth = 0;
+      }
+      const opens = (line.match(/\{/g) || []).length;
+      const closes = (line.match(/\}/g) || []).length;
+      const wasInKeyframes = inKeyframes;
+      if (inKeyframes) {
+        kfDepth += opens - closes;
+      }
       for (const [, prop, val] of line.matchAll(/(?:^|[;{])\s*([a-zA-Z_-]+)\s*:\s*([^;{}]+)/g)) {
+        const propLower = prop.toLowerCase();
         if (prop.startsWith('--') || prop.includes('mask')) continue;
         if (/#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/.test(val)) {
           report(rel, ln, 'no-hex', `literal hex color in \`${prop}\``, rawLines);
@@ -94,7 +137,7 @@ for (const file of sourceFiles) {
         if (/rgba?\((?!\s*var\()[^)]*\)/.test(val)) {
           report(rel, ln, 'no-rgba', `literal rgb/rgba color in \`${prop}\``, rawLines);
         }
-        if (/^(?:transition|animation)$/.test(prop)) {
+        if (/^(?:transition|animation)$/.test(propLower)) {
           const cleaned = val.replace(/var\([^)]*\)/g, '');
           if (/\b0?\.\d+s\b|\b\d+ms\b|\bease(?:-in|-out|-in-out)?\b/.test(cleaned)) {
             report(rel, ln, 'no-raw-motion', `raw motion literal in \`${prop}\``, rawLines);
@@ -104,11 +147,38 @@ for (const file of sourceFiles) {
             report(rel, ln, 'no-legacy-animation', `deprecated legacy animation \`${leg[0]}\` in \`${prop}\``, rawLines);
           }
         }
+        if (propLower === 'transition' && !/^(?:none|initial|inherit|unset)$/i.test(val.trim())) {
+          for (const rawItem of splitTopLevelCommas(val)) {
+            const firstToken = rawItem.trim().split(/\s+/)[0]?.toLowerCase() || '';
+            if (firstToken === 'all' || OMITTED_TRANSITION_PROP_RE.test(firstToken)) {
+              report(rel, ln, 'no-transition-all', `disallowed \`transition: all\` or omitted property in \`${prop}\``, rawLines);
+            } else if (LAYOUT_ANIM_PROPS.has(firstToken)) {
+              report(rel, ln, 'no-layout-animation', `transition animates layout property \`${firstToken}\``, rawLines);
+            }
+          }
+        }
+        if (propLower === 'transition-property' && !/^(?:none|initial|inherit|unset)$/i.test(val.trim())) {
+          for (const rawItem of splitTopLevelCommas(val)) {
+            const tok = rawItem.trim().toLowerCase();
+            if (tok === 'all') report(rel, ln, 'no-transition-all', 'disallowed `transition-property: all`', rawLines);
+            if (LAYOUT_ANIM_PROPS.has(tok)) report(rel, ln, 'no-layout-animation', `transition-property animates layout property \`${tok}\``, rawLines);
+          }
+        }
+        if (wasInKeyframes && LAYOUT_ANIM_PROPS.has(propLower)) {
+          report(rel, ln, 'no-layout-animation', `@keyframes animates layout property \`${propLower}\``, rawLines);
+        }
+        if (SCALE_ZERO_RE.test(val)) {
+          report(rel, ln, 'no-scale-zero', 'disallowed `scale(0)`; start from scale(0.9-0.97)', rawLines);
+        }
         for (const [, tok] of val.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*[,)]/g)) {
           if (ELEMENTAL_PREFIX_RE.test(tok) && !knownTokens.has(tok)) {
             report(rel, ln, 'known-token', `unknown Elemental token \`${tok}\``, rawLines);
           }
         }
+      }
+      if (inKeyframes && kfDepth <= 0 && (opens > 0 || closes > 0)) {
+        inKeyframes = false;
+        kfDepth = 0;
       }
     });
   } else {
@@ -127,6 +197,12 @@ for (const file of sourceFiles) {
       }
       if (/\b(?:bg|text|border|p|px|py|m|mx|my|w|h|gap|rounded|shadow)-\[[^\]]+\]/.test(line) || /\b(?:white|black)\/\d+/.test(line)) {
         report(rel, ln, 'no-arbitrary', 'arbitrary Tailwind value or white/black opacity literal', rawLines);
+      }
+      if (/\btransition-all\b/.test(line)) {
+        report(rel, ln, 'no-transition-all', 'Tailwind `transition-all` is disallowed; name exact properties', rawLines);
+      }
+      if (/\bscale-0\b/.test(line) || SCALE_ZERO_RE.test(line)) {
+        report(rel, ln, 'no-scale-zero', 'disallowed `scale(0)` / `scale-0`; start from scale(0.9-0.97)', rawLines);
       }
       for (const [, tok] of line.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*[,)]/g)) {
         if (ELEMENTAL_PREFIX_RE.test(tok) && !knownTokens.has(tok)) {

@@ -1,7 +1,7 @@
 /* MOTION, TRANSITIONS & ANIMATIONS — consolidated plain-CSS module.
    Unified five-state energy flow (idle, focus, active, complete, error).
    All element scopes share one calm timing scale and easing pair.
-   Fail-open without JS; all animations run continuously. */
+   Fail-open without JS; degrades gracefully under prefers-reduced-motion. */
 :root{
   --duration-instant:120ms; /* @kind other · color/opacity on tiny UI */
   --duration-fast:240ms; /* @kind other · Fluid Luminous hover, press, focus */
@@ -39,7 +39,8 @@
   --travel-md:16px; /* cards, toasts, modals */
   --travel-lg:32px; /* sections, media */
   --travel-xl:56px; /* hero */
-  --choreo-step:calc(var(--motion-stagger,90ms) * 1.5); /* @kind other */
+  --choreo-step:var(--motion-stagger,75ms); /* @kind other · 75ms choreography beat */
+  --hold-duration:2000ms; /* @kind other · deliberate hold-to-confirm fill duration */
 
   --bloom:1; /* @kind other · scroll halo bloom progress (0 to 1) */
   --parallax-y:0px; /* runtime Y offset written by [data-parallax] */
@@ -50,22 +51,12 @@
 }
 
 /* ---- Keyframes & animation utilities ---- */
-@keyframes ember-pulse{0%,100%{box-shadow:0 0 15px rgb(var(--fire-500-rgb) / 0.35),0 0 40px rgb(var(--fire-500-rgb) / 0.15);border-color:rgb(var(--fire-500-rgb) / 0.6)}50%{box-shadow:0 0 28px rgb(var(--fire-400-rgb) / 0.5),0 0 64px rgb(var(--fire-glow-rgb) / 0.26);border-color:rgb(var(--fire-400-rgb) / 0.9)}}
-@keyframes water-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes earth-rumble{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px) rotate(-0.5deg)}75%{transform:translateY(1px) rotate(0.5deg)}}
-@keyframes air-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes avatar-state-cycle{0%{box-shadow:0 0 24px rgb(var(--fire-500-rgb) / 0.48),0 0 56px rgb(var(--fire-500-rgb) / 0.24);border-color:var(--color-fire-500)}25%{box-shadow:0 0 24px rgb(var(--water-glow-rgb) / 0.48),0 0 56px rgb(var(--water-glow-rgb) / 0.24);border-color:var(--color-water-500)}50%{box-shadow:0 0 24px rgb(var(--earth-glow-rgb) / 0.48),0 0 56px rgb(var(--earth-glow-rgb) / 0.24);border-color:var(--color-earth-500)}75%{box-shadow:0 0 24px rgb(var(--air-glow-rgb) / 0.48),0 0 56px rgb(var(--air-glow-rgb) / 0.24);border-color:var(--color-air-500)}100%{box-shadow:0 0 24px rgb(var(--fire-500-rgb) / 0.48),0 0 56px rgb(var(--fire-500-rgb) / 0.24);border-color:var(--color-fire-500)}}
-@keyframes fade-in-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-in-up{from{opacity:0;transform:translateY(var(--travel-md))}to{opacity:1;transform:translateY(0)}}
 @keyframes scale-in{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
-.animate-ember{animation:ember-pulse 3s infinite var(--ease-standard)}
-.animate-water-flow{background-size:200% 200%;animation:water-flow var(--duration-ambient) infinite var(--ease-standard)}
-.animate-earth-rumble:hover{animation:earth-rumble var(--duration-base) var(--ease-standard)}
-.animate-air-float{animation:air-float 4s infinite var(--ease-standard)}
-.animate-avatar-state{animation:avatar-state-cycle 8s infinite linear}
 .animate-fade-in-up{animation:fade-in-up var(--duration-moderate) var(--ease-enter) forwards}
 .animate-scale-in{animation:scale-in var(--duration-moderate) var(--ease-enter) forwards}
-.animate-fade-out-down{animation:fade-in-up calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) reverse forwards}
-.animate-scale-out{animation:scale-in calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) reverse forwards}
+.animate-fade-out-down{animation:fade-in-up calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-enter) reverse forwards}
+.animate-scale-out{animation:scale-in calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-enter) reverse forwards}
 
 /* ---- Choreography & exits ---- */
 [data-choreo-role]{--_beat:0 /* @kind other */;--_travel:var(--travel-sm)}
@@ -84,28 +75,28 @@
 @keyframes modal-out{to{opacity:0;transform:translate3d(0,calc(var(--travel-md) * 0.5),0) scale(0.97)}}
 @keyframes choreo-rise{from{opacity:0;transform:translate3d(0,var(--travel-sm),0)}}
 .modal-backdrop[data-state="open"]{animation:backdrop-in var(--duration-moderate) var(--ease-enter) both}
-.modal-backdrop[data-state="closed"]{animation:backdrop-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) forwards;pointer-events:none}
+.modal-backdrop[data-state="closed"]{animation:backdrop-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-enter) forwards;pointer-events:none}
 .modal[data-state="open"]{animation:modal-in var(--duration-moderate) var(--ease-enter) both}
-.modal[data-state="closed"]{animation:modal-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) forwards}
+.modal[data-state="closed"]{animation:modal-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-enter) forwards;pointer-events:none}
 .modal[data-state="open"] > *{animation:choreo-rise var(--duration-moderate) var(--ease-enter) both}
 .modal[data-state="open"] > :nth-child(1){animation-delay:calc(var(--choreo-step) * 1)}
 .modal[data-state="open"] > :nth-child(2){animation-delay:calc(var(--choreo-step) * 2)}
 .modal[data-state="open"] > :nth-child(3){animation-delay:calc(var(--choreo-step) * 3)}
 
-.tooltip-text{transform:translate(-50%,var(--travel-xs)) scale(0.96);transform-origin:50% 100%;transition:opacity var(--duration-fast) var(--ease-exit),transform var(--duration-fast) var(--ease-exit),visibility 0s linear var(--duration-fast)}
+.tooltip-text{transform:translate(-50%,var(--travel-xs)) scale(0.96);transform-origin:50% 100%;transition:opacity calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter),transform calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter),visibility 0s linear calc(var(--duration-fast) * var(--duration-exit-ratio))}
 .tooltip[data-side="bottom"] .tooltip-text{bottom:auto;top:125%;transform:translate(-50%,calc(var(--travel-xs) * -1)) scale(0.96);transform-origin:50% 0%}
-.tooltip:hover .tooltip-text,.tooltip:focus-within .tooltip-text{transform:translate(-50%,0) scale(1);transition:opacity var(--duration-base) var(--ease-enter) 120ms,transform var(--duration-base) var(--ease-enter) 120ms,visibility 0s linear 120ms}
+.tooltip:focus-within .tooltip-text{transform:translate(-50%,0) scale(1);transition:opacity var(--duration-fast) var(--ease-enter) var(--duration-instant),transform var(--duration-fast) var(--ease-enter) var(--duration-instant),visibility 0s linear var(--duration-instant)}
+@media (hover: hover) and (pointer: fine){.tooltip:hover .tooltip-text{transform:translate(-50%,0) scale(1);transition:opacity var(--duration-fast) var(--ease-enter) var(--duration-instant),transform var(--duration-fast) var(--ease-enter) var(--duration-instant),visibility 0s linear var(--duration-instant)}}
 .tooltip[data-dismissed] .tooltip-text{visibility:hidden;opacity:0}
 
 @keyframes popover-in{from{opacity:0;transform:translate3d(0,var(--_dy),0) scale(0.92)}}
-@keyframes popover-out{to{opacity:0;transform:translate3d(0,var(--_dy),0) scale(0.96)}}
-.popover{position:absolute;z-index:20;min-width:180px;padding:var(--space-1-5);border-radius:var(--radius-md);background:var(--color-surface-overlay);border:1px solid var(--color-border-strong);box-shadow:var(--shadow-popover);--_ox:left /* @kind other */;--_oy:top /* @kind other */;--_dy:calc(var(--travel-xs) * -1);transform-origin:var(--_ox) var(--_oy)}
+.popover{position:absolute;z-index:20;min-width:180px;padding:var(--space-1-5);border-radius:var(--radius-md);background:var(--color-surface-overlay);border:1px solid var(--color-border-strong);box-shadow:var(--shadow-popover);--_ox:left /* @kind other */;--_oy:top /* @kind other */;--_dy:calc(var(--travel-xs) * -1);transform-origin:var(--_ox) var(--_oy);opacity:1;transform:translate3d(0,0,0) scale(1);visibility:visible;transition:opacity var(--duration-fast) var(--ease-enter),transform var(--duration-fast) var(--ease-enter),visibility 0s linear 0s}
 .popover[data-side="top"]{--_oy:bottom /* @kind other */;--_dy:var(--travel-xs)}
 .popover[data-align="center"]{--_ox:center /* @kind other */}
 .popover[data-align="end"]{--_ox:right /* @kind other */}
-.popover[data-state="open"]{animation:popover-in var(--duration-base) var(--ease-enter) both}
-.popover[data-state="closed"]{animation:popover-out calc(var(--duration-base) * var(--duration-exit-ratio)) var(--ease-exit) forwards;pointer-events:none}
-.popover-item{display:block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);font-size:0.875rem;color:var(--color-text-secondary);cursor:pointer;transition:background-color var(--duration-instant) var(--ease-enter),color var(--duration-instant) var(--ease-enter)}
+@starting-style{.popover[data-state="open"]{opacity:0;transform:translate3d(0,var(--_dy),0) scale(0.95)}}
+.popover[data-state="closed"]{opacity:0;transform:translate3d(0,var(--_dy),0) scale(0.96);visibility:hidden;pointer-events:none;transition:opacity calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter),transform calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter),visibility 0s linear calc(var(--duration-fast) * var(--duration-exit-ratio))}
+.popover-item{display:block;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);font-size:0.875rem;color:var(--color-text-secondary);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color var(--duration-instant) var(--ease-enter),color var(--duration-instant) var(--ease-enter)}
 .popover-item:hover,.popover-item:focus-visible{background:rgb(var(--element-rgb,var(--fire-500-rgb)) / 0.1);color:var(--color-text-primary)}
 button.popover-item{width:100%;text-align:left;background:none;border:0;font-family:inherit}
 .popover-item[aria-disabled="true"]{opacity:0.45;cursor:not-allowed;background:none}
@@ -148,7 +139,7 @@ html:not(.vt-supported) [data-page]{animation:page-in var(--duration-moderate) v
 /* ---- Scroll reveal, stagger, bottom-up halo bloom, parallax, tilt, drift ---- */
 .motion-ready [data-reveal]{opacity:0;transform:translate3d(0,calc(var(--motion-rise) + var(--parallax-y)),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity var(--duration-slow) var(--motion-ease),transform var(--duration-slow) var(--motion-ease);will-change:opacity,transform}
 .motion-ready [data-reveal].is-revealed{opacity:1;transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
-.motion-ready [data-stagger] > *{opacity:0;transform:translate3d(0,calc(var(--motion-rise) + var(--parallax-y)),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity var(--duration-slow) var(--motion-ease),transform var(--duration-slow) var(--motion-ease);transition-delay:calc(var(--i,0) * var(--motion-stagger));will-change:opacity,transform}
+.motion-ready [data-stagger] > *{opacity:0;transform:translate3d(0,calc(var(--motion-rise) + var(--parallax-y)),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity var(--duration-slow) var(--motion-ease),transform var(--duration-slow) var(--motion-ease);transition-delay:calc(min(var(--i,0),5) * var(--motion-stagger));will-change:opacity,transform}
 .motion-ready [data-stagger].is-revealed > *{opacity:1;transform:translate3d(0,var(--parallax-y),0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
 
 [data-halo-bloom]{position:relative;isolation:isolate}
@@ -188,5 +179,50 @@ html:not(.vt-supported) [data-page]{animation:page-in var(--duration-moderate) v
 @keyframes luminous-breathe{0%,100%{opacity:.86}50%{opacity:1}}
 .element-idle{animation:luminous-breathe var(--energy-cycle,var(--duration-energy-idle)) ease-in-out infinite}
 .ui-motion{transition:transform var(--ui-duration) var(--ui-ease),box-shadow var(--ui-duration) var(--ui-ease),background-color var(--ui-duration) var(--ui-ease),border-color var(--ui-duration) var(--ui-ease),color var(--ui-duration) var(--ui-ease)}
-.ui-motion:hover{transform:translateY(var(--ui-lift))}
+@media (hover: hover) and (pointer: fine){.ui-motion:hover{transform:translateY(var(--ui-lift))}}
 .ui-motion:active{transform:translateY(var(--ui-press)) scale(var(--ui-press-scale));transition-duration:calc(var(--ui-duration) * 0.5)}
+
+/* ---- Native CSS scroll-driven primitives (progressive enhancement, marketing only) ---- */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes scroll-progress-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    @keyframes scroll-view-reveal{from{opacity:0;transform:translate3d(0,var(--motion-rise),0)}to{opacity:1;transform:translate3d(0,0,0)}}
+    @keyframes scroll-view-parallax{from{transform:translate3d(0,calc(var(--motion-parallax-range) * 0.35),0)}to{transform:translate3d(0,calc(var(--motion-parallax-range) * -0.35),0)}}
+    [data-scroll-progress]{transform-origin:left center;animation:scroll-progress-x linear both;animation-timeline:scroll(root block)}
+    [data-scroll-reveal]{animation:scroll-view-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    [data-scroll-parallax]{animation:scroll-view-parallax linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  }
+}
+
+/* ---- SVG path tracing, clip-path reveals & asymmetric hold-to-confirm ---- */
+.motion-ready [data-path-draw] path,.motion-ready .motion-path-draw path{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset var(--duration-slow) var(--ease-standard)}
+.motion-ready [data-path-draw].is-revealed path,.motion-ready [data-path-draw][data-state="open"] path,.motion-ready .motion-path-draw.is-revealed path,.motion-ready .motion-path-draw[data-state="open"] path{stroke-dashoffset:0}
+.motion-ready [data-clip-reveal]{clip-path:inset(0 0 100% 0);transition:clip-path var(--duration-slow) var(--ease-standard)}
+.motion-ready [data-clip-reveal="down"]{clip-path:inset(100% 0 0 0)}
+.motion-ready [data-clip-reveal="left"]{clip-path:inset(0 0 0 100%)}
+.motion-ready [data-clip-reveal="right"]{clip-path:inset(0 100% 0 0)}
+.motion-ready [data-clip-reveal].is-revealed{clip-path:inset(0 0 0 0)}
+[data-hold-fill]{clip-path:inset(0 100% 0 0);transition:clip-path var(--duration-fast) var(--ease-enter)}
+[data-holding] [data-hold-fill],[data-hold-fill][data-holding]{clip-path:inset(0 0 0 0);transition:clip-path var(--hold-duration) linear}
+
+/* ---- Graceful reduced motion: preserve opacity/color/border cues, pause travel & loops ---- */
+@keyframes reduced-fade-in{from{opacity:0}}
+@keyframes reduced-fade-out{to{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .motion-ready [data-reveal],.motion-ready [data-stagger] > *,.motion-ready [data-choreo] [data-choreo-role],.motion-ready [data-choreo][data-choreo-role],.motion-ready [data-choreo] [data-choreo-role="surface"],.motion-ready [data-choreo][data-choreo-role="surface"]{transform:none;transition:opacity var(--duration-fast) var(--ease-enter);transition-delay:0ms}
+  .motion-ready [data-reveal].is-revealed,.motion-ready [data-stagger].is-revealed > *,.motion-ready [data-choreo].is-revealed [data-choreo-role],.motion-ready [data-choreo].is-revealed[data-choreo-role]{opacity:1;transform:none}
+  .motion-ready [data-clip-reveal],.motion-ready [data-clip-reveal="down"],.motion-ready [data-clip-reveal="left"],.motion-ready [data-clip-reveal="right"]{clip-path:none;opacity:0;transition:opacity var(--duration-fast) var(--ease-enter)}
+  .motion-ready [data-clip-reveal].is-revealed{clip-path:none;opacity:1}
+  .motion-ready [data-path-draw] path,.motion-ready .motion-path-draw path{stroke-dashoffset:0;transition:none}
+  [data-parallax],.motion-ready [data-tilt],.ui-motion:hover,.elevation-lift:hover{transform:none}
+  [data-energy-state="idle"],[data-energy-state="focus"],[data-energy-state="active"],.motion-gradient-drift,.motion-gradient-drift-slow,.element-idle{animation:none}
+  .modal[data-state="open"],.toast-slot .toast,.navbar-panel[data-open],::view-transition-new(root),html:not(.vt-supported) [data-page]{animation-name:reduced-fade-in;animation-duration:var(--duration-fast);animation-delay:0ms}
+  .modal[data-state="open"] > *{animation-name:reduced-fade-in;animation-duration:var(--duration-fast);animation-delay:0ms}
+  .modal[data-state="closed"],.toast-slot[data-state="closed"] .toast,::view-transition-old(root){animation-name:reduced-fade-out;animation-duration:calc(var(--duration-fast) * var(--duration-exit-ratio));animation-delay:0ms}
+  .popover,.popover[data-state="closed"]{transform:none}
+  .tooltip-text,.tooltip[data-side="bottom"] .tooltip-text,.tooltip:hover .tooltip-text,.tooltip:focus-within .tooltip-text{transform:translateX(-50%)}
+  .btn::after{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  @starting-style{.popover[data-state="open"]{opacity:0;transform:none}}
+}

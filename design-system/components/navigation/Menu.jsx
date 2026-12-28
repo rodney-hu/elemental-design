@@ -2,7 +2,7 @@ import React from 'react';
 import { Button } from '../core/Button.jsx';
 import { resolveElement } from '../elements.js';
 
-const EXIT_MS = 150;
+const EXIT_MS = 180;
 
 /* Menu button: a trigger that opens a .popover list of actions.
    Keyboard follows the WAI-ARIA menu button pattern: Enter, Space or

@@ -26,7 +26,7 @@ function fmt(p, n) {
   return p.pre + s + p.post;
 }
 const easeOut = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
-const reducedMotion = () => false;
+const reducedMotion = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function StatCard({ label, value, delta, element: elementProp, countUp = true, flash = true, duration = 1100, className = '', style, ...rest }) {
   /* Neutral unless an element is given. */

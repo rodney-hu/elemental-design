@@ -123,7 +123,7 @@
 .elevation-3{box-shadow:var(--elevation-3),var(--elevation-glow,0 0 transparent)}
 .elevation-4{box-shadow:var(--elevation-4),var(--elevation-glow,0 0 transparent)}
 .elevation-lift{transition:box-shadow var(--duration-base) var(--motion-ease),transform var(--duration-base) var(--motion-ease)}
-.elevation-lift:hover{box-shadow:var(--elevation-3),var(--elevation-glow,0 0 transparent);transform:translateY(-2px)}
+@media (hover: hover) and (pointer: fine){.elevation-lift:hover{box-shadow:var(--elevation-3),var(--elevation-glow,0 0 transparent);transform:translateY(-2px)}}
 
 :where(.glass-thin,.glass,.glass-thick){position:relative;isolation:isolate}
 .glass-thin{background:var(--glass-thin-bg);backdrop-filter:var(--glass-thin-blur);-webkit-backdrop-filter:var(--glass-thin-blur)}
@@ -155,12 +155,10 @@
 /* ---- Micro-interactions: button sheen, fields, checkboxes, toggles, stat flash ---- */
 .btn{position:relative;overflow:hidden;isolation:isolate}
 .btn::after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgb(var(--white-rgb) / var(--sheen-strength,0.26)) 48%,rgb(var(--white-rgb) / calc(var(--sheen-strength,0.26) * 0.4)) 54%,transparent 70%);transform:translateX(-110%);transition:transform 0s linear var(--duration-slow)}
-.btn:hover::after{transform:translateX(110%);transition:transform calc(var(--ui-duration) * 3.2) var(--ease-standard)}
+@media (hover: hover) and (pointer: fine){.btn:hover::after{transform:translateX(110%);transition:transform calc(var(--ui-duration) * 3.2) var(--ease-standard)}}
 .btn-outline,.btn-ghost{--sheen-strength:0.08 /* @kind other */}
 .btn-air{--sheen-strength:0.3 /* @kind other */}
 .btn-no-sheen::after,.btn:disabled::after{display:none}
-.em-burst-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:visible}
-.em-burst-layer>i{position:absolute;left:0;top:0;display:block;border-radius:50%;will-change:transform,opacity}
 
 .field-fire{--field-rgb:var(--fire-500-rgb);--field-text:var(--fire-text)}
 .field-water{--field-rgb:var(--water-500-rgb);--field-text:var(--water-text)}

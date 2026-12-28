@@ -1,6 +1,6 @@
 import React from 'react';
 
-const EXIT_MS = 450;
+const EXIT_MS = 360;
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function Modal({ open = true, title, onClose, footer, glass = true, children, className = '', ...rest }) {

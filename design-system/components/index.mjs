@@ -350,7 +350,7 @@ function Input({ label, hint, error, required, element = "fire", underline = tru
 }
 //#endregion
 //#region design-system/components/navigation/Menu.jsx
-var EXIT_MS$2 = 150;
+var EXIT_MS$2 = 180;
 function Menu({ label, items = [], element, side = "bottom", align = "start", trigger, className = "", ...rest }) {
 	const [open, setOpen] = React.useState(false);
 	const [mounted, setMounted] = React.useState(false);
@@ -478,7 +478,7 @@ function Menu({ label, items = [], element, side = "bottom", align = "start", tr
 }
 //#endregion
 //#region design-system/components/feedback/Modal.jsx
-var EXIT_MS$1 = 450;
+var EXIT_MS$1 = 360;
 var FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])";
 function Modal({ open = true, title, onClose, footer, glass = true, children, className = "", ...rest }) {
 	const [mounted, setMounted] = React.useState(open);
@@ -831,7 +831,7 @@ function fmt(p, n) {
 	return p.pre + s + p.post;
 }
 var easeOut = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-var reducedMotion = () => false;
+var reducedMotion = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function StatCard({ label, value, delta, element: elementProp, countUp = true, flash = true, duration = 1100, className = "", style, ...rest }) {
 	const element = resolveElement(elementProp, "none");
 	const cardRef = React.useRef(null);

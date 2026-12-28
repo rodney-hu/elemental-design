@@ -7,10 +7,11 @@
   var root = document.documentElement;
   root.classList.add('motion-ready');
 
-  /* Keep all motion running continuously regardless of OS reduced-motion setting. */
-  function reduced() { return false; }
+  /* Graceful reduced motion: preserve opacity/color/border cues while pausing spatial motion and idle loops. */
+  var mqReduce = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(mqReduce && mqReduce.matches); }
 
-  var REVEAL = '[data-reveal],[data-stagger],[data-choreo]';
+  var REVEAL = '[data-reveal],[data-stagger],[data-choreo],[data-clip-reveal],[data-path-draw]';
   var seenBy = {};
   /* One WeakSet per feature so a single element can register for several effects. */
   function once(el, key) { var s = seenBy[key] || (seenBy[key] = new WeakSet()); if (s.has(el)) return false; s.add(el); return true; }
@@ -36,6 +37,7 @@
   function catchUp() {
     for (var i = pendingReveal.length - 1; i >= 0; i--) {
       var el = pendingReveal[i];
+      if (!el.isConnected) { pendingReveal.splice(i, 1); continue; }
       var r = el.getBoundingClientRect();
       if (r.top <= window.innerHeight * 0.96) reveal(el);
     }
@@ -45,8 +47,9 @@
   var bloomEls = [];
   function updateBloom() {
     var vh = window.innerHeight;
-    for (var i = 0; i < bloomEls.length; i++) {
+    for (var i = bloomEls.length - 1; i >= 0; i--) {
       var el = bloomEls[i];
+      if (!el.isConnected) { bloomEls.splice(i, 1); continue; }
       var r = el.getBoundingClientRect();
       var center = r.top + r.height / 2;
       /* 1 at viewport centre, easing to 0 by one viewport away */
@@ -60,8 +63,9 @@
   function updateParallax() {
     if (reduced()) return;
     var vh = window.innerHeight;
-    for (var i = 0; i < parallaxEls.length; i++) {
+    for (var i = parallaxEls.length - 1; i >= 0; i--) {
       var el = parallaxEls[i];
+      if (!el.isConnected) { parallaxEls.splice(i, 1); continue; }
       var depth = parseFloat(el.dataset.parallax) || 0.15;
       var r = el.getBoundingClientRect();
       var progress = (r.top + r.height / 2 - vh / 2) / vh; /* -1..1-ish */
@@ -121,23 +125,43 @@
     });
   }
 
-  /* ---- Edge light orbit: one rAF loop writes --edge-angle ---- */
+  /* ---- Edge light orbit: lazy rAF loop runs only when visible .edge-light elements exist ---- */
   var edgeEls = [];
-  function orbit(now) {
-    if (reduced()) { requestAnimationFrame(orbit); return; }
-    for (var i = 0; i < edgeEls.length; i++) {
-      var el = edgeEls[i];
-      var d = parseFloat(getComputedStyle(el).getPropertyValue('--edge-light-duration')) || 6;
-      el.style.setProperty('--edge-angle', ((now / (d * 1000)) * 360 % 360).toFixed(1) + 'deg');
+  var orbitRaf = 0;
+  function syncOrbit() {
+    for (var i = edgeEls.length - 1; i >= 0; i--) {
+      if (!edgeEls[i].el.isConnected) edgeEls.splice(i, 1);
     }
-    requestAnimationFrame(orbit);
+    var shouldRun = edgeEls.length > 0 && !reduced() && !document.hidden;
+    if (shouldRun && !orbitRaf) {
+      orbitRaf = requestAnimationFrame(orbit);
+    } else if (!shouldRun && orbitRaf) {
+      cancelAnimationFrame(orbitRaf);
+      orbitRaf = 0;
+    }
   }
-  requestAnimationFrame(orbit);
+  function orbit(now) {
+    orbitRaf = 0;
+    if (reduced() || document.hidden) return;
+    for (var i = edgeEls.length - 1; i >= 0; i--) {
+      var item = edgeEls[i];
+      if (!item.el.isConnected) { edgeEls.splice(i, 1); continue; }
+      item.el.style.setProperty('--edge-angle', ((now / (item.dur * 1000)) * 360 % 360).toFixed(1) + 'deg');
+    }
+    if (edgeEls.length > 0) orbitRaf = requestAnimationFrame(orbit);
+  }
+  document.addEventListener('visibilitychange', syncOrbit);
+  if (mqReduce) {
+    if (typeof mqReduce.addEventListener === 'function') mqReduce.addEventListener('change', syncOrbit);
+    else if (typeof mqReduce.addListener === 'function') mqReduce.addListener(syncOrbit);
+  }
 
   function scan() {
     document.querySelectorAll('[data-vt]').forEach(function (el) { el.style.viewTransitionName = el.dataset.vt; });
     document.querySelectorAll('.edge-light').forEach(function (el) {
-      if (!once(el, 'f0')) return; edgeEls.push(el);
+      if (!once(el, 'f0')) return;
+      var dur = parseFloat(getComputedStyle(el).getPropertyValue('--edge-light-duration')) || 6;
+      edgeEls.push({ el: el, dur: dur });
     });
     document.querySelectorAll('[data-spotlight-group]').forEach(function (el) {
       if (!once(el, 'f1')) return; bindSpotGroup(el);
@@ -149,7 +173,7 @@
       if (!once(el, 'f3')) return;
       if (el.hasAttribute('data-stagger')) {
         Array.prototype.forEach.call(el.children, function (child, i) {
-          child.style.setProperty('--i', i);
+          child.style.setProperty('--i', Math.min(i, 5));
         });
       }
       revealIO.observe(el);
@@ -174,6 +198,7 @@
       }, period);
       setTimeout(function () { el.classList.add('is-revealed'); }, 120);
     });
+    syncOrbit();
     onScroll();
     requestAnimationFrame(catchUp);
   }
@@ -200,7 +225,8 @@
     durEnergyActive: 2400,
     easeEnter: 'cubic-bezier(0.16,1,0.3,1)',
     easeExit: 'cubic-bezier(0.7,0,0.84,0)',
-    easeStandard: 'cubic-bezier(0.65,0,0.35,1)'
+    easeStandard: 'cubic-bezier(0.65,0,0.35,1)',
+    easeSpring: 'linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1)'
   };
   var VALID_STATES = ['idle', 'focus', 'active', 'complete', 'error'];
   function setEnergyState(el, state) {

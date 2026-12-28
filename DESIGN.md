@@ -352,6 +352,9 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 - **Do** keep standard interactive card interiors pure dark obsidian and light only their outer `1.5px` perimeter rim on hover; reserve dual-layer (external aura + subtle `8-11%` internal reflection) light for one featured section per view. `[design-review]`
 - **Do** use `--fire-text` (`#dd3333` dark on `surface-void` or large text, neutral `--color-text-primary` for small text on raised dark cards; `#aa0000` light) and AA-compliant solid button fills (`>= 4.5:1`); reserve `fire-500` (`#aa0000`) on dark for solid CTA fills and structural borders. `[guard: check-design-md]`
 - **Do** author every color once as an `--*-rgb` triplet in `:root`, derive `rgb(var(--*-rgb))` tokens, and keep `src/`, `design-system/tokens/`, `DESIGN.md`, and `skills/elemental-design/SKILL.md` in 1:1 parity (`npm run build`). `[guard: check-tokens + check-design-md]`
+- **Do** keep frequent Product UI transitions under `300ms` (`--duration-instant` `120ms`, `--duration-fast` `240ms`), use `0ms` on keyboard-triggered or 100+x/day actions, and reserve `--duration-slow` (`560ms`) / `--duration-slower` (`1100ms`) for marketing reveals and heroes. `[design-review]`
+- **Do** degrade motion gracefully under `prefers-reduced-motion: reduce`: keep opacity, color, and `data-energy-state` border cues while dropping spatial travel, stagger delays, parallax, tilt, scroll-scrubs, and continuous sweeps/orbits. `[design-review]`
+- **Do** gate `:hover` transforms/lifts behind `@media (hover: hover) and (pointer: fine)` while keeping `:active` press feedback (`--ui-press-scale: 0.975`) ungated for touch devices. `[design-review]`
 - **Don't** mix multiple dominant element halos, competing colored card fills, or mismatched hero + primary CTA elements in the same view. `[design-review]`
 - **Don't** use `Elemental Brush` in core product chrome, mix `.brush` inline inside an `Inter` heading, or apply it to labels, body copy, numbers, or below `1.75rem`. `[guard: check-tokens]`
 - **Don't** use jarring legacy animations (`steps(1)` `ember-flicker`, rainbow `avatar-state-cycle`, `earth-rumble` click shake, or particle bursts) on standard UI controls. `[design-review]`
@@ -359,6 +362,8 @@ Hierarchy relies on layered surfaces, colored two-stop halos, and crisp 1px top 
 - **Don't** use `.edge-light` on more than one featured surface per view, or stack `data-reveal`, `data-tilt`, and `.motion-gradient-drift` on a single element. `[design-review]`
 - **Don't** introduce icon fonts, SVG icon packs, or emojis into UI labels; the system uses text labels, `×`, and `↑`/`↓` deltas. `[guard: check-tokens]`
 - **Don't** write raw `ease`, `.3s`, or literal `#hex` / `rgba()` values inside component CSS/JSX or duplicate raw hexes in READMEs; reference tokens for all motion and color values. `[guard: check-tokens + check-docs]`
+- **Don't** write `transition: all` (or omit the transitioned property), animate layout properties (`width`, `height`, `top`, `right`, `bottom`, `left`, `margin`, `padding`, `border-width`, `font-size`), or animate entrances from `scale(0)`. `[guard: check-tokens]`
+- **Don't** apply `--ease-spring` to large surfaces (cards, modals, sections, page transitions, error states); reserve it for small tactile controls and rare state confirmations (`ToggleSwitch`, `Checkbox`, `StatCard` delta). `[design-review]`
 
 ## Glows & Materials
 
@@ -373,17 +378,38 @@ All material utilities in `src/elemental-materials.css` (`design-system/tokens/m
 
 ## Motion & Interaction States
 
-`design-system/tokens/motion.css`, `design-system/tokens/materials.css`, and `design-system/assets/motion.js` implement **one unified, calm, five-state energy flow** (`idle`, `focus`, `active`, `complete`, `error`). Element color scopes shift hue only; motion physics stay constant across Fire, Water, Earth, Air, and Aether. All motion fails open if JS is absent and runs continuously at rest without a reduced-motion kill switch.
+`design-system/tokens/motion.css`, `design-system/tokens/materials.css`, and `design-system/assets/motion.js` implement **one unified, calm, five-state energy flow** (`idle`, `focus`, `active`, `complete`, `error`). Element color scopes shift hue only; motion physics stay constant across Fire, Water, Earth, Air, and Aether. All motion fails open if JS is absent and degrades gracefully under `prefers-reduced-motion: reduce`: opacity, color, and `data-energy-state` border cues remain legible while spatial travel, stagger delays, parallax, 3D tilt, scroll-scrubs, and continuous sweeps/orbits collapse cleanly.
+
+The `idle` breathing/sweep and `.edge-light` orbit are brand-signature exceptions restricted to at most **1 featured surface per view** (plus `active` loading states). Never apply infinite loops to repeating rows, badges, or standard resting cards.
 
 | State | Trigger | Timing / Cycle | Behavior |
 | :--- | :--- | :--- | :--- |
-| **`idle`** | Resting view | `6000ms` (`--duration-energy-idle`) | Calm bottom-up thermal halo (`50% 104%`, `luminous-breathe`); zero drift or float on resting cards. |
+| **`idle`** | Resting featured surface | `6000ms` (`--duration-energy-idle`) | Calm bottom-up thermal halo (`50% 104%`, `luminous-breathe`); zero drift or float on resting cards. |
 | **`focus`** | Hover, `focus-visible`, input focus | `4200ms` cycle / `240ms` lift (`--ease-enter`) | Outer `1.5px` perimeter rim lights nearest the pointer; `-2px` lift; diagonal specular sheen on primary CTA. |
 | **`active`** | `aria-busy`, loading, async task | `2400ms` cycle / `2800ms` sweep | Soft internal diagonal luminous sweep (`energy-sweep`) while container stays anchored (no bounce or shake). |
 | **`complete`** | Save/confirm success | `1100ms` settle (`--duration-energy-complete`) | Calm green border/dot confirmation easing back to `idle`. No confetti or burst particles. |
 | **`error`** | Validation fail, failed request | Static (`240ms` color transition) | Border and `2px` left edge shift to `danger-text`. Zero shake (`earth-rumble` retired). |
 
-Scroll reveals use uniform `560ms` expo-out (`24px` rise, `75ms` choreographed cascade: `surface -> heading -> body/media -> action`). Exits run at `0.7x` enter duration (`--ease-exit`, zero stagger). Default click particle bursts and per-element motion personalities (`tide`, `air-float`, `earth-rumble`) are retired in v2.0.0.
+### Product UI vs. Marketing Motion Matrix
+
+| Context / Frequency | Duration Budget | Easing & Rules |
+| :--- | :--- | :--- |
+| **Keyboard & 100+x/day** (shortcuts, command palette, rapid tab/row switching) | `0ms` (no animation) | Instant state swap; never add open/close transitions or staggers. |
+| **Product UI: frequent** (hover, press, tooltips, popovers, dropdowns, toggles) | `< 300ms`: `--duration-instant` (`120ms`), `--duration-fast` (`240ms`) | Enter and in-place exit use `--ease-enter` (`0.7x` on exit = `168ms`). Press scale (`--ui-press-scale: 0.975`) runs at `120ms`. |
+| **Product UI: occasional overlays** (modals, drawers, toasts) | `--duration-base` (`320ms`) to `--duration-moderate` (`500ms`) | In-place modal exit uses `--ease-enter` (`0.7x` = `350ms`); off-screen departures (`toast-out`, `page-out`) use `--ease-exit` (`0.7x`). |
+| **Marketing / editorial / rare moments** (hero entrances, scroll reveals, `[data-choreo]`, `[data-clip-reveal]`, `[data-scroll-reveal]`) | `--duration-slow` (`560ms`) to `--duration-slower` (`1100ms`) | `24px` rise, `75ms` choreographed cascade (`--choreo-step`), capped at 5 steps (`--i <= 5`). |
+
+### Motion Engineering Rules
+
+- **Interruptibility:** Rapidly toggled overlays (`.popover`, `.tooltip-text`, toggles) use CSS transitions + `@starting-style` so mid-flight reversals retarget from current values instead of restarting. Closed mounted overlays set `visibility: hidden` and `pointer-events: none`. Reserve `@keyframes` for one-shot or non-reversible motion (`btn-spin`, `field-bloom`, `stat-flash`, `energy-sweep`).
+- **GPU-Composited Properties:** Animate `transform` and `opacity` by default. Ban `transition: all` (and omitted transition properties), `scale(0)` entrances (start from `scale(0.9-0.97)` + `opacity: 0`), and layout-property animations (`width`, `height`, `top`, `right`, `bottom`, `left`, `margin`, `padding`, `border-width`, `font-size`). Documented exceptions: `clip-path` reveals/holds, `grid-template-rows` toast-slot collapse or measured accordion height, `filter: blur()` capped at `<= 20px` (for example, `blur(2px)` crossfade masking), SVG `stroke-dashoffset` (`pathLength="100"`), `<= 240ms` color/border state transitions, and single featured/active `background-position` sweeps.
+- **Origin & Physicality:** Popovers, dropdowns, menus, and tooltips anchor `transform-origin` to their trigger; modals stay centered.
+- **Stagger & Choreography Caps:** One entrance per container (never animate a parent container and stagger its children). `--choreo-step` aligns at `75ms` (`1x --motion-stagger`), `[data-stagger]` caps child index `--i` at `5` (keeping product groups under `~300-375ms`), and exits run simultaneously with `0ms` stagger.
+- **`--ease-spring` Scope:** Allowed only on small tactile controls and rare state confirmations (`ToggleSwitch` knob, `Checkbox` pop, `StatCard` delta nudge). Prohibited on cards, modals, sections, page transitions, and error states.
+- **Scroll-Scrub `linear` Rule:** Scroll-linked / native `@supports (animation-timeline: view())` and `scroll()` primitives (`[data-scroll-progress]`, `[data-scroll-reveal]`, `[data-scroll-parallax]`) must use `linear` timing so scroll inertia is never double-eased. Hold-to-confirm fills (`[data-hold-fill]`) use asymmetric timing (`linear` during deliberate hold, `--duration-fast var(--ease-enter)` on cancel).
+- **Touch & Pointer Gating:** Gate `:hover` transforms, lifts, and sheen behind `@media (hover: hover) and (pointer: fine)`. Keep `:focus-within` and `:active` press feedback ungated, and apply `touch-action: manipulation` + `-webkit-tap-highlight-color: transparent` to tappable controls.
+
+Default click particle bursts and retired per-element motion personalities (`ember-pulse`, `water-flow`, `earth-rumble`, `air-float`, `avatar-state-cycle`, `tide`) are removed.
 
 ## Naming & Categorization
 

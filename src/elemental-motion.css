@@ -15,7 +15,8 @@
    and .btn-* set the `background` shorthand, which resets background-size,
    and the drift classes below must win over them.
 
-   All ambient and interactive animations run continuously. */
+   Graceful reduced motion: opacity and state cues remain legible while
+   spatial travel and continuous loops pause. */
 
 :root {
   /* DURATION SCALE — pick by distance/size travelled, not by taste. */
@@ -60,8 +61,9 @@
   --travel-md: 16px; /* cards, toasts, modals */
   --travel-lg: 32px; /* sections, media */
   --travel-xl: 56px; /* hero */
-  /* One choreography beat = 1.5× the active personality's stagger. */
-  --choreo-step: calc(var(--motion-stagger, 90ms) * 1.5);
+  /* One choreography beat = 1x stagger (75ms, matching DESIGN.md). */
+  --choreo-step: var(--motion-stagger, 75ms);
+  --hold-duration: 2000ms; /* deliberate hold-to-confirm fill duration */
 }
 
 /* ---- CHOREOGRAPHY ----
@@ -153,7 +155,7 @@
 }
 
 .modal-backdrop[data-state="closed"] {
-  animation: backdrop-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) forwards;
+  animation: backdrop-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-enter) forwards;
   pointer-events: none;
 }
 
@@ -162,7 +164,8 @@
 }
 
 .modal[data-state="closed"] {
-  animation: modal-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-exit) forwards;
+  animation: modal-out calc(var(--duration-moderate) * var(--duration-exit-ratio)) var(--ease-enter) forwards;
+  pointer-events: none;
 }
 
 /* Modal content follows the surface: header → body → footer. */
@@ -182,11 +185,11 @@
   animation-delay: calc(var(--choreo-step) * 3);
 }
 
-/* Tooltip: 120ms hover intent before entering, leaves at once. Slides toward its trigger. */
+/* Tooltip: 120ms hover intent before entering, leaves quickly. Slides toward its trigger. */
 .tooltip-text {
   transform: translate(-50%, var(--travel-xs)) scale(0.96);
   transform-origin: 50% 100%;
-  transition: opacity var(--duration-fast) var(--ease-exit), transform var(--duration-fast) var(--ease-exit), visibility 0s linear var(--duration-fast);
+  transition: opacity calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter), transform calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter), visibility 0s linear calc(var(--duration-fast) * var(--duration-exit-ratio));
 }
 
 .tooltip[data-side="bottom"] .tooltip-text {
@@ -196,9 +199,16 @@
   transform-origin: 50% 0%;
 }
 
-.tooltip:hover .tooltip-text, .tooltip:focus-within .tooltip-text {
+.tooltip:focus-within .tooltip-text {
   transform: translate(-50%, 0) scale(1);
-  transition: opacity var(--duration-base) var(--ease-enter) 120ms, transform var(--duration-base) var(--ease-enter) 120ms, visibility 0s linear 120ms;
+  transition: opacity var(--duration-fast) var(--ease-enter) var(--duration-instant), transform var(--duration-fast) var(--ease-enter) var(--duration-instant), visibility 0s linear var(--duration-instant);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tooltip:hover .tooltip-text {
+    transform: translate(-50%, 0) scale(1);
+    transition: opacity var(--duration-fast) var(--ease-enter) var(--duration-instant), transform var(--duration-fast) var(--ease-enter) var(--duration-instant), visibility 0s linear var(--duration-instant);
+  }
 }
 
 /* Escape dismisses a tooltip until the pointer or focus leaves (WCAG 1.4.13). */
@@ -208,18 +218,12 @@
 }
 
 /* Popover / dropdown: grows from the edge that touches its trigger.
-   data-side="bottom|top", data-align="start|center|end", data-state="open|closed". */
+   Uses interruptible CSS transitions + @starting-style so rapid toggles retarget cleanly.
+   popover-in keyframe is kept for mobile .navbar-panel[data-open]. */
 @keyframes popover-in {
   from {
     opacity: 0;
     transform: translate3d(0, var(--_dy), 0) scale(0.92);
-  }
-}
-
-@keyframes popover-out {
-  to {
-    opacity: 0;
-    transform: translate3d(0, var(--_dy), 0) scale(0.96);
   }
 }
 
@@ -236,6 +240,10 @@
   --_oy: top;
   --_dy: calc(var(--travel-xs) * -1);
   transform-origin: var(--_ox) var(--_oy);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  transition: opacity var(--duration-fast) var(--ease-enter), transform var(--duration-fast) var(--ease-enter), visibility 0s linear 0s;
 }
 
 .popover[data-side="top"] {
@@ -251,13 +259,19 @@
   --_ox: right;
 }
 
-.popover[data-state="open"] {
-  animation: popover-in var(--duration-base) var(--ease-enter) both;
+@starting-style {
+  .popover[data-state="open"] {
+    opacity: 0;
+    transform: translate3d(0, var(--_dy), 0) scale(0.95);
+  }
 }
 
 .popover[data-state="closed"] {
-  animation: popover-out calc(var(--duration-base) * var(--duration-exit-ratio)) var(--ease-exit) forwards;
+  opacity: 0;
+  transform: translate3d(0, var(--_dy), 0) scale(0.96);
+  visibility: hidden;
   pointer-events: none;
+  transition: opacity calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter), transform calc(var(--duration-fast) * var(--duration-exit-ratio)) var(--ease-enter), visibility 0s linear calc(var(--duration-fast) * var(--duration-exit-ratio));
 }
 
 .popover-item {
@@ -267,6 +281,8 @@
   font-size: 0.875rem;
   color: var(--color-text-secondary);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color var(--duration-instant) var(--ease-enter), color var(--duration-instant) var(--ease-enter);
 }
 
@@ -493,7 +509,7 @@ html:not(.vt-supported) [data-page] {
   opacity: 0;
   transform: translate3d(0, calc(var(--motion-rise) + var(--parallax-y)), 0) perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transition: opacity var(--duration-slow) var(--motion-ease), transform var(--duration-slow) var(--motion-ease);
-  transition-delay: calc(var(--i, 0) * var(--motion-stagger));
+  transition-delay: calc(min(var(--i, 0), 5) * var(--motion-stagger));
   will-change: opacity, transform;
 }
 
@@ -730,11 +746,208 @@ html:not(.vt-supported) [data-page] {
   transition: transform var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease), background-color var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);
 }
 
-.ui-motion:hover {
-  transform: translateY(var(--ui-lift));
+@media (hover: hover) and (pointer: fine) {
+  .ui-motion:hover {
+    transform: translateY(var(--ui-lift));
+  }
 }
 
 .ui-motion:active {
   transform: translateY(var(--ui-press)) scale(var(--ui-press-scale));
   transition-duration: calc(var(--ui-duration) * 0.5);
+}
+
+/* ---- Native CSS scroll-driven primitives (progressive enhancement, marketing only) ---- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes scroll-progress-x {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes scroll-view-reveal {
+      from { opacity: 0; transform: translate3d(0, var(--motion-rise), 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes scroll-view-parallax {
+      from { transform: translate3d(0, calc(var(--motion-parallax-range) * 0.35), 0); }
+      to { transform: translate3d(0, calc(var(--motion-parallax-range) * -0.35), 0); }
+    }
+    [data-scroll-progress] {
+      transform-origin: left center;
+      animation: scroll-progress-x linear both;
+      animation-timeline: scroll(root block);
+    }
+    [data-scroll-reveal] {
+      animation: scroll-view-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    [data-scroll-parallax] {
+      animation: scroll-view-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* ---- SVG path tracing, clip-path reveals & asymmetric hold-to-confirm ---- */
+.motion-ready [data-path-draw] path,
+.motion-ready .motion-path-draw path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-standard);
+}
+
+.motion-ready [data-path-draw].is-revealed path,
+.motion-ready [data-path-draw][data-state="open"] path,
+.motion-ready .motion-path-draw.is-revealed path,
+.motion-ready .motion-path-draw[data-state="open"] path {
+  stroke-dashoffset: 0;
+}
+
+.motion-ready [data-clip-reveal] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--duration-slow) var(--ease-standard);
+}
+
+.motion-ready [data-clip-reveal="down"] {
+  clip-path: inset(100% 0 0 0);
+}
+
+.motion-ready [data-clip-reveal="left"] {
+  clip-path: inset(0 0 0 100%);
+}
+
+.motion-ready [data-clip-reveal="right"] {
+  clip-path: inset(0 100% 0 0);
+}
+
+.motion-ready [data-clip-reveal].is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-hold-fill] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--duration-fast) var(--ease-enter);
+}
+
+[data-holding] [data-hold-fill],
+[data-hold-fill][data-holding] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--hold-duration) linear;
+}
+
+/* ---- Graceful reduced motion: preserve opacity/color/border cues, pause travel & loops ---- */
+@keyframes reduced-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes reduced-fade-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal],
+  .motion-ready [data-stagger] > *,
+  .motion-ready [data-choreo] [data-choreo-role],
+  .motion-ready [data-choreo][data-choreo-role],
+  .motion-ready [data-choreo] [data-choreo-role="surface"],
+  .motion-ready [data-choreo][data-choreo-role="surface"] {
+    transform: none;
+    transition: opacity var(--duration-fast) var(--ease-enter);
+    transition-delay: 0ms;
+  }
+
+  .motion-ready [data-reveal].is-revealed,
+  .motion-ready [data-stagger].is-revealed > *,
+  .motion-ready [data-choreo].is-revealed [data-choreo-role],
+  .motion-ready [data-choreo].is-revealed[data-choreo-role] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion-ready [data-clip-reveal],
+  .motion-ready [data-clip-reveal="down"],
+  .motion-ready [data-clip-reveal="left"],
+  .motion-ready [data-clip-reveal="right"] {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-enter);
+  }
+
+  .motion-ready [data-clip-reveal].is-revealed {
+    clip-path: none;
+    opacity: 1;
+  }
+
+  .motion-ready [data-path-draw] path,
+  .motion-ready .motion-path-draw path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  [data-parallax],
+  .motion-ready [data-tilt],
+  .ui-motion:hover,
+  .elevation-lift:hover {
+    transform: none;
+  }
+
+  [data-energy-state="idle"],
+  [data-energy-state="focus"],
+  [data-energy-state="active"],
+  .motion-gradient-drift,
+  .motion-gradient-drift-slow,
+  .element-idle {
+    animation: none;
+  }
+
+  .modal[data-state="open"],
+  .toast-slot .toast,
+  .navbar-panel[data-open],
+  ::view-transition-new(root),
+  html:not(.vt-supported) [data-page] {
+    animation-name: reduced-fade-in;
+    animation-duration: var(--duration-fast);
+    animation-delay: 0ms;
+  }
+
+  .modal[data-state="open"] > * {
+    animation-name: reduced-fade-in;
+    animation-duration: var(--duration-fast);
+    animation-delay: 0ms;
+  }
+
+  .modal[data-state="closed"],
+  .toast-slot[data-state="closed"] .toast,
+  ::view-transition-old(root) {
+    animation-name: reduced-fade-out;
+    animation-duration: calc(var(--duration-fast) * var(--duration-exit-ratio));
+    animation-delay: 0ms;
+  }
+
+  .popover,
+  .popover[data-state="closed"] {
+    transform: none;
+  }
+
+  .tooltip-text,
+  .tooltip[data-side="bottom"] .tooltip-text,
+  .tooltip:hover .tooltip-text,
+  .tooltip:focus-within .tooltip-text {
+    transform: translateX(-50%);
+  }
+
+  .btn::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    .popover[data-state="open"] {
+      opacity: 0;
+      transform: none;
+    }
+  }
 }

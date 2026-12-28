@@ -112,12 +112,57 @@ try {
     assertFail('check-tokens catches inline .brush in site/src .tsx', runNode(CHECK_TOKENS, { envRoot: d }), 'BadPage.tsx');
   }
 
-  // 5. JS/CSS motion parity drift
+  // 5. JS/CSS motion parity drift (including easeSpring)
   {
     const d = makeFixture('motion-js-drift');
     const p = join(d, 'design-system/assets/motion.js');
     writeFileSync(p, readFileSync(p, 'utf8').replace('durFast: 240', 'durFast: 999'));
     assertFail('check-tokens catches motion.js / motion.css drift', runNode(CHECK_TOKENS, { envRoot: d }), 'Motion JS/CSS drift');
+  }
+  {
+    const d = makeFixture('motion-spring-drift');
+    const p = join(d, 'design-system/assets/motion.js');
+    writeFileSync(p, readFileSync(p, 'utf8').replace('0.035 2.1%', '0.099 2.1%'));
+    assertFail('check-tokens catches easeSpring drift in motion.js', runNode(CHECK_TOKENS, { envRoot: d }), 'easeSpring');
+  }
+
+  // 5b. check-tokens: transition: all, omitted property, Tailwind transition-all
+  {
+    const d = makeFixture('transition-all-css');
+    const p = join(d, 'src/elemental-motion.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n.bad-all { transition: all var(--duration-fast) var(--ease-enter); }\n');
+    assertFail('check-tokens catches transition: all in CSS', runNode(CHECK_TOKENS, { envRoot: d }), 'uses `all` or omits property');
+  }
+  {
+    const d = makeFixture('transition-omitted-css');
+    const p = join(d, 'src/elemental-motion.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n.bad-omit { transition: var(--duration-fast) var(--ease-enter); }\n');
+    assertFail('check-tokens catches omitted transition property in CSS', runNode(CHECK_TOKENS, { envRoot: d }), 'uses `all` or omits property');
+  }
+  {
+    const d = makeFixture('transition-all-jsx');
+    writeFileSync(join(d, 'site/src/BadTransition.jsx'), `export const Bad = () => <div className="transition-all">Bad</div>;\n`);
+    assertFail('check-tokens catches Tailwind transition-all in JSX', runNode(CHECK_TOKENS, { envRoot: d }), 'transition-all');
+  }
+
+  // 5c. check-tokens: layout-property animations and scale(0)
+  {
+    const d = makeFixture('layout-transition');
+    const p = join(d, 'src/elemental-motion.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n.bad-width { transition: width var(--duration-fast) var(--ease-enter); }\n');
+    assertFail('check-tokens catches layout-property transition (width)', runNode(CHECK_TOKENS, { envRoot: d }), 'layout property `width`');
+  }
+  {
+    const d = makeFixture('layout-keyframes');
+    const p = join(d, 'src/elemental-animations.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n@keyframes bad-kf { from { height: 0; top: 10px; } to { height: 100px; top: 0; } }\n');
+    assertFail('check-tokens catches layout-property @keyframes (height/top)', runNode(CHECK_TOKENS, { envRoot: d }), 'layout property `height`');
+  }
+  {
+    const d = makeFixture('scale-zero-kf');
+    const p = join(d, 'src/elemental-animations.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n@keyframes bad-pop { from { transform: scale(0); } to { transform: scale(1); } }\n');
+    assertFail('check-tokens catches scale(0) in @keyframes', runNode(CHECK_TOKENS, { envRoot: d }), 'scale(0)');
   }
 
   // 6. Glow blur cap & gradient stop cap
@@ -191,12 +236,18 @@ try {
     assertFail('check-tokens catches legacy animation on default rule', runNode(CHECK_TOKENS, { envRoot: d }), 'deprecated legacy animation');
   }
 
-  // 8d. check-tokens: retired per-element idle animation (tide / air-float)
+  // 8d. check-tokens: retired per-element idle animation (tide / air-float) & retired @keyframes ember-pulse
   {
     const d = makeFixture('retired-element-anim');
     const p = join(d, 'src/elemental-motion.css');
     writeFileSync(p, readFileSync(p, 'utf8') + '\n.element-bad { animation: tide var(--duration-base) var(--ease-standard); }\n');
     assertFail('check-tokens catches retired per-element tide animation', runNode(CHECK_TOKENS, { envRoot: d }), 'deprecated legacy animation');
+  }
+  {
+    const d = makeFixture('retired-ember-pulse-kf');
+    const p = join(d, 'src/elemental-animations.css');
+    writeFileSync(p, readFileSync(p, 'utf8') + '\n@keyframes ember-pulse { from { opacity: 0.5; } to { opacity: 1; } }\n');
+    assertFail('check-tokens catches re-introduced retired @keyframes ember-pulse', runNode(CHECK_TOKENS, { envRoot: d }), 'ember-pulse');
   }
 
   // 9. check-docs: missing decisions.md & raw hex in README
@@ -246,6 +297,44 @@ try {
       `// elemental-check-allow: no-legacy-animation (intentional easter-egg)\nexport const Legacy = () => <div className="animate-avatar-state">Old</div>;\n`
     );
     assertPass('elemental-check honors no-legacy-animation escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    // New motion guards: no-transition-all, no-layout-animation, no-scale-zero (plus scale-x-0 / scaleX(0) pass & escape hatches)
+    writeFileSync(
+      join(consumer, 'src/app.css'),
+      `.bar { transform: scaleX(0); transition: transform var(--duration-fast) var(--ease-enter); }\n`
+    );
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `export const Ok = () => <div className="scale-x-0">Progress</div>;\n`
+    );
+    assertPass('elemental-check allows scaleX(0) and scale-x-0', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(join(consumer, 'src/app.css'), `.bad { transition: all var(--duration-fast) var(--ease-enter); }\n`);
+    assertFail('elemental-check catches CSS transition: all', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-transition-all');
+    writeFileSync(join(consumer, 'src/app.css'), `/* elemental-check-allow: no-transition-all (legacy widget) */\n.ok { transition: all var(--duration-fast) var(--ease-enter); }\n`);
+    assertPass('elemental-check honors no-transition-all CSS escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(join(consumer, 'src/Bad.jsx'), `export const Bad = () => <div className="transition-all">Bad</div>;\n`);
+    assertFail('elemental-check catches JSX transition-all', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-transition-all');
+    writeFileSync(join(consumer, 'src/Bad.jsx'), `// elemental-check-allow: no-transition-all (third-party port)\nexport const Ok = () => <div className="transition-all">Ok</div>;\n`);
+    assertPass('elemental-check honors no-transition-all JSX escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(join(consumer, 'src/app.css'), `.bad { transition: height var(--duration-fast) var(--ease-enter); }\n`);
+    assertFail('elemental-check catches CSS transition: height', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-layout-animation');
+    writeFileSync(join(consumer, 'src/app.css'), `@keyframes grow {\n  from { width: 0; }\n  to { width: 100%; }\n}\n`);
+    assertFail('elemental-check catches CSS @keyframes width', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-layout-animation');
+    writeFileSync(join(consumer, 'src/app.css'), `/* elemental-check-allow: no-layout-animation (measured accordion height) */\n.ok { transition: height var(--duration-fast) var(--ease-enter); }\n`);
+    assertPass('elemental-check honors no-layout-animation escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(join(consumer, 'src/app.css'), `.bad { transform: scale(0); }\n`);
+    assertFail('elemental-check catches CSS scale(0)', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-scale-zero');
+    writeFileSync(join(consumer, 'src/app.css'), `/* elemental-check-allow: no-scale-zero (intentional dot reset) */\n.ok { transform: scale(0); }\n`);
+    assertPass('elemental-check honors no-scale-zero CSS escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(join(consumer, 'src/Bad.jsx'), `export const Bad = () => <div className="scale-0">Bad</div>;\n`);
+    assertFail('elemental-check catches JSX scale-0', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-scale-zero');
+    writeFileSync(join(consumer, 'src/Bad.jsx'), `// elemental-check-allow: no-scale-zero (hidden state)\nexport const Ok = () => <div className="scale-0">Ok</div>;\n`);
+    assertPass('elemental-check honors no-scale-zero JSX escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
   }
 } finally {
   rmSync(tmpRoot, { recursive: true, force: true });

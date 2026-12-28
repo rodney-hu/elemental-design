@@ -38,6 +38,7 @@ direct, architectural, systems-first, restrained, zero-filler
 - use `--fire-text` (`#dd3333` dark on `surface-void` or large display text, neutral `--color-text-primary` for small text on raised dark cards; `fire-500` `#aa0000` light) and reserve `fire-500` (`#aa0000`) on dark for solid CTA fills and structural borders
 - limit any single view to two surface tiers (`void` canvas plus `base` or `raised` floating planes), keep standard interactive card interiors pure dark obsidian (lighting only the outer `1.5px` rim on hover), and reserve dual-layer aura + subtle `8-11%` inner reflection for one featured section per view
 - keep solid button fills (`btn-fire`, `btn-water`, `btn-earth`, `btn-air`) and all text tokens at `>= 4.5:1` WCAG AA contrast in both themes
+- keep frequent Product UI transitions under `300ms` (`--duration-instant` `120ms`, `--duration-fast` `240ms`), use `0ms` on keyboard/100+x/day actions, degrade gracefully under `prefers-reduced-motion: reduce`, and gate `:hover` transforms behind `@media (hover: hover) and (pointer: fine)`
 
 ## Rules: Don't
 - avoid low-contrast text (never below 4.5:1 for body text)
@@ -48,6 +49,7 @@ direct, architectural, systems-first, restrained, zero-filler
 - avoid using `fire-500` (`#aa0000`, `2.66:1` on `void` / `2.45:1` on `base`) as dark-mode text, using `#dd3333` for small text on raised dark tiers (`base`..`overlay`), using centered misty radial hero glows, using `Elemental Brush` in core product chrome, or mixing `.brush` inline inside an `Inter` heading
 - avoid harsh `steps(1)` flickers, rainbow `avatar-state-cycle` loops, `earth-rumble` click shakes, or particle bursts on standard UI controls
 - avoid combining `.border-gradient`, `.edge-light`, and `[data-spotlight]` on one element (`::before` collision), applying `[data-spotlight]` to `.gradient-*` surfaces, or introducing icon packs or emojis
+- avoid `transition: all` (or omitted transition properties), layout-property animations (`width`, `height`, `top`, `left`, `margin`, `padding`), `scale(0)` entrances, and `--ease-spring` on large surfaces (cards, modals, sections, page transitions, error states)
 
 ## Expected Behavior
 - Follow the foundations first, then component consistency.
@@ -102,15 +104,35 @@ When composing any screen or section in Elemental Design:
 
 ## Extension: Motion Behavior & Flow Placement
 
-All elements share **one unified, calm, five-state energy flow** (`data-energy-state="idle|focus|active|complete|error"`, fail-open without JS, continuous fluid motion without reduced-motion kill switch):
+All elements share **one unified, calm, five-state energy flow** (`data-energy-state="idle|focus|active|complete|error"`, fail-open without JS). Motion degrades gracefully under `prefers-reduced-motion: reduce`: keep opacity, color, and `data-energy-state` border cues while dropping spatial travel, stagger delays, parallax, tilt, scroll-scrubs, and continuous sweeps/orbits. The `idle` breathing/sweep and `.edge-light` orbit are brand-signature exceptions capped at max 1 featured surface per view (plus `active` loading states), never applied to repeating rows, badges, or standard resting cards.
 
 | State | Rule | Avoid |
 | :--- | :--- | :--- |
-| **`idle`** | Smooth `6000ms` breathing bottom-up thermal halo (`50% 104%`); optional `7s` traveling `1px` outer rim on max 1 featured section per view. | `steps(1)` `ember-flicker`, `tide`, `air-float`, or rainbow `avatar-state-cycle` loops. |
+| **`idle`** | Smooth `6000ms` breathing bottom-up thermal halo (`50% 104%`); optional `7s` traveling `1px` outer rim on max 1 featured section per view. | `steps(1)` `ember-flicker`, `ember-pulse`, `water-flow`, `tide`, `air-float`, or rainbow `avatar-state-cycle` loops. |
 | **`focus`** | `240ms` expo-out (`--ease-enter`) `-2px` lift; `4200ms` focus cycle; outer `1.5px` pointer rim on standard cards; diagonal sheen on primary CTA. | Coloring standard card interiors on hover or lifting non-interactive cards. |
 | **`active`** | `2400ms` cycle with soft internal diagonal luminous sweep (`2800ms`); container stays anchored. | Bouncing, shaking, or per-element speed drift. |
 | **`complete`** | Calm `1100ms` settle back to `idle` with Earth/success border cue. | Confetti or click particle bursts. |
 | **`error`** | Static `danger-text` border and `2px` left edge cue (`240ms` color transition). | `earth-rumble` shake. |
+
+### Product UI vs. Marketing Motion Matrix
+
+| Context / Frequency | Duration Budget | Easing & Rules |
+| :--- | :--- | :--- |
+| **Keyboard & 100+x/day** | `0ms` | Instant state swap; no open/close transitions or staggers. |
+| **Product UI: frequent** (hover, press, tooltips, popovers, dropdowns, toggles) | `< 300ms`: `--duration-instant` (`120ms`), `--duration-fast` (`240ms`) | Enter and in-place exit use `--ease-enter` (`0.7x` on exit = `168ms`). |
+| **Product UI: occasional overlays** (modals, drawers, toasts) | `--duration-base` (`320ms`) to `--duration-moderate` (`500ms`) | In-place exits use `--ease-enter` (`0.7x`); off-screen exits (`toast-out`, `page-out`) use `--ease-exit` (`0.7x`). |
+| **Marketing / rare moments** (heroes, scroll reveals, `[data-choreo]`, `[data-clip-reveal]`, `[data-scroll-reveal]`) | `--duration-slow` (`560ms`) to `--duration-slower` (`1100ms`) | `24px` rise, `75ms` `--choreo-step`, capped at 5 steps (`--i <= 5`). |
+
+- **Interruptibility:** Rapidly toggled overlays (`.popover`, `.tooltip-text`, toggles) use CSS transitions + `@starting-style` and set `visibility: hidden` + `pointer-events: none` when closed. In-place exits use `--ease-enter` at `0.7x`; off-screen departures use `--ease-exit` at `0.7x`.
+- **GPU-Composited Properties:** Animate `transform` and `opacity` by default. Ban `transition: all`, layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`, `border-width`, `font-size`), and `scale(0)` entrances. Exceptions: `clip-path`, `grid-template-rows` / measured accordion height, `filter: blur()` (`<= 20px`), SVG `stroke-dashoffset`, short color/border cues, and single featured/active `background-position` sweeps.
+- **Stagger Caps:** One entrance per container, `--choreo-step` = `75ms`, `--i <= 5` on `[data-stagger]`, and simultaneous `0ms`-stagger exits.
+- **`--ease-spring` Scope:** Small tactile controls and rare state confirmations only (`ToggleSwitch`, `Checkbox`, `StatCard` delta); never on large surfaces or errors.
+- **Scroll-Scrub `linear` Rule & Asymmetric Hold:** Native `@supports (animation-timeline: view())` and `scroll()` primitives must use `linear` timing. `[data-hold-fill]` uses `linear` during hold and `--duration-fast var(--ease-enter)` on cancel.
+- **Hover Gating:** Wrap `:hover` transforms/lifts/sheen in `@media (hover: hover) and (pointer: fine)`; keep `:focus-within` and `:active` ungated.
+
+## Extension: Skill Precedence
+
+When global QA or motion skills (`improve-animations`, `mobile-native`, `fix-layout-shift`, `break-ui`, `animation-vocabulary`, `gsap`) run inside an Elemental Design repository, Elemental tokens (`--duration-*`, `--ease-*`, `--travel-*`, `[data-choreo]`, `data-energy-state`, max 1 `.edge-light` per view) take precedence over external curves, raw durations, or blanket loop removals.
 
 ## Extension: Naming & Categorization
 
