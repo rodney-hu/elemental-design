@@ -9,3 +9,8 @@ node_modules/
 .design-sync/
 ds-bundle/
 .eval/
+
+# Demo reel workspace
+reel/node_modules/
+reel/out/
+reel/public/audio/

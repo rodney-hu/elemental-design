@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "paths": {
+      "@ds/index.mjs": ["../design-system/components/index.d.ts"],
+      "@ds/*": ["../design-system/components/*"]
+    }
+  },
+  "include": ["src"]
+}
