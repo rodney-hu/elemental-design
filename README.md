@@ -4,7 +4,7 @@ A **Luminous Obsidian Minimalism** design system (v3) for web apps, dashboards, 
 
 ## What's included
 
-- **Single-Element Discipline & 90/8/2 Budget.** Fire (`--color-fire-500`) is the default dominant scope; Water (blue), Earth (green), Air (gold), and Aether (`--color-aether-glow` / `--color-avatar-glow`) switch cleanly per view while cross-element status signals stay on neutral dark micro-dot pills so colors never clash. See [`DESIGN.md`](DESIGN.md) for all canonical tokens and WCAG AA contrast rules.
+- **Single-Element Discipline & 90/8/2 Budget.** Fire (`--color-fire-500`) is the default dominant scope; Water (blue), Earth (green), Air (gold), and Aether (`--color-aether-glow` / `--color-avatar-glow`) switch cleanly per view while cross-element status signals stay on neutral-backed `1px` elemental-outline pills (`Badge` `dot`) so colors never clash. See [`DESIGN.md`](DESIGN.md) for all canonical tokens and WCAG AA contrast rules.
 - **Single-Source CSS.** All tokens, materials, motion, and component styles are authored once in `src/*.css` and compiled into `design-system/styles.css` via `npm run build:ds`.
 - **Themes.** Deep obsidian dark mode by default (`:root`), with a stepped 5-tier crisp warm alabaster `.light` mode that keeps soft halos visible in daylight.
 - **Type.** Core 2-font architectural stack: `Inter` for display, headings, tabular stats (`.kpi-sans`), editorial blocks (`.display-editorial`), and `1rem` body copy, plus `JetBrains Mono` for framed pill kickers (`.kicker-pill`) and code. `Elemental Brush` remains an optional accent extension (`elemental-design/brush.css`).
@@ -18,7 +18,7 @@ A **Luminous Obsidian Minimalism** design system (v3) for web apps, dashboards, 
 Install a versioned release tag (never pin a moving branch):
 
 ```bash
-npm install github:rodney-hu/elemental-design#v2.0.1
+npm install github:rodney-hu/elemental-design#v3.0.0
 ```
 
 Import the stylesheet in your main CSS:

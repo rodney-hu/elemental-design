@@ -4,7 +4,7 @@ import { resolveElement, colorFromVariant } from '../elements.js';
 const VARIANTS = { base: '', raised: 'card-raised', glass: 'card-glass glass border-gradient' };
 
 /* Neutral by default. element adds the colored border and scopes the
-   edge light, glows and motion personality to that element. */
+   edge light and glows to that element. */
 export function Card({ element, variant = 'base', elevation = 1, lift = false, spotlight = false, edgeLight = false, featured = false, grain = false, children, className = '', style, ...rest }) {
   const legacy = colorFromVariant('Card', variant, element);
   const look = legacy.variant || 'base';

@@ -469,7 +469,7 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
         </Card>
 
         <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
-          Motion runtime: scroll reveals, drifting halos, orbiting perimeter rims, and state sweeps run across all four scopes and degrade gracefully under prefers-reduced-motion: reduce (keeping opacity and border cues legible while dropping spatial travel and continuous sweeps).
+          Motion runtime: scroll reveals, drifting halos, pointer perimeter rims, and state sweeps run across all four scopes and degrade gracefully under prefers-reduced-motion: reduce (keeping opacity and border cues legible while dropping spatial travel and continuous sweeps).
         </p>
       </section>
     </main>

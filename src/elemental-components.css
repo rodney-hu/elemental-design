@@ -551,9 +551,8 @@
       align-items: stretch;
       gap: var(--space-4);
       padding: var(--space-4);
-      background: rgb(var(--surface-overlay-rgb) / 0.97);
-      -webkit-backdrop-filter: var(--glass-thick-blur);
-      backdrop-filter: var(--glass-thick-blur);
+      background: var(--color-surface-overlay);
+      isolation: isolate;
       border-bottom: 1px solid var(--color-border-subtle);
       box-shadow: var(--elevation-2);
       transform-origin: top center;
@@ -1430,47 +1429,45 @@
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
-}
 
-/* ---- Code block ---- */
-.code-block {
-  background: var(--color-surface-void);
-  border: 1px solid var(--color-border-subtle);
-  border-left: 2px solid var(--element-primary, var(--color-fire-500));
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-text-primary);
-  overflow-x: auto;
-  position: relative;
-}
-.copy-btn {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: var(--space-1) var(--space-2);
-  font-size: var(--text-xs);
-}
-.code-block > pre {
-  margin: 0;
-  overflow-x: auto;
-  max-width: 100%;
-}
-.code-block:has(.copy-btn) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  overflow-x: visible;
-  min-width: 0;
-}
-.code-block:has(.copy-btn) .copy-btn {
-  position: static;
-  align-self: flex-end;
-  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
-}
+  /* ---- Code block ---- */
+  .code-block {
+    background: var(--color-surface-void);
+    border: 1px solid var(--color-border-subtle);
+    border-left: 2px solid var(--element-primary, var(--color-fire-500));
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+    overflow-x: auto;
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+  }
+  .code-block > pre {
+    margin: 0;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .code-block:has(.copy-btn) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    overflow-x: visible;
+    min-width: 0;
+  }
+  .code-block:has(.copy-btn) .copy-btn {
+    position: static;
+    align-self: flex-end;
+    margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+  }
 
-@layer components {
   /* ==========================================
      BUTTON INLINE-SWAP MORPH (V3 LOCKED)
      ========================================== */
@@ -1538,6 +1535,21 @@
 
   .tabs-list::-webkit-scrollbar {
     display: none;
+  }
+
+  .tabs-list[data-overflow-end="true"] {
+    -webkit-mask-image: linear-gradient(to right, black 0%, black calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black calc(100% - 28px), transparent 100%);
+  }
+
+  .tabs-list[data-overflow-start="true"] {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 28px, black 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 28px, black 100%);
+  }
+
+  .tabs-list[data-overflow-start="true"][data-overflow-end="true"] {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 24px, black calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 24px, black calc(100% - 24px), transparent 100%);
   }
 
   .tabs-list.element-fire { --tab-accent-rgb: var(--fire-500-rgb); --tab-glow-rgb: var(--fire-glow-rgb); }
@@ -2776,50 +2788,6 @@
     background-image:
       radial-gradient(110% 95% at 50% 102%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.16) 0%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.06) 44%, transparent 78%),
       radial-gradient(85% 75% at 50% 100%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.1) 0%, transparent 65%);
-  }
-
-  .hero-lighting-plasma-mesh {
-    --plasma-mix: 64%;
-    background-color: color-mix(in srgb, var(--element-primary, var(--color-fire-500)) var(--plasma-mix), var(--color-surface-base));
-    background-image:
-      radial-gradient(85% 95% at 15% 88%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.26) 0%, transparent 68%),
-      radial-gradient(80% 90% at 86% 14%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.26) 0%, transparent 70%),
-      radial-gradient(75% 80% at 52% 48%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.18) 0%, transparent 66%);
-    background-size: 170% 170%;
-    background-position: 0% 50%;
-    border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.36);
-    --color-text-secondary: rgb(var(--white-rgb) / 0.88);
-  }
-
-  .element-water.hero-lighting-plasma-mesh,
-  .element-water .hero-lighting-plasma-mesh {
-    --plasma-mix: 56%;
-  }
-
-  .element-earth.hero-lighting-plasma-mesh,
-  .element-earth .hero-lighting-plasma-mesh {
-    --plasma-mix: 48%;
-  }
-
-  .element-air.hero-lighting-plasma-mesh,
-  .element-air .hero-lighting-plasma-mesh {
-    --plasma-mix: 34%;
-  }
-
-  .light .hero-lighting-plasma-mesh {
-    background-color: color-mix(in srgb, var(--element-primary, var(--color-fire-500)) 24%, var(--color-surface-base));
-    background-image:
-      radial-gradient(85% 95% at 15% 88%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.18) 0%, transparent 68%),
-      radial-gradient(80% 90% at 86% 14%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.16) 0%, transparent 70%),
-      radial-gradient(75% 80% at 52% 48%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.1) 0%, transparent 66%);
-    border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.3);
-    --color-text-secondary: rgb(var(--text-primary-rgb) / 0.78);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-lighting-plasma-mesh {
-      animation: plasma-mesh-drift calc(var(--duration-energy-idle) * 2) var(--ease-standard) infinite alternate;
-    }
   }
 
   @media (max-width: 767.98px) {

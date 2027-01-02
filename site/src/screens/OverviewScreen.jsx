@@ -189,7 +189,7 @@ export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify 
                     type="button"
                     onClick={() => {
                       setEnergyState('active');
-                      onNotify?.('Active State Engaged', 'Diagonal light sweep and accelerated rim orbit running.');
+                      onNotify?.('Active State Engaged', 'Diagonal light sweep active across the grounded surface.');
                     }}
                   >
                     Activate

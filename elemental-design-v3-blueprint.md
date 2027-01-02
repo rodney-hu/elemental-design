@@ -3,7 +3,7 @@ project: "Elemental Design v3"
 slug: "elemental-design-v3"
 first_user: "Rodney Hu and his coding agents building apps, dashboards, landing pages, personal sites, and drop-in UI blocks"
 one_line: "Pruned, single-source Luminous Obsidian design system with locked taste variations and a one-shot AI builder skill"
-status: "In Progress"
+status: "Shipped"
 deliverable: "Cleaned elemental-design repo, live Taste and Pattern Gallery site, and globally linked SKILL.md"
 definition_of_done: "All dead v1 files are removed, CSS has one source of truth, locked variations and 6 new primitives ship in the gallery, global SKILL.md passes one-shot rules, and build/guard/a11y checks pass"
 owner: "Rodney Hu"
@@ -32,7 +32,7 @@ Elemental Design already nails color discipline, dual obsidian/alabaster surface
    - Accept: Every locked block pattern works both in full-page layouts and as a standalone drop-in block.
 3. **One-Shot Builder Skill and Taste Gallery Front End**: Rewrite `SKILL.md` from a guideline-author template into an action-first UI builder spec (hard rules, anti-slop ban list, icon rules, and named pattern recipes), link it globally across agent skill folders, and upgrade the live preview site into Foundations, Components, and a Patterns & Variations Gallery.
    - Accept: `skills/elemental-design/SKILL.md` is symlinked globally so agents outside this repo load it automatically, and stays synced with `DESIGN.md` via `check-design-md`.
-   - Accept: The front-end site renders Foundations, Components (all 30 primitives), and Patterns & Variations (Hero, Dashboard Shell, Bento/Cards, Scroll/Motion) across all 4 elements and Dark/Light modes.
+   - Accept: The front-end site renders Foundations, Components (all 32 primitives and blocks), and Patterns & Variations (Hero, Dashboard Shell, Bento/Cards, Scroll/Motion) across all 4 elements and Dark/Light modes.
 
 ### Parked
 - Restoring a dedicated `/brand` page inside this repo: personal brand assets live in `05 Brand assets/`; keep this repo focused on the design system.
@@ -74,7 +74,7 @@ Elemental Design already nails color discipline, dual obsidian/alabaster surface
 - [x] D3 Build: Rewrite `SKILL.md` for one-shot UI building (hard rules, anti-slop gates, pattern catalog), sync `DESIGN.md`/`README.md`, and link skill globally | Done (eval 2027-01-02, 8/8)
   - Builds: 1, 3
   - Done when: Global symlink resolves to `skills/elemental-design/SKILL.md`, `check-design-md` and `check-docs` pass, and stale route/font references are gone.
-- [ ] D4 Build: Ship upgraded Taste and Pattern Gallery site, pass milestone `build-eval` review, and close loop in Notion | Ready
+- [x] D4 Build: Ship upgraded Taste and Pattern Gallery site, pass milestone `build-eval` review, and close loop in Notion | Done (Rodney + Orchestrator, 2027-01-02; pre-release audit F-01..F-12 shipped, v3.0.0 tagged)
   - Builds: 2, 3
   - Done when: Live build passes `npm run check`, `npm run build`, `npm run check:a11y`, and read-only `build-eval` gate with zero blocking failures.
 

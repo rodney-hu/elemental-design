@@ -1,7 +1,7 @@
 KPI tile for dashboard headers.
 
 ```jsx
-<StatCard element="fire" label="Fire Power Index" value="98.4%" delta="↑ +14.2% Comet boost" />
+<StatCard element="fire" label="Deploy Success" value="98.4%" delta="+14.2% vs 30d" />
 ```
 
 Neutral by default. `element` (any element or status name) applies the locked bottom-up radial aura and subsurface depth in that element's color, with a tinted border and crisp white/charcoal value ink.
@@ -12,4 +12,4 @@ Neutral by default. `element` (any element or status name) applies the locked bo
 - **Formatting:** pass values as display strings (`"$1,420"`, `"98.4%"`). Formatting is preserved.
 
 ## Accessibility
-Value text reads the per-element text tokens, which pass contrast in both themes. With reduced motion on, the count-up and roll are skipped and the final value shows at once.
+Value text uses neutral primary ink (`--color-text-primary`), which clears WCAG AA contrast in both themes. With reduced motion on, the count-up and roll are skipped and the final value shows at once.

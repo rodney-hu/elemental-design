@@ -14,12 +14,12 @@ metadata:
 Build production-ready Elemental Design interfaces on the first pass: web apps, dashboards, landing pages, personal sites, and standalone drop-in UI blocks. Follow the locked v3 tokens, Pass 1 lighting stack, Pass 2 Taste Lab defaults, and 32 React primitives and blocks without asking to invent a visual direction.
 
 ## Brand
-Elemental Design is a dark-first Luminous Obsidian design system built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, sans-only `Inter` display typography, `JetBrains Mono` kickers and code, single-source CSS (`src/*.css` compiled into `design-system/styles.css`), monochrome `1.5px` `lucide-react` icons, and unified five-state energy motion. One dominant element governs each view (Fire `#aa0000` default, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget. Cross-element status signals sit on neutral dark pills with `6px` luminous dots (`Badge` `dot`) or neutral obsidian panels with a `2px` left semantic bar (`Alert` `neutral`). Warm alabaster `.light` mode (`#f6f5f2` to `#ffffff`) preserves crisp contrast in daylight. Copy is direct, architectural, and systems-first.
+Elemental Design is a dark-first Luminous Obsidian design system built on five dark obsidian surface tiers (`void` to `overlay`), open negative space, sans-only `Inter` display typography, `JetBrains Mono` kickers and code, single-source CSS (`src/*.css` compiled into `design-system/styles.css`), monochrome `1.5px` `lucide-react` icons, and unified five-state energy motion. One dominant element governs each view (Fire `#aa0000` default, switchable to Water `#0088e0`, Earth `#27ae34`, Air `#e6bf00`, or Aether/avatar `#00ffff` for one focal transition) under a strict 90/8/2 color budget. Cross-element status signals sit on neutral pills with a `1px` elemental outline and no inner dot (`Badge` `dot`) or neutral obsidian panels with a `2px` left semantic bar (`Alert` `neutral`). Warm alabaster `.light` mode (`#f6f5f2` to `#ffffff`) preserves crisp contrast in daylight. Copy is direct, architectural, and systems-first.
 
 ## Style Foundations
 - Visual style: modern-quiet-luxury, luminous-obsidian, minimalist, dark-first, specular-depth, bottom-up-energy, single-hue-scope, high-contrast, warm-alabaster-light
 - Typography scale: 12/13/16/17/21.6/24/28/32/48/80 | Fonts: primary=Inter, display=Inter, brush=Elemental Brush, mono=JetBrains Mono | weights=400, 500, 600, 700, 800
-- Color palette: deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed micro-dot semantics | Tokens: primary=#aa0000, secondary=#0088e0, success=#27ae34, warning=#e6bf00, danger=#aa0000, surface=#0f1014, text=#f3f4f6
+- Color palette: deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed elemental-outline semantics | Tokens: primary=#aa0000, secondary=#0088e0, success=#27ae34, warning=#e6bf00, danger=#aa0000, surface=#0f1014, text=#f3f4f6
 - Spacing scale: 4px baseline grid | 4/8/16/24/32/48/64/96
 
 ## Accessibility
@@ -31,7 +31,7 @@ direct, architectural, systems-first, restrained, zero-filler
 ## Rules: Do
 - Use semantic tokens (`var(--color-*)`, `var(--surface-*)`, `var(--space-*)`, `var(--duration-*)`, `var(--ease-*)`) for every color, spacing, radius, and motion value.
 - Enforce one dominant element per view (Fire default via `:root`; switch full view or section via `.element-water`, `.element-earth`, `.element-air`, or `.element-aether` / `avatar` alias) under the 90/8/2 color budget.
-- Keep ~90% of every view obsidian and neutral ink, ~8% dominant element (aura, primary solid CTA, `2px` card top border, active kicker pill, single featured plane), and ~2% neutral-backed micro-dot semantic status badges (`Badge` `dot`) and `2px` left-edge alerts (`Alert` `neutral`).
+- Keep ~90% of every view obsidian and neutral ink, ~8% dominant element (aura, primary solid CTA, `2px` card top border, active kicker pill, single featured plane), and ~2% neutral-backed `1px` elemental-outline status badges (`Badge` `dot`) and `2px` left-edge alerts (`Alert` `neutral`).
 - Limit any single view to two background surface tiers (`void` canvas plus `base` or `raised` floating planes). Keep resting card interiors pure dark obsidian; illuminate only the outer `1.5px` perimeter rim on hover.
 - Reserve `.surface-radial-aura` + `.surface-subsurface` (or `.edge-light` / `featured`) for at most one featured surface per view.
 - Enforce the WCAG AA Fire red rule: `--fire-text` (`#dd3333` on dark `surface-void` normal text or large display text on `base`..`elevated`; neutral `--color-text-primary` with `var(--color-fire-400)` underline for small links on raised dark cards; `fire-500` `#aa0000` on `.light` alabaster and dark solid CTA fills/borders).
@@ -356,7 +356,7 @@ Components used: `PricingCard`, `TestimonialCard`, `Button`.
 
 | Group | Component | Key Props / Notes |
 | :--- | :--- | :--- |
-| **Core (3)** | `Badge` | `element`, `dot` (neutral pill + `6px` semantic dot) |
+| **Core (3)** | `Badge` | `element`, `dot` (neutral pill with `1px` elemental outline, no inner dot) |
 | | `Button` | `element`, `variant` (`solid|outline|ghost`), `size`, `status` (`idle|loading|complete`), `loadingLabel`, `completeLabel`, `iconOnly`, `fullWidth`, `sheen`, `as` |
 | | `Card` | `variant` (`base|raised|glass`), `elevation`, `lift`, `spotlight`, `edgeLight`, `featured`, `grain`, `element` |
 | **Data (3)** | `BentoGrid` / `BentoTile` | `layout` (`asymmetric-2-1|balanced-3|hero-strip`), `density`; tile `span`, `featured`, `kicker`, `title`, `metric`, `delta` |

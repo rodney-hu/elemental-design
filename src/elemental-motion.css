@@ -466,17 +466,17 @@ button.popover-item {
   animation-timing-function: var(--ease-enter);
 }
 
-.navbar {
+.navbar:not(.navbar-embedded) {
   view-transition-name: site-nav;
 }
 
 @media (max-width: 899.98px) {
-  .navbar {
+  .navbar:not(.navbar-embedded) {
     view-transition-name: none;
   }
 }
 
-.nav-link-active {
+.navbar:not(.navbar-embedded) .nav-link-active {
   view-transition-name: nav-indicator;
 }
 

@@ -592,43 +592,51 @@
       var(--elevation-1);
   }
 
-  /* Alternate Pass 1 stack: Kinetic Plasma Mesh */
-  .surface-plasma-mesh {
-    --plasma-mix: 64%;
+  /* Alternate Pass 1 stack: Kinetic Plasma Mesh (single source for cards & hero) */
+  .surface-plasma-mesh,
+  .hero-lighting-plasma-mesh {
+    --plasma-mix: 58%;
     background-color: color-mix(in srgb, var(--element-primary, var(--color-fire-500)) var(--plasma-mix), var(--color-surface-base));
     background-image:
-      radial-gradient(85% 95% at 15% 88%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.26) 0%, transparent 68%),
-      radial-gradient(80% 90% at 86% 14%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.26) 0%, transparent 70%),
-      radial-gradient(75% 80% at 52% 48%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.18) 0%, transparent 66%);
+      radial-gradient(85% 95% at 15% 88%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.2) 0%, transparent 68%),
+      radial-gradient(80% 90% at 86% 14%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.2) 0%, transparent 70%),
+      radial-gradient(75% 80% at 52% 48%, rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.12) 0%, transparent 66%);
     background-size: 170% 170%;
     background-position: 0% 50%;
     border-color: rgb(var(--glow-rgb, var(--fire-glow-rgb)) / 0.36);
-    --color-text-secondary: rgb(var(--white-rgb) / 0.88);
+    --color-text-secondary: rgb(var(--white-rgb) / 0.92);
   }
 
   .element-water.surface-plasma-mesh,
-  .element-water .surface-plasma-mesh {
-    --plasma-mix: 56%;
+  .element-water .surface-plasma-mesh,
+  .element-water.hero-lighting-plasma-mesh,
+  .element-water .hero-lighting-plasma-mesh {
+    --plasma-mix: 44%;
   }
 
   .element-earth.surface-plasma-mesh,
-  .element-earth .surface-plasma-mesh {
-    --plasma-mix: 48%;
+  .element-earth .surface-plasma-mesh,
+  .element-earth.hero-lighting-plasma-mesh,
+  .element-earth .hero-lighting-plasma-mesh {
+    --plasma-mix: 38%;
   }
 
   .element-air.surface-plasma-mesh,
-  .element-air .surface-plasma-mesh {
-    --plasma-mix: 34%;
+  .element-air .surface-plasma-mesh,
+  .element-air.hero-lighting-plasma-mesh,
+  .element-air .hero-lighting-plasma-mesh {
+    --plasma-mix: 26%;
   }
 
-  .light .surface-plasma-mesh {
-    background-color: color-mix(in srgb, var(--element-primary, var(--color-fire-500)) 24%, var(--color-surface-base));
+  .light .surface-plasma-mesh,
+  .light .hero-lighting-plasma-mesh {
+    background-color: color-mix(in srgb, var(--element-primary, var(--color-fire-500)) 18%, var(--color-surface-base));
     background-image:
-      radial-gradient(85% 95% at 15% 88%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.18) 0%, transparent 68%),
-      radial-gradient(80% 90% at 86% 14%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.16) 0%, transparent 70%),
-      radial-gradient(75% 80% at 52% 48%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.1) 0%, transparent 66%);
+      radial-gradient(85% 95% at 15% 88%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.14) 0%, transparent 68%),
+      radial-gradient(80% 90% at 86% 14%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.12) 0%, transparent 70%),
+      radial-gradient(75% 80% at 52% 48%, rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.08) 0%, transparent 66%);
     border-color: rgb(var(--element-rgb, var(--fire-500-rgb)) / 0.3);
-    --color-text-secondary: rgb(var(--text-primary-rgb) / 0.78);
+    --color-text-secondary: rgb(var(--text-primary-rgb) / 0.86);
   }
 
   @keyframes plasma-mesh-drift {
@@ -644,7 +652,8 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .surface-plasma-mesh {
+    .surface-plasma-mesh,
+    .hero-lighting-plasma-mesh {
       animation: plasma-mesh-drift calc(var(--duration-energy-idle) * 2) var(--ease-standard) infinite alternate;
     }
   }

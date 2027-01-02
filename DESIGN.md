@@ -263,7 +263,7 @@ Elemental Design is a **Luminous Obsidian Minimalism** design system for web app
 - **Typography scale:** 12/13/16/17/21.6/24/28/32/48/80
 - **Typography fonts:** primary=Inter, display=Inter, brush=Elemental Brush (optional accent extension), mono=JetBrains Mono
 - **Typography weights:** 400, 500, 600, 700, 800
-- **Color palette:** Deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed semantic micro-dots
+- **Color palette:** Deep obsidian surfaces with 90/8/2 single-element dominance (Fire default) and neutral-backed elemental-outline semantic badges
 - **Spacing scale:** 4px baseline grid (4/8/16/24/32/48/64/96)
 
 ## Colors
@@ -293,7 +293,7 @@ Every view enforces strict chromatic restraint so elemental colors never collide
 - **90 / 8 / 2 Color Budget:**
   - **~90% Obsidian & Neutral Ink:** Deep void canvas, floating dark planes, crisp `1px` neutral/specular borders, and high-contrast typography. Resting cards never carry colored fills.
   - **~8% Single Dominant Element:** Rising bottom-up thermal halo, one primary `solid` CTA, active kicker/scope pill, and the single featured section's dual-layer glow.
-  - **~2% Cross-Element Micro-Semantics (Neutral-Backed Micro-Dots):** Status indicators for other elements (`Earth` success, `Water` info, `Air` warning, `Fire` danger) render on **neutral dark obsidian pills with a `6px` glowing semantic dot** (`Badge` `dot`), and inline alerts stay on neutral obsidian with a `2px` left semantic edge (`Alert` `neutral`). Never paint competing colored card backgrounds, secondary halos, or mismatched hero + CTA elements in the same viewport.
+  - **~2% Cross-Element Micro-Semantics (Neutral-Backed Elemental Outlines):** Status indicators for other elements (`Earth` success, `Water` info, `Air` warning, `Fire` danger) render on **neutral pills with a `1px` elemental outline and no inner dot** (`Badge` `dot`, prop name kept for backwards compatibility), and inline alerts stay on neutral obsidian with a `2px` left semantic edge (`Alert` `neutral`). Never paint competing colored card backgrounds, secondary halos, or mismatched hero + CTA elements in the same viewport.
 - **Aether (`avatar`) Reserve:** Used for at most one radiant transition or peak focal state per view, never stacked with another element's halo.
 
 ## Typography
@@ -303,7 +303,7 @@ Core 2-font architectural stack (**Modern Quiet-Luxury Sans**): `Inter` (`400`-`
 - **Hero Display (`--font-hero`):** `Inter` `800` for `.hero-title` (sans-only). Uses fluid `clamp(2.75rem, 6.5vw, 5rem)` (`1.1` line-height, `-0.03em` tracking); `headline-display` in front matter captures the desktop `5rem` ceiling (derived).
 - **Locked v3 Editorial Display & Helpers (Pass 2 Taste Lab defaults):**
   - `.display-editorial`: `clamp(1.75rem, 3.2vw, 2.25rem)`, `800` weight, compressed `-0.045em` tracking (also applied to embedded `Hero` blocks).
-  - `.kicker-pill`: framed mono pill (`JetBrains Mono`, `0.75rem`, uppercase, `var(--color-surface-raised)` backing, `var(--color-border-default)` frame, `--radius-full`). Applied automatically to string `Hero` `eyebrow` values.
+  - `.kicker-pill`: framed mono pill (`JetBrains Mono`, `0.75rem`, uppercase, active elemental tint, border, and subtle inner glow, `--radius-full`, white ink on dark and `--element-text` on `.light`). Applied automatically to string `Hero` `eyebrow` values.
   - `.kpi-sans`: Display Sans (`Inter`, `700`, `font-variant-numeric: tabular-nums`, `--tracking-display`) for clean KPI figures.
 - **Headings & UI (`--font-display` / `--font-body`):** `Inter` (`400`-`800`). Section headings and tabular stat figures use `700` with `-0.03em` tracking; body prose defaults to `1rem` (`16px`) at `1.6` line-height.
 - **Labels & Table Headers:** Uppercase `JetBrains Mono` or `Inter` at `0.75rem`-`0.8125rem` with `0.05em`-`0.08em` letter-spacing (`0.02em` on badges).
@@ -353,7 +353,7 @@ Hierarchy relies on layered surfaces (`layered` obsidian default), colored two-s
 
 ## Do's and Don'ts
 
-- **Do** enforce one dominant element per view (defaulting to Fire) under the `90/8/2` color budget: ~90% obsidian & neutral ink, ~8% active element, ~2% neutral-backed micro-dot semantic signals. `[design-review]`
+- **Do** enforce one dominant element per view (defaulting to Fire) under the `90/8/2` color budget: ~90% obsidian & neutral ink, ~8% active element, ~2% neutral-backed elemental-outline semantic signals. `[design-review]`
 - **Do** keep one primary `solid` CTA per screen matching the active element scope; use `outline` or `ghost` for secondary actions. `[design-review]`
 - **Do** use `void` for the page canvas and `base` or `raised` for floating planes (max two background surfaces per view, open negative space with no visible grid rails). `[design-review]`
 - **Do** keep standard interactive card interiors pure dark obsidian and light only their outer `1.5px` perimeter rim on hover; reserve dual-layer (`.surface-radial-aura` + `.surface-subsurface` or `featured`) light for one featured section per view. `[design-review]`
@@ -379,7 +379,7 @@ All material utilities in `src/elemental-materials.css` (compiled into `design-s
 
 - **Locked v3 Pass 1 Lighting Stack:**
   - **Primary default (max 1 featured surface per view):** `.surface-radial-aura` (bottom-up radial aura anchored at `50% 108%`) + `.surface-subsurface` (`1px` overhead white specular highlight + bottom subsurface glow). Used by default on `Hero` (`lighting="radial-aura"`) and `BentoTile` (`featured`).
-  - **Alternate stack:** `.surface-plasma-mesh` (dual-corner asymmetric radial glow) + `.surface-subsurface` (`Hero` `lighting="plasma-mesh"`).
+  - **Alternate stack:** `.surface-plasma-mesh` (full-plane `color-mix` elemental fill with drifting radial lobes, tuned for `>= 4.5:1` contrast) + `.surface-subsurface` (`Hero` `lighting="plasma-mesh"`).
   - **Optional modifiers:** `.surface-backlit` (ambient drop glow) and `.surface-bloom` (inset + outer halation).
 - **Classic Directional Hero & Backdrop Gradients:** `Hero` `lighting="directional"` and `.bg-halo-*` utilities use top-anchored vertical `linear-gradient` washes (`0.28` / `0.11` dark, `0.13` / `0.045` light) over stepped surface tiers (`surface-base` to `surface-void`), fading cleanly by `46%–48%`. Pair desktop full-bar hero views with `.navbar-blend` so the top bar merges seamlessly at scroll `0` and restores frosted glass on scroll (`.elevation-2`). Display headlines and KPI digits stay razor sharp with zero colored `text-shadow` bloom by default (`Hero` `glowTitle={false}`).
 - **Split Flow Placement (Featured vs. Interactive):**
@@ -445,7 +445,7 @@ Tokens and stylesheets organize into five clear architectural categories:
 
 ## Agent Quick-Start
 
-Install via a versioned tag (`npm install github:rodney-hu/elemental-design#v2.0.1`), import the stylesheet in Tailwind v4, and import React primitives from `elemental-design/components`:
+Install via a versioned tag (`npm install github:rodney-hu/elemental-design#v3.0.0`), import the stylesheet in Tailwind v4, and import React primitives from `elemental-design/components`:
 
 ```css
 @import "tailwindcss";

@@ -1,8 +1,8 @@
 Plan tile for pricing grids — exactly one card per grid should be `featured`.
 
 ```jsx
-<PricingCard featured tier={<Badge>Fire Master</Badge>} name="Fire Pro" price="$49"
-  ribbon={<Badge>Most Popular</Badge>} action={<Button fullWidth>Unlock Full Power</Button>} />
+<PricingCard featured tier={<Badge>System</Badge>} name="Studio" price="$49"
+  ribbon={<Badge>Recommended</Badge>} action={<Button fullWidth>Start Building</Button>} />
 ```
 
 `price` is the headline figure and `period` its suffix (default `/mo`). `description` is one muted line under the price; `features` is an array of nodes rendered as a list.

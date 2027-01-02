@@ -23,7 +23,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   featured?: boolean;
   /** Film-grain overlay. Default false. */
   grain?: boolean;
-  /** Colored border and hover glow, and scopes the edge light, spotlight and motion personality to that element. Accepts status names. Glass cards keep their glass edge and take only the scope. Default: none (neutral). */
+  /** Colored border and hover glow, and scopes the edge light and spotlight to that element. Accepts status names. Glass cards keep their glass edge and take only the scope. Default: none (neutral). */
   element?: ElementProp;
   children?: React.ReactNode;
 }

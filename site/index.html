@@ -8,6 +8,14 @@
   <link rel="icon" href="data:,">
 </head>
 <body class="antialiased">
+  <script>
+    try {
+      if (localStorage.getItem('elemental-theme') === 'light') {
+        document.body.classList.add('light');
+        document.documentElement.style.colorScheme = 'light';
+      }
+    } catch {}
+  </script>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

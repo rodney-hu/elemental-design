@@ -29,18 +29,28 @@ export function Tabs({
     onChange?.(id);
   }, [isControlled, onChange]);
 
+  const updateOverflow = React.useCallback(() => {
+    const listEl = listRef.current;
+    if (!listEl) return;
+    if (listEl.scrollLeft > 8) listEl.setAttribute('data-overflow-start', 'true');
+    else listEl.removeAttribute('data-overflow-start');
+    if (listEl.scrollLeft + listEl.clientWidth < listEl.scrollWidth - 8) listEl.setAttribute('data-overflow-end', 'true');
+    else listEl.removeAttribute('data-overflow-end');
+  }, []);
+
   const measureIndicator = React.useCallback(() => {
     const activeEl = tabRefs.current.get(activeId);
     if (!activeEl) {
       setIndicator((prev) => (prev.ready ? { ...prev, w: 0, ready: false } : prev));
-      return;
+    } else {
+      setIndicator({
+        x: activeEl.offsetLeft,
+        w: activeEl.offsetWidth,
+        ready: true,
+      });
     }
-    setIndicator({
-      x: activeEl.offsetLeft,
-      w: activeEl.offsetWidth,
-      ready: true,
-    });
-  }, [activeId]);
+    updateOverflow();
+  }, [activeId, updateOverflow]);
 
   React.useLayoutEffect(() => {
     measureIndicator();
@@ -97,6 +107,7 @@ export function Tabs({
         role="tablist"
         aria-label={ariaLabel}
         onKeyDown={onKeyDown}
+        onScroll={updateOverflow}
       >
         {indicator.ready && (
           <span
