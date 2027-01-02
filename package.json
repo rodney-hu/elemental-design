@@ -39,8 +39,7 @@
     "check": "node scripts/check-tokens.mjs && node scripts/check-design-md.mjs && node scripts/check-docs.mjs && node scripts/test-guards.mjs",
     "check:design-md": "node scripts/check-design-md.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
-    "test:guards": "node scripts/test-guards.mjs",
-    "sync:brand": "node scripts/sync-brand.mjs"
+    "test:guards": "node scripts/test-guards.mjs"
   },
   "keywords": [
     "design-system",

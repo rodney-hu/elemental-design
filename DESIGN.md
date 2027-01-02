@@ -430,7 +430,7 @@ Tokens and stylesheets organize into five clear architectural categories:
 
 - **No icon library or emoji:** Visual identity comes from obsidian contrast, luminous borders, and disciplined typography. Components with optional icon/avatar slots accept caller-supplied nodes.
 - **Voice & microcopy:** Direct, architectural, and systems-first ("Activate Core", "Inspect Spec", "Begin Sequence"). Avoid corporate buzzwords and literal fandom phrases.
-- **System lockup vs. personal brand:** Elemental Design itself renders as plain `Inter` type (`ELEMENTAL DESIGN`). Rodney Hu's synced personal brand assets live separately in `site/src/brand/` (previewed at `/brand`).
+- **System lockup vs. personal brand:** Elemental Design itself renders as plain `Inter` type (`ELEMENTAL DESIGN`). Rodney Hu's personal brand assets and guidelines live separately in `05 Brand assets/` (`rodney-hu/brand-assets`), outside this repo.
 
 ## Agent Quick-Start
 

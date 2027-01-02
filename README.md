@@ -54,7 +54,6 @@ npm run build:ds    # rebuilds _ds_bundle.js + components/index.mjs
 npm run test:guards # runs negative tests across all guards & consumer CLI
 npm run check       # runs all static guards + negative test suite
 npm run check:a11y  # accessibility scan of every page (run after build)
-npm run sync:brand  # copy web-ready brand files from ../../05 Brand assets into site/src/brand (commit the result)
 ```
 
 `npm run build` first validates single-source RGB token authoring, `src/` ↔ `design-system/tokens/` sync, JS/CSS motion parity, and glow/gradient ceilings (`check-tokens`), `DESIGN.md` ↔ [`skills/elemental-design/SKILL.md`](skills/elemental-design/SKILL.md) parity, surface separation, and WCAG AA contrast (`check-design-md`), plus prop docs, [`decisions.md`](decisions.md), and hex-free README rules (`check-docs`). GitHub Actions runs `npm run test:guards`, `npm run build`, bundle freshness, and `npm run check:a11y` on every push and pull request.
@@ -65,7 +64,6 @@ npm run sync:brand  # copy web-ready brand files from ../../05 Brand assets into
 | `/components` | Buttons, cards, forms |
 | `/data` | Stats, tables, alerts |
 | `/landing` | Pricing, testimonials, install guide |
-| `/brand` | Rodney Hu brand system: logo, rules, profile set, usage. Files come from `05 Brand assets/` via `npm run sync:brand` |
 
 The site deploys to Vercel with `npm run build`.
 
