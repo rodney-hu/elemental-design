@@ -5,7 +5,18 @@ const NARROW = '(max-width: 899.98px)';
 /* Below 900px the links and actions fold into a panel behind a Menu toggle
    (disclosure pattern). Escape, choosing a link, or widening the window
    past the breakpoint closes it. */
-export function Navbar({ brand, brandHref = '/', children, actions, glass = true, scrolled = false, className = '', ...rest }) {
+export function Navbar({
+  brand,
+  brandHref = '/',
+  children,
+  actions,
+  glass = true,
+  scrolled = false,
+  variant = 'floating-pill',
+  embedded = false,
+  className = '',
+  ...rest
+}) {
   const [open, setOpen] = React.useState(false);
   const panelId = React.useId();
   const toggleRef = React.useRef(null);
@@ -23,7 +34,14 @@ export function Navbar({ brand, brandHref = '/', children, actions, glass = true
   };
   const onPanelClick = (e) => { if (e.target.closest('a')) setOpen(false); };
 
-  const cls = ['navbar', glass && 'glass-thick', scrolled ? 'elevation-2' : 'navbar-edge', className];
+  const cls = [
+    'navbar',
+    variant === 'floating-pill' && 'navbar-floating-pill',
+    embedded && 'navbar-embedded',
+    glass && 'glass-thick',
+    scrolled ? 'elevation-2' : 'navbar-edge',
+    className,
+  ];
   return (
     <header className={cls.filter(Boolean).join(' ')} onKeyDown={onKeyDown} {...rest}>
       <a href={brandHref} className="nav-brand">{brand}</a>
@@ -33,7 +51,7 @@ export function Navbar({ brand, brandHref = '/', children, actions, glass = true
         <span className="navbar-toggle-bar" aria-hidden="true"></span>
       </button>
       <div id={panelId} className="navbar-panel" data-open={open || undefined} onClick={onPanelClick}>
-        <nav className="navbar-links">{children}</nav>
+        <nav className="navbar-links" aria-label={embedded ? 'Block preview navigation' : 'Primary navigation'}>{children}</nav>
         <div className="navbar-actions">{actions}</div>
       </div>
     </header>

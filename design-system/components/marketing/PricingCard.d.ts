@@ -15,13 +15,13 @@ export interface PricingCardProps extends React.HTMLAttributes<HTMLDivElement> {
   features?: React.ReactNode[];
   /** Full-width Button. */
   action?: React.ReactNode;
-  /** Orbiting edge light, elevation 3, 3% scale-up and a glowing price, all in the card's element. */
+  /** Locked Radial Aura + Subsurface depth with a crisp elemental border, aligned evenly with sibling tiers. */
   featured?: boolean;
-  /** Cursor spotlight on non-featured tiers (needs assets/motion.js). Wrap the row in [data-spotlight-group] so the light spans tiers. Default true. */
+  /** Optional cursor-tracing spotlight on non-featured tiers (needs assets/motion.js). Default false. */
   spotlight?: boolean;
   /** Badge pinned to the top-right edge. */
   ribbon?: React.ReactNode;
-  /** Tints the edge light, spotlight and, on a featured card, the price color and glow. Accepts success, warning and info; danger falls back to fire. Default 'fire'. */
+  /** Tints the featured radial aura and optional spotlight. Accepts success, warning and info; danger falls back to fire. Default 'fire'. */
   element?: Element | 'success' | 'warning' | 'info';
 }
 

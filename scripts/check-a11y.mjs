@@ -13,8 +13,8 @@ const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const PORT = Number(process.env.A11Y_PORT || 4179);
 const BASE = `http://localhost:${PORT}`;
-const ROUTES = ['/', '/foundations', '/components'];
-const MOBILE_ROUTES = ['/', '/foundations', '/components'];
+const ROUTES = ['/', '/foundations', '/components', '/taste'];
+const MOBILE_ROUTES = ['/', '/foundations', '/components', '/taste'];
 const CAPTURE_DIR = process.env.CAPTURE_DIR || '';
 if (CAPTURE_DIR) mkdirSync(CAPTURE_DIR, { recursive: true });
 

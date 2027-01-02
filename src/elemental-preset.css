@@ -1,5 +1,5 @@
 /* Elemental Design — Preset Tokens for Tailwind CSS v4
-   Source of truth: design-system/tokens/*.css (plain CSS). Values here must match.
+   Single authored source of truth; plain-CSS design-system/styles.css is generated from src/*.css.
 
    Every color is authored ONCE as a space-separated RGB channel triplet in :root
    below and derived into rgb(var(--*-rgb)) tokens inside @theme static.
@@ -128,7 +128,7 @@
   --weight-medium: 500; /* nav links, medium labels */
   --weight-semibold: 600; /* buttons, badges, table headers */
   --weight-bold: 700; /* section subheadings, stat values, modal titles */
-  --weight-extrabold: 800; /* hero Cinzel display & section h2 */
+  --weight-extrabold: 800; /* hero display & section h2 */
   --weight-black: 900; /* optional ultra-heavy display emphasis */
 
   /* Semantic type roles */

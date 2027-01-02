@@ -1,7 +1,7 @@
 /* Fails when:
    1. A component prop is undocumented (missing /** doc comment *\/ or .prompt.md mention),
    2. Root `decisions.md` is missing or has no dated entries,
-   3. `README.md` or `design-system/readme.md` repeats raw `#hex` token values (DESIGN.md is the single source),
+   3. `README.md` repeats raw `#hex` token values (DESIGN.md is the single source),
    4. `README.md` omits required links (`DESIGN.md`, `decisions.md`, `skills/elemental-design/SKILL.md`) or uses relative-path / file-copy install instructions.
    Runs before every build. */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
@@ -40,7 +40,7 @@ if (!existsSync(decisionsPath)) {
   }
 }
 
-for (const rel of ['README.md', 'design-system/readme.md']) {
+for (const rel of ['README.md']) {
   const txt = readFileSync(join(root, rel), 'utf8');
   const hexes = txt.match(/#[0-9a-fA-F]{3,8}\b/g);
   if (hexes) {

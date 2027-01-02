@@ -1,10 +1,13 @@
 /* Fails when:
-   1. The two token sources drift (`src/*.css` vs `design-system/tokens/*.css`),
+   1. Duplicate `design-system/tokens/` directory exists, or generated `design-system/styles.css`
+      is missing, contains Tailwind-only directives, or drifts from `src/*.css`,
    2. A raw `#hex` literal appears in color/surface token CSS (colors must be authored once as `--*-rgb` triplets),
    3. A literal color (hex, rgb(), rgba()) is used directly in a property in `src/*.css`,
    4. Raw transition/animation durations or `ease` keywords appear outside `var()` in `src/elemental-components.css` or `src/index.css`,
-   5. Any component in `design-system/components/` uses literal colors, arbitrary Tailwind utilities, icon-pack imports, emojis, inline `.brush` spans, or static `::before` conflicts,
-   6. `design-system/assets/motion.js` MOTION_TOKENS drift from CSS tokens in `motion.css` / `elemental-motion.css`, or BURST hardcodes raw curves,
+   5. Any component in `design-system/components/` or `site/src/` uses literal colors, arbitrary Tailwind utilities,
+      disallowed icon packs, emojis, non-1.5px or non-monochrome `lucide-react` icons, inline `.brush` spans, or static `::before` conflicts,
+   6. `design-system/assets/motion.js` MOTION_TOKENS drift from CSS tokens in `src/elemental-motion.css` / `src/elemental-preset.css`,
+      or BURST hardcodes raw curves,
    7. Glow/shadow blur radii, glow alphas, halo alphas, or gradient stops exceed system ceilings.
    Runs before every build. */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
@@ -46,18 +49,37 @@ function props(files) {
   return out;
 }
 
-const src = props(cssIn('src'));
-const ds = props(cssIn('design-system/tokens'));
 const problems = [];
-for (const [key, value] of src) {
-  if (ds.has(key) && ds.get(key) !== value) problems.push(`${key}\n    src/:            ${value}\n    design-system/:  ${ds.get(key)}`);
+
+// 0. Enforce single CSS source of truth: no design-system/tokens/ mirror, generated design-system/styles.css synced with src/.
+if (existsSync(join(root, 'design-system/tokens'))) {
+  problems.push('design-system/tokens/ must not exist; src/*.css is the single authored CSS source of truth');
 }
-const themed = (k) => k.startsWith(':root {') || k.startsWith('.light {');
-for (const k of src.keys()) if (themed(k) && !ds.has(k)) problems.push(`${k} is in src/ but missing from design-system/tokens/`);
-for (const k of ds.keys()) if (themed(k) && !src.has(k)) problems.push(`${k} is in design-system/tokens/ but missing from src/`);
+
+const stylesCssPath = join(root, 'design-system/styles.css');
+const src = props(cssIn('src'));
+let ds = new Map();
+
+if (!existsSync(stylesCssPath)) {
+  problems.push('design-system/styles.css missing; run `npm run build:ds` to generate it from src/*.css');
+} else {
+  const stylesRaw = readFileSync(stylesCssPath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/@theme\b|@utility\b|@import\s+["']tailwindcss["']/.test(stylesRaw)) {
+    problems.push('design-system/styles.css contains Tailwind-only directives (@theme, @utility, or @import "tailwindcss")');
+  }
+  ds = props([stylesCssPath]);
+  for (const [key, value] of src) {
+    if (ds.has(key) && ds.get(key) !== value) {
+      problems.push(`${key}\n    src/:                       ${value}\n    design-system/styles.css:   ${ds.get(key)}`);
+    }
+  }
+  const themed = (k) => k.startsWith(':root {') || k.startsWith('.light {');
+  for (const k of src.keys()) if (themed(k) && !ds.has(k)) problems.push(`${k} is in src/ but missing from design-system/styles.css`);
+  for (const k of ds.keys()) if (themed(k) && !src.has(k)) problems.push(`${k} is in design-system/styles.css but missing from src/`);
+}
 
 // 1. Single-source RGB color authoring (no raw #hex literals in color/surface token files).
-for (const rel of ['src/elemental-preset.css', 'src/index.css', 'design-system/tokens/colors.css', 'design-system/tokens/surfaces.css']) {
+for (const rel of ['src/elemental-preset.css', 'src/index.css']) {
   const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const [m] of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
     problems.push(`${rel}: raw hex literal \`${m}\` found; author colors as --*-rgb triplets and derive via rgb(var(...))`);
@@ -97,7 +119,7 @@ const LAYOUT_ANIM_PROPS = new Set([
 const OMITTED_TRANSITION_PROP_RE = /^(?:var\(--duration|calc\(|0?\.\d+s\b|\d+ms\b|\d+s\b)/;
 const SCALE_ZERO_RE = /(?<![a-zA-Z-])scale\(\s*0(?:\s*,\s*0)?\s*\)/;
 
-for (const file of [...cssIn('src'), ...cssIn('design-system/tokens')]) {
+for (const file of cssIn('src')) {
   const rel = relative(root, file);
   const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const [, prop, value] of css.matchAll(/(?<=[{;\n])\s*(transition|transition-property)\s*:\s*([^;{}]+)/g)) {
@@ -130,15 +152,113 @@ for (const file of [...cssIn('src'), ...cssIn('design-system/tokens')]) {
       problems.push(`${rel}: @keyframes \`${kfName}\` uses disallowed \`scale(0)\`; start from scale(0.9-0.97)`);
     }
   }
-  if (['src/elemental-motion.css', 'src/elemental-animations.css', 'design-system/tokens/motion.css'].includes(rel)) {
+  if (['src/elemental-motion.css', 'src/elemental-animations.css'].includes(rel)) {
     if (SCALE_ZERO_RE.test(css)) {
       problems.push(`${rel}: uses disallowed \`scale(0)\`; start from scale(0.9-0.97)`);
     }
   }
 }
 
-// 4. Component & showcase JSX checks: no literal colors, arbitrary Tailwind, icon packs, emojis, inline .brush, or static ::before conflicts.
+// Helper: validate monochrome 1.5px lucide-react icon usage in JS/JSX/TS/TSX source.
+const BANNED_ICON_PACK_RE = /from\s+['"](?:react-icons|@heroicons|@fortawesome|react-feather|@tabler\/icons|@radix-ui\/react-icons|phosphor-react)/;
+
+function stripJsCommentsPreserveLines(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
+    .replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+}
+
+function lineNumberAt(text, index) {
+  let ln = 1;
+  for (let i = 0; i < index; i++) if (text.charCodeAt(i) === 10) ln++;
+  return ln;
+}
+
+function parseLucideLocalNames(code) {
+  const names = new Set();
+  const re = /import\s+(?!type\b)\{([\s\S]*?)\}\s*from\s*['"]lucide-react['"]/g;
+  for (const [, body] of code.matchAll(re)) {
+    for (const part of body.split(',')) {
+      const trimmed = part.trim();
+      if (!trimmed || /^type\s+/.test(trimmed)) continue;
+      const aliasMatch = trimmed.match(/^([A-Za-z_$][A-Za-z0-9_$]*)\s+as\s+([A-Za-z_$][A-Za-z0-9_$]*)$/);
+      if (aliasMatch) names.add(aliasMatch[2]);
+      else if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(trimmed)) names.add(trimmed);
+    }
+  }
+  return names;
+}
+
+function extractJsxOpenTag(code, startIdx) {
+  let i = startIdx + 1;
+  let braceDepth = 0;
+  let quote = null;
+  while (i < code.length) {
+    const ch = code[i];
+    if (quote) {
+      if (ch === '\\') { i += 2; continue; }
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'" || ch === '`') {
+      quote = ch;
+    } else if (ch === '{') {
+      braceDepth++;
+    } else if (ch === '}') {
+      if (braceDepth > 0) braceDepth--;
+    } else if (ch === '>' && braceDepth === 0) {
+      return { attrs: code.slice(startIdx, i + 1), endIdx: i + 1 };
+    }
+    i++;
+  }
+  return null;
+}
+
+function findLucideViolations(rawCode) {
+  const stripped = stripJsCommentsPreserveLines(rawCode);
+  const localNames = parseLucideLocalNames(stripped);
+  if (!localNames.size) return [];
+  const findings = [];
+  const escaped = [...localNames].map((n) => n.replace(/[$]/g, '\\$')).join('|');
+  const tagRe = new RegExp(`<(${escaped})(?=[\\s/>])`, 'g');
+  let m;
+  while ((m = tagRe.exec(stripped)) !== null) {
+    const iconName = m[1];
+    const tag = extractJsxOpenTag(stripped, m.index);
+    if (!tag) continue;
+    const ln = lineNumberAt(stripped, m.index);
+    const { attrs } = tag;
+
+    // Require explicit strokeWidth={1.5} or strokeWidth="1.5" (Lucide defaults to 2).
+    const swMatch = attrs.match(/\bstrokeWidth\s*=\s*(?:\{\s*([^}]+?)\s*\}|"([^"]*)"|'([^']*)')/);
+    const swVal = swMatch ? (swMatch[1] ?? swMatch[2] ?? swMatch[3] ?? '').trim().replace(/^['"]|['"]$/g, '') : null;
+    if (!swMatch || !/^1\.5(?:px)?$/.test(swVal)) {
+      findings.push({
+        ln,
+        msg: swMatch
+          ? `Lucide icon <${iconName}> must use strokeWidth={1.5} (found ${swVal})`
+          : `Lucide icon <${iconName}> must explicitly set strokeWidth={1.5} (Lucide defaults to 2)`,
+      });
+    }
+
+    // Require monochrome rendering: color/stroke must be currentColor or var(--color-text-*); fill must be none.
+    for (const [, prop, braceVal, dqVal, sqVal] of attrs.matchAll(/\b(color|stroke|fill)\s*=\s*(?:\{\s*([^}]+?)\s*\}|"([^"]*)"|'([^']*)')/g)) {
+      const val = (braceVal ?? dqVal ?? sqVal ?? '').trim().replace(/^['"]|['"]$/g, '');
+      if (prop === 'fill') {
+        if (val !== 'none') {
+          findings.push({ ln, msg: `Lucide icon <${iconName}> must be outline/monochrome (fill="${val}" disallowed; omit or use fill="none")` });
+        }
+      } else if (val !== 'currentColor' && !/^var\(--color-text-[a-zA-Z0-9-]+\)$/.test(val)) {
+        findings.push({ ln, msg: `Lucide icon <${iconName}> must be monochrome (${prop}="${val}" disallowed; use currentColor or var(--color-text-*))` });
+      }
+    }
+  }
+  return findings;
+}
+
+// 4. Component & showcase JSX checks: no literal colors, arbitrary Tailwind, disallowed icon packs,
+// non-1.5px/non-monochrome Lucide icons, emojis, inline .brush, or static ::before conflicts.
 const compJsx = walk(join(root, 'design-system/components'), ['.jsx', '.js', '.tsx', '.ts']);
+const siteJsx = walk(join(root, 'site/src'), ['.jsx', '.tsx']);
+
 for (const file of compJsx) {
   const rel = relative(root, file);
   const srcCode = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -148,14 +268,29 @@ for (const file of compJsx) {
     if (/#[0-9a-fA-F]{3,8}\b/.test(line)) problems.push(`${rel}:${ln}: raw hex literal in component source`);
     if (/\b(?:bg|text|border|p|px|py|m|mx|my|w|h|gap|rounded|shadow)-\[[^\]]+\]/.test(line)) problems.push(`${rel}:${ln}: arbitrary Tailwind utility in component source`);
     if (/\b(?:white|black)\/\d+/.test(line)) problems.push(`${rel}:${ln}: literal white/black opacity color in component source`);
-    if (/from\s+['"](?:lucide-react|react-icons|@heroicons|@fortawesome|react-feather)/.test(line)) problems.push(`${rel}:${ln}: external icon package import is disallowed`);
+    if (BANNED_ICON_PACK_RE.test(line)) problems.push(`${rel}:${ln}: external icon package import is disallowed (only monochrome 1.5px lucide-react is permitted)`);
     if (/\p{Extended_Pictographic}/u.test(line)) problems.push(`${rel}:${ln}: emoji glyph in component source is disallowed`);
   });
 }
 
-for (const file of [...compJsx, ...walk(join(root, 'site/src'), ['.jsx', '.tsx'])]) {
+for (const file of siteJsx) {
   const rel = relative(root, file);
-  const lines = readFileSync(file, 'utf8').split('\n');
+  const srcCode = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const lines = srcCode.split('\n');
+  lines.forEach((line, i) => {
+    const ln = i + 1;
+    if (BANNED_ICON_PACK_RE.test(line)) problems.push(`${rel}:${ln}: external icon package import is disallowed (only monochrome 1.5px lucide-react is permitted)`);
+    if (/\p{Extended_Pictographic}/u.test(line)) problems.push(`${rel}:${ln}: emoji glyph in site source is disallowed`);
+  });
+}
+
+for (const file of [...compJsx, ...siteJsx]) {
+  const rel = relative(root, file);
+  const raw = readFileSync(file, 'utf8');
+  for (const v of findLucideViolations(raw)) {
+    problems.push(`${rel}:${v.ln}: ${v.msg}`);
+  }
+  const lines = raw.split('\n');
   lines.forEach((line, i) => {
     const ln = i + 1;
     const uncommented = line.replace(/(^|[^:])\/\/[^\n]*/g, '$1');
@@ -176,7 +311,7 @@ for (const file of [...compJsx, ...walk(join(root, 'site/src'), ['.jsx', '.tsx']
   });
 }
 
-// 5. JS / CSS Motion Token Parity (motion.js MOTION_TOKENS <-> motion.css + elemental-motion.css)
+// 5. JS / CSS Motion Token Parity (motion.js MOTION_TOKENS <-> src/elemental-motion.css + src/elemental-preset.css)
 function resolveCssToken(map, name, depth = 0) {
   if (depth > 8) return undefined;
   const val = map.get(`:root { ${name} }`);
@@ -226,7 +361,7 @@ if (!existsSync(motionJsPath)) {
       const srcVal = normMotionVal(resolveCssToken(src, cssVar));
       const dsVal = normMotionVal(resolveCssToken(ds, cssVar));
       if (srcVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== src ${cssVar}=${srcVal}`);
-      if (dsVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== design-system ${cssVar}=${dsVal}`);
+      if (ds.size && dsVal !== expected) problems.push(`Motion JS/CSS drift: motion.js ${jsKey}=${expected} !== styles.css ${cssVar}=${dsVal}`);
     }
   }
   if (/\bBURST\b|em-burst-layer|addEventListener\(['"]pointerdown['"]/.test(mjs)) {
@@ -287,8 +422,6 @@ const CAP_FILES = [
   'src/elemental-materials.css',
   'src/elemental-components.css',
   'src/elemental-motion.css',
-  'design-system/tokens/materials.css',
-  'design-system/tokens/motion.css',
 ];
 
 // 5b. Canonical Aether token parity against avatar counterparts
@@ -301,13 +434,8 @@ const AETHER_PARITY = [
 for (const [aetherVar, avatarVar] of AETHER_PARITY) {
   const srcAether = resolveCssToken(src, aetherVar);
   const srcAvatar = resolveCssToken(src, avatarVar);
-  const dsAether = resolveCssToken(ds, aetherVar);
-  const dsAvatar = resolveCssToken(ds, avatarVar);
   if (!srcAether || srcAether !== srcAvatar) {
     problems.push(`Aether token parity drift in src/: ${aetherVar} (${srcAether}) !== ${avatarVar} (${srcAvatar})`);
-  }
-  if (!dsAether || dsAether !== dsAvatar) {
-    problems.push(`Aether token parity drift in design-system/tokens/: ${aetherVar} (${dsAether}) !== ${avatarVar} (${dsAvatar})`);
   }
 }
 
@@ -317,8 +445,6 @@ for (const rel of [
   'src/elemental-components.css',
   'src/elemental-motion.css',
   'src/elemental-animations.css',
-  'design-system/tokens/components.css',
-  'design-system/tokens/motion.css',
 ]) {
   const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const m = css.match(LEGACY_ANIM_RE);
@@ -402,4 +528,4 @@ if (problems.length) {
   console.error(`Token check: ${problems.length} problem(s)\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Tokens in sync (${[...src.keys()].filter((k) => ds.has(k)).length} shared properties), single-source RGB, motion JS/CSS parity, glow/gradient caps, zero raw motion/component violations.`);
+console.log(`Single-source CSS verified (${[...src.keys()].filter((k) => ds.has(k)).length} synced properties in styles.css), RGB authoring, motion JS/CSS parity, Lucide 1.5px rule, glow/gradient caps, zero violations.`);

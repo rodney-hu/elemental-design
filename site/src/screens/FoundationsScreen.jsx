@@ -1,7 +1,16 @@
 import React from 'react';
+import {
+  Activity,
+  Command,
+  FolderOpen,
+  LayoutDashboard,
+  PanelRightOpen,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { Badge } from '@ds/core/Badge.jsx';
 import { Button } from '@ds/core/Button.jsx';
 import { Card } from '@ds/core/Card.jsx';
+import { SegmentedControl } from '@ds/forms/SegmentedControl.jsx';
 
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 const SCOPES = [
@@ -65,15 +74,35 @@ const MOTION_TOKENS = [
   { token: '--ease-spring', value: 'linear(...)', use: 'Small tactile controls only (toggle, check, delta)' },
 ];
 
+const ICON_SPECIMENS = [
+  { name: 'LayoutDashboard', role: 'App rail', Icon: LayoutDashboard },
+  { name: 'Command', role: 'Quick jump', Icon: Command },
+  { name: 'SlidersHorizontal', role: 'Controls', Icon: SlidersHorizontal },
+  { name: 'PanelRightOpen', role: 'Drawer', Icon: PanelRightOpen },
+  { name: 'Activity', role: 'Telemetry', Icon: Activity },
+  { name: 'FolderOpen', role: 'Empty state', Icon: FolderOpen },
+];
+
 export default function FoundationsScreen({ scope, onScopeChange, light }) {
   const [copiedHex, setCopiedHex] = React.useState('');
   const [energyState, setEnergyState] = React.useState('idle');
   const [choreoKey, setChoreoKey] = React.useState(0);
   const [choreoOpen, setChoreoOpen] = React.useState(true);
+  const [lightingStack, setLightingStack] = React.useState('radial-aura');
+  const [backlit, setBacklit] = React.useState(false);
+  const [bloom, setBloom] = React.useState(false);
 
   const ramp = RAMPS[scope];
   const scopeLabel = SCOPES.find((s) => s.id === scope)?.label || 'Fire';
   const currentState = ENERGY_STATES.find((s) => s.id === energyState) || ENERGY_STATES[0];
+  const lightingCls = [
+    'lighting-preview-card',
+    `element-${scope}`,
+    lightingStack === 'plasma-mesh' ? 'surface-plasma-mesh' : 'surface-radial-aura',
+    'surface-subsurface',
+    backlit && 'surface-backlit',
+    bloom && 'surface-bloom',
+  ].filter(Boolean).join(' ');
 
   const copyHex = (hex) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -158,7 +187,7 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
             <span className="meta-label">90 / 8 / 2 Ratio Budget</span>
             <Badge element={scope} dot>{scopeLabel} Dominant</Badge>
           </div>
-          <div className="ratio-bar" role="img" aria-label="Color budget: 90 percent neutral surfaces, 8 percent active element, 2 percent semantic micro-dots">
+          <div className="ratio-bar" role="img" aria-label="Color budget: 90 percent neutral surfaces, 8 percent active element, 2 percent semantic outlines">
             <div className="ratio-90" />
             <div className="ratio-8" />
             <div className="ratio-2" />
@@ -166,7 +195,7 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
           <div className="ratio-legend">
             <span>90% Neutral surfaces &amp; ink</span>
             <span>8% Active {scopeLabel} accent</span>
-            <span>2% Cross-element micro-dots</span>
+            <span>2% Cross-element outlines</span>
           </div>
         </Card>
       </section>
@@ -214,6 +243,65 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
             </div>
           </div>
         </div>
+
+        <div className="pattern-stage" data-reveal>
+          <div className="pattern-toolbar">
+            <div>
+              <p className="meta-label">Pass 1 Lighting Stack · Single Focal Surface</p>
+              <p style={{ margin: '0.25rem 0 0', fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+                Toggle between locked primary Radial Aura + Subsurface and alternate Plasma Mesh + Subsurface.
+              </p>
+            </div>
+            <div className="pattern-controls">
+              <SegmentedControl
+                ariaLabel="Pass 1 lighting stack"
+                element={scope}
+                size="sm"
+                value={lightingStack}
+                onChange={setLightingStack}
+                options={[
+                  { value: 'radial-aura', label: 'Radial Aura (Locked)' },
+                  { value: 'plasma-mesh', label: 'Plasma Mesh (Alt)' },
+                ]}
+              />
+              <Button
+                type="button"
+                size="sm"
+                element={scope}
+                variant={backlit ? 'solid' : 'outline'}
+                aria-pressed={backlit}
+                onClick={() => setBacklit((prev) => !prev)}
+              >
+                Backlighting
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                element={scope}
+                variant={bloom ? 'solid' : 'outline'}
+                aria-pressed={bloom}
+                onClick={() => setBloom((prev) => !prev)}
+              >
+                Bloom
+              </Button>
+            </div>
+          </div>
+
+          <div className="lighting-preview-well">
+            <div className={lightingCls}>
+              <span className="kicker-pill">
+                {lightingStack === 'plasma-mesh' ? 'Alternate Stack' : 'Locked Default'}
+              </span>
+              <h3 className="display-editorial" style={{ margin: 0, color: 'var(--color-text-primary)' }}>
+                {scopeLabel} Atmospheric Depth
+              </h3>
+              <p style={{ margin: 0, maxWidth: 'var(--max-width-prose)', fontSize: '0.9375rem', color: 'var(--color-text-secondary)' }}>
+                Classes active: {lightingStack === 'plasma-mesh' ? '.surface-plasma-mesh' : '.surface-radial-aura'} + .surface-subsurface
+                {backlit ? ' + .surface-backlit' : ''}{bloom ? ' + .surface-bloom' : ''}.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="type-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -230,6 +318,69 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
               <div style={row.style}>{row.text}</div>
             </div>
           ))}
+        </Card>
+
+        <div className="grid2" data-reveal>
+          <Card style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <span className="meta-label">Pass 2 Locked Type Specimens</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+              <span className="kicker-pill">Framed Pill Kicker</span>
+              <span className="meta-label">.kicker-pill</span>
+            </div>
+            <div>
+              <div className="display-editorial">Editorial 2.25rem</div>
+              <span className="meta-label">.display-editorial · tracking -0.045em</span>
+            </div>
+            <div>
+              <div className="kpi-sans">99.94%</div>
+              <span className="meta-label">.kpi-sans · tabular-nums</span>
+            </div>
+          </Card>
+
+          <Card style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <span className="meta-label">Pass 2 Locked Geometry Defaults</span>
+            <div className="spec-kv-list">
+              <div className="spec-kv-row">
+                <span>Corners</span>
+                <strong>soft (8/12px aesthetic)</strong>
+              </div>
+              <div className="spec-kv-row">
+                <span>Borders</span>
+                <strong>framed (Defined Frame)</strong>
+              </div>
+              <div className="spec-kv-row">
+                <span>Elevation Depth</span>
+                <strong>layered (Layered Obsidian)</strong>
+              </div>
+              <div className="spec-kv-row">
+                <span>Density</span>
+                <strong>standard (16px Bento rhythm)</strong>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      <section aria-labelledby="icons-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div className="sec-head" data-reveal>
+          <p className="kicker-pill">Iconography</p>
+          <h2 id="icons-heading">Monochrome 1.5px Lucide Rules</h2>
+          <p>Use lucide-react exclusively for functional chrome (rails, palette rows, button morphs, compact toggles). Zero emojis, zero colored icon boxes on cards, explicit strokeWidth=&#123;1.5&#125;.</p>
+        </div>
+
+        <Card data-reveal>
+          <div className="icon-specimen-grid">
+            {ICON_SPECIMENS.map((item) => {
+              const Icon = item.Icon;
+              return (
+                <div key={item.name} className="icon-specimen">
+                  <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+                  <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-primary)' }}>{item.name}</strong>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{item.role}</span>
+                </div>
+              );
+            })}
+          </div>
         </Card>
       </section>
 
@@ -318,7 +469,7 @@ export default function FoundationsScreen({ scope, onScopeChange, light }) {
         </Card>
 
         <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
-          Motion runtime: scroll reveals, drifting halos, orbiting perimeter rims, and state sweeps run continuously across all four scopes.
+          Motion runtime: scroll reveals, drifting halos, orbiting perimeter rims, and state sweeps run across all four scopes and degrade gracefully under prefers-reduced-motion: reduce (keeping opacity and border cues legible while dropping spatial travel and continuous sweeps).
         </p>
       </section>
     </main>

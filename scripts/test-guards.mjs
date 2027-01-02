@@ -21,7 +21,7 @@ let failed = 0;
 function makeFixture(name) {
   const dir = join(tmpRoot, name);
   mkdirSync(dir, { recursive: true });
-  for (const rel of ['src', 'design-system/tokens', 'design-system/assets', 'design-system/components', 'skills', 'DESIGN.md', 'decisions.md', 'README.md', 'design-system/readme.md']) {
+  for (const rel of ['src', 'design-system/styles.css', 'design-system/assets', 'design-system/components', 'skills', 'DESIGN.md', 'decisions.md', 'README.md']) {
     cpSync(join(REPO, rel), join(dir, rel), { recursive: true });
   }
   mkdirSync(join(dir, 'site/src'), { recursive: true });
@@ -62,12 +62,17 @@ try {
   assertPass('baseline check-design-md', runNode(CHECK_DESIGN_MD, { envRoot: base }));
   assertPass('baseline check-docs', runNode(CHECK_DOCS, { envRoot: base }));
 
-  // 1. Token sync drift
+  // 1. Single-source CSS drift & duplicate design-system/tokens/ guard
   {
     const d = makeFixture('token-drift');
-    const p = join(d, 'design-system/tokens/colors.css');
+    const p = join(d, 'design-system/styles.css');
     writeFileSync(p, readFileSync(p, 'utf8').replace('--fire-500-rgb: 170 0 0;', '--fire-500-rgb: 171 0 0;'));
-    assertFail('check-tokens catches src/ vs design-system/ drift', runNode(CHECK_TOKENS, { envRoot: d }), '--fire-500-rgb');
+    assertFail('check-tokens catches src/ vs design-system/styles.css drift', runNode(CHECK_TOKENS, { envRoot: d }), '--fire-500-rgb');
+  }
+  {
+    const d = makeFixture('dup-tokens-dir');
+    mkdirSync(join(d, 'design-system/tokens'), { recursive: true });
+    assertFail('check-tokens catches reintroduced design-system/tokens/ directory', runNode(CHECK_TOKENS, { envRoot: d }), 'must not exist');
   }
 
   // 2. Single-source RGB violation (#hex in preset)
@@ -75,7 +80,7 @@ try {
     const d = makeFixture('raw-hex-preset');
     const p = join(d, 'src/elemental-preset.css');
     writeFileSync(p, readFileSync(p, 'utf8') + '\n:root { --fake-hex: #123456; }\n');
-    const ds = join(d, 'design-system/tokens/colors.css');
+    const ds = join(d, 'design-system/styles.css');
     writeFileSync(ds, readFileSync(ds, 'utf8') + '\n:root { --fake-hex: #123456; }\n');
     assertFail('check-tokens catches raw #hex in color token CSS', runNode(CHECK_TOKENS, { envRoot: d }), 'raw hex literal');
   }
@@ -88,13 +93,47 @@ try {
     assertFail('check-tokens catches raw motion literal in elemental-components.css', runNode(CHECK_TOKENS, { envRoot: d }), 'raw motion literal');
   }
 
-  // 4. Component JSX violations (hex, icon pack, emoji, inline brush, ::before conflict)
+  // 4. Component JSX violations (hex, disallowed icon pack, emoji, inline brush, ::before conflict)
   {
     const d = makeFixture('bad-jsx');
     const p = join(d, 'design-system/components/core/Button.jsx');
-    writeFileSync(p, `import { Flame } from 'lucide-react';\nexport function Bad() { return <span className="brush border-gradient edge-light" style={{ color: '#ff0000' }}>🔥</span>; }\n`);
+    writeFileSync(p, `import { FaFire } from 'react-icons/fa';\nexport function Bad() { return <span className="brush border-gradient edge-light" style={{ color: '#ff0000' }}>🔥</span>; }\n`);
     const res = runNode(CHECK_TOKENS, { envRoot: d });
-    assertFail('check-tokens catches JSX hex/icon/emoji/brush/before violations', res, 'external icon package');
+    assertFail('check-tokens catches JSX hex/react-icons/emoji/brush/before violations', res, 'external icon package');
+  }
+  {
+    const d = makeFixture('lucide-good-and-bad');
+    const good = join(d, 'design-system/components/core/GoodIcon.jsx');
+    writeFileSync(
+      good,
+      `import { Search, X as CloseIcon, type LucideProps } from 'lucide-react';\nexport function Good() { return <><Search size={16} strokeWidth={1.5} /><CloseIcon\n  size={16}\n  strokeWidth="1.5"\n  color="currentColor"\n  fill="none"\n/></>; }\n`,
+    );
+    assertPass('check-tokens allows monochrome 1.5px lucide-react icons (including alias & multiline)', runNode(CHECK_TOKENS, { envRoot: d }));
+
+    writeFileSync(
+      good,
+      `import { Search } from 'lucide-react';\nexport function BadStroke() { return <Search size={16} />; }\n`,
+    );
+    assertFail('check-tokens catches lucide-react icon missing strokeWidth={1.5}', runNode(CHECK_TOKENS, { envRoot: d }), 'strokeWidth={1.5}');
+
+    writeFileSync(
+      good,
+      `import { Search } from 'lucide-react';\nexport function BadWeight() { return <Search size={16} strokeWidth={2} />; }\n`,
+    );
+    assertFail('check-tokens catches lucide-react icon with strokeWidth={2}', runNode(CHECK_TOKENS, { envRoot: d }), 'found 2');
+
+    writeFileSync(
+      good,
+      `import { Search } from 'lucide-react';\nexport function BadColor() { return <Search size={16} strokeWidth={1.5} color="red" fill="#ff0000" />; }\n`,
+    );
+    assertFail('check-tokens catches non-monochrome lucide-react icon color/fill', runNode(CHECK_TOKENS, { envRoot: d }), 'monochrome');
+
+    rmSync(good);
+    writeFileSync(
+      join(d, 'design-system/components/core/HeroIconBad.jsx'),
+      `import { FlameIcon } from '@heroicons/react/24/outline';\nexport const Bad = () => <FlameIcon />;\n`,
+    );
+    assertFail('check-tokens catches @heroicons/react import', runNode(CHECK_TOKENS, { envRoot: d }), 'external icon package');
   }
 
   // 4b. TSX component/showcase scans & .d.ts declaration exclusion
@@ -177,7 +216,7 @@ try {
   // 7. check-design-md: Fire text void contrast failure & neutral surface-overlay contrast failure
   {
     const d = makeFixture('fire-void-contrast');
-    for (const rel of ['DESIGN.md', 'src/elemental-preset.css', 'design-system/tokens/colors.css']) {
+    for (const rel of ['DESIGN.md', 'src/elemental-preset.css']) {
       const p = join(d, rel);
       writeFileSync(
         p,
@@ -190,7 +229,7 @@ try {
   }
   {
     const d = makeFixture('overlay-contrast');
-    for (const rel of ['DESIGN.md', 'src/elemental-preset.css', 'design-system/tokens/colors.css']) {
+    for (const rel of ['DESIGN.md', 'src/elemental-preset.css']) {
       const p = join(d, rel);
       writeFileSync(
         p,
@@ -223,7 +262,7 @@ try {
     const d = makeFixture('aether-drift');
     const p = join(d, 'src/elemental-preset.css');
     writeFileSync(p, readFileSync(p, 'utf8').replace('--aether-glow-rgb: var(--avatar-glow-rgb);', '--aether-glow-rgb: 10 20 30;'));
-    const ds = join(d, 'design-system/tokens/colors.css');
+    const ds = join(d, 'design-system/styles.css');
     writeFileSync(ds, readFileSync(ds, 'utf8').replace('--aether-glow-rgb: var(--avatar-glow-rgb);', '--aether-glow-rgb: 10 20 30;'));
     assertFail('check-tokens catches aether token parity drift', runNode(CHECK_TOKENS, { envRoot: d }), 'Aether token parity drift');
   }
@@ -276,9 +315,45 @@ try {
 
     writeFileSync(
       join(consumer, 'src/Bad.jsx'),
-      `import { Flame } from 'lucide-react';\nexport function Bad() { return <span className="brush border-gradient edge-light bg-[#123456]" style={{ color: '#ff0000', borderColor: 'var(--color-nonexistent)' }}>🔥</span>; }\n`
+      `import { FaFire } from 'react-icons/fa';\nexport function Bad() { return <span className="brush border-gradient edge-light bg-[#123456]" style={{ color: '#ff0000', borderColor: 'var(--color-nonexistent)' }}>🔥</span>; }\n`
     );
     assertFail('elemental-check fails on consumer violations', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'unknown Elemental token');
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `import { Search, X as CloseIcon } from 'lucide-react';\nexport function Good() { return <><Search size={16} strokeWidth={1.5} /><CloseIcon\n  size={16}\n  strokeWidth="1.5"\n/></>; }\n`
+    );
+    assertPass('elemental-check allows monochrome 1.5px lucide-react icons', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `import { Search } from 'lucide-react';\nexport function BadLucide() { return <Search size={16} />; }\n`
+    );
+    assertFail('elemental-check catches lucide-react icon missing strokeWidth={1.5}', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'lucide-icon');
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `import { Search } from 'lucide-react';\nexport function BadLucideColor() { return <Search size={16} strokeWidth={1.5} color="red" fill="#ff0000" />; }\n`
+    );
+    assertFail('elemental-check catches non-monochrome lucide-react icon', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'lucide-icon');
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `import { Search } from 'lucide-react';\n// elemental-check-allow: lucide-icon (brand mark)\nexport function OkLucide() { return <Search size={16} strokeWidth={2} />; }\n`
+    );
+    assertPass('elemental-check honors lucide-icon escape hatch', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }));
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `import { BeakerIcon } from '@heroicons/react/24/outline';\nexport const BadPack = () => <BeakerIcon />;\n`
+    );
+    assertFail('elemental-check catches @heroicons/react import', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-icons-emoji');
+
+    writeFileSync(
+      join(consumer, 'src/Bad.jsx'),
+      `export const BadEmoji = () => <span>🔥</span>;\n`
+    );
+    assertFail('elemental-check catches emoji glyph', runNode(ELEMENTAL_CHECK, { cwd: consumer, args: ['./src'] }), 'no-icons-emoji');
 
     writeFileSync(
       join(consumer, 'src/Bad.jsx'),

@@ -2,7 +2,8 @@
 /* Elemental Design Consumer Guard CLI
    Scans a consuming project's source tree (`npx elemental-check ./src`) for
    token drift, literal colors, arbitrary Tailwind values, raw motion literals,
-   disallowed icon/emoji usage, inline .brush spans, and ::before conflicts.
+   disallowed icon/emoji usage, non-1.5px/non-monochrome lucide-react icons,
+   inline .brush spans, and ::before conflicts.
    Zero external dependencies. Scoped escape hatch:
      // elemental-check-allow: <rule> (<reason>)
 */
@@ -46,9 +47,9 @@ function collectDeclaredVars(files) {
   return set;
 }
 
-// Known tokens from Elemental Design package + any consumer-declared tokens
+// Known tokens from Elemental Design single-source CSS + any consumer-declared tokens
 const elementalTokens = collectDeclaredVars(
-  readdirSync(join(pkgRoot, 'design-system/tokens')).filter((f) => f.endsWith('.css')).map((f) => join(pkgRoot, 'design-system/tokens', f))
+  readdirSync(join(pkgRoot, 'src')).filter((f) => f.endsWith('.css')).map((f) => join(pkgRoot, 'src', f))
 );
 const sourceFiles = walk(targetDir, ['.css', '.js', '.jsx', '.ts', '.tsx']);
 const consumerCssFiles = sourceFiles.filter((f) => f.endsWith('.css'));
@@ -57,6 +58,7 @@ const knownTokens = new Set([...elementalTokens, ...consumerDeclared]);
 
 const ELEMENTAL_PREFIX_RE = /^--(?:color|space|radius|duration|dur|ease|text|font|shadow|surface|fire|water|earth|air|avatar|aether|danger|leading|tracking|weight|gutter|max-width|glow|elevation|glass|grain|edge-light|spotlight|fill|ui|motion|travel|choreo|field)-/;
 const LEGACY_ANIM_RE = /\b(?:ember-flicker|ember-pulse|water-flow|earth-rumble|avatar-state-cycle|tide|air-float|animate-ember|animate-earth-rumble|animate-avatar-state|animate-air-float|animate-water-flow)\b/;
+const BANNED_ICON_PACK_RE = /from\s+['"](?:react-icons|@heroicons|@fortawesome|react-feather|@tabler\/icons|@radix-ui\/react-icons|phosphor-react)/;
 const LAYOUT_ANIM_PROPS = new Set([
   'width', 'height', 'top', 'right', 'bottom', 'left',
   'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
@@ -81,6 +83,50 @@ function splitTopLevelCommas(str) {
   }
   parts.push(str.slice(start).trim());
   return parts.filter(Boolean);
+}
+
+function lineNumberAt(text, index) {
+  let ln = 1;
+  for (let i = 0; i < index; i++) if (text.charCodeAt(i) === 10) ln++;
+  return ln;
+}
+
+function parseLucideLocalNames(code) {
+  const names = new Set();
+  const re = /import\s+(?!type\b)\{([\s\S]*?)\}\s*from\s*['"]lucide-react['"]/g;
+  for (const [, body] of code.matchAll(re)) {
+    for (const part of body.split(',')) {
+      const trimmed = part.trim();
+      if (!trimmed || /^type\s+/.test(trimmed)) continue;
+      const aliasMatch = trimmed.match(/^([A-Za-z_$][A-Za-z0-9_$]*)\s+as\s+([A-Za-z_$][A-Za-z0-9_$]*)$/);
+      if (aliasMatch) names.add(aliasMatch[2]);
+      else if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(trimmed)) names.add(trimmed);
+    }
+  }
+  return names;
+}
+
+function extractJsxOpenTag(code, startIdx) {
+  let i = startIdx + 1;
+  let braceDepth = 0;
+  let quote = null;
+  while (i < code.length) {
+    const ch = code[i];
+    if (quote) {
+      if (ch === '\\') { i += 2; continue; }
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'" || ch === '`') {
+      quote = ch;
+    } else if (ch === '{') {
+      braceDepth++;
+    } else if (ch === '}') {
+      if (braceDepth > 0) braceDepth--;
+    } else if (ch === '>' && braceDepth === 0) {
+      return { attrs: code.slice(startIdx, i + 1), endIdx: i + 1 };
+    }
+    i++;
+  }
+  return null;
 }
 
 function parseAllow(line) {
@@ -186,6 +232,47 @@ for (const file of sourceFiles) {
     const stripped = raw
       .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
       .replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+
+    // Multiline-aware lucide-react icon check: monochrome + explicit strokeWidth={1.5}.
+    const lucideNames = parseLucideLocalNames(stripped);
+    if (lucideNames.size) {
+      const escaped = [...lucideNames].map((n) => n.replace(/[$]/g, '\\$')).join('|');
+      const tagRe = new RegExp(`<(${escaped})(?=[\\s/>])`, 'g');
+      let m;
+      while ((m = tagRe.exec(stripped)) !== null) {
+        const iconName = m[1];
+        const tag = extractJsxOpenTag(stripped, m.index);
+        if (!tag) continue;
+        const ln = lineNumberAt(stripped, m.index);
+        const { attrs } = tag;
+
+        const swMatch = attrs.match(/\bstrokeWidth\s*=\s*(?:\{\s*([^}]+?)\s*\}|"([^"]*)"|'([^']*)')/);
+        const swVal = swMatch ? (swMatch[1] ?? swMatch[2] ?? swMatch[3] ?? '').trim().replace(/^['"]|['"]$/g, '') : null;
+        if (!swMatch || !/^1\.5(?:px)?$/.test(swVal)) {
+          report(
+            rel,
+            ln,
+            'lucide-icon',
+            swMatch
+              ? `Lucide icon <${iconName}> must use strokeWidth={1.5} (found ${swVal})`
+              : `Lucide icon <${iconName}> must explicitly set strokeWidth={1.5} (Lucide defaults to 2)`,
+            rawLines,
+          );
+        }
+
+        for (const [, prop, braceVal, dqVal, sqVal] of attrs.matchAll(/\b(color|stroke|fill)\s*=\s*(?:\{\s*([^}]+?)\s*\}|"([^"]*)"|'([^']*)')/g)) {
+          const val = (braceVal ?? dqVal ?? sqVal ?? '').trim().replace(/^['"]|['"]$/g, '');
+          if (prop === 'fill') {
+            if (val !== 'none') {
+              report(rel, ln, 'lucide-icon', `Lucide icon <${iconName}> must be outline/monochrome (fill="${val}" disallowed; omit or use fill="none")`, rawLines);
+            }
+          } else if (val !== 'currentColor' && !/^var\(--color-text-[a-zA-Z0-9-]+\)$/.test(val)) {
+            report(rel, ln, 'lucide-icon', `Lucide icon <${iconName}> must be monochrome (${prop}="${val}" disallowed; use currentColor or var(--color-text-*))`, rawLines);
+          }
+        }
+      }
+    }
+
     const lines = stripped.split('\n');
     lines.forEach((line, i) => {
       const ln = i + 1;
@@ -209,8 +296,8 @@ for (const file of sourceFiles) {
           report(rel, ln, 'known-token', `unknown Elemental token \`${tok}\``, rawLines);
         }
       }
-      if (/from\s+['"](?:lucide-react|react-icons|@heroicons|@fortawesome|react-feather)/.test(line)) {
-        report(rel, ln, 'no-icons-emoji', 'external icon library import is disallowed', rawLines);
+      if (BANNED_ICON_PACK_RE.test(line)) {
+        report(rel, ln, 'no-icons-emoji', 'external icon library import is disallowed (only monochrome 1.5px lucide-react is permitted)', rawLines);
       }
       if (/\p{Extended_Pictographic}/u.test(line)) {
         report(rel, ln, 'no-icons-emoji', 'emoji glyph in UI source is disallowed', rawLines);

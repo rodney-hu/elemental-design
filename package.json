@@ -52,13 +52,20 @@
   "author": "Rodney Hu",
   "license": "MIT",
   "peerDependencies": {
+    "lucide-react": ">=0.400.0",
     "react": ">=18",
     "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.2",
     "axe-core": "^4.10.2",
+    "lucide-react": "^1.98.0",
     "playwright": "^1.56.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

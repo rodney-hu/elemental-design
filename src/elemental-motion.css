@@ -1,6 +1,5 @@
 /* Elemental Motion — tokens, choreography, exits, page transitions, scroll
    and pointer effects, element motion personalities.
-   Source of truth: design-system/tokens/motion.css + transitions.css.
 
    Unified five-state energy flow (idle, focus, active, complete, error).
    Every element scope shares one calm timing scale and easing pair.

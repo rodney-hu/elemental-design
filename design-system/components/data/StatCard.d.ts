@@ -7,7 +7,7 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   value: React.ReactNode;
   /** Small supporting line under the value. Nudges up or down on change. */
   delta?: React.ReactNode;
-  /** Tints value, glow and border. Accepts status names. Default: none (neutral). */
+  /** Tints the bottom-up radial aura, subsurface depth, and border. Accepts status names. Default: none (neutral). */
   element?: ElementProp | 'none';
   /** Count up from 0 (expo-out) the first time the card scrolls into view. Default true. */
   countUp?: boolean;

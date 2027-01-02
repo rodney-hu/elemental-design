@@ -1,5 +1,5 @@
 /* Fails when DESIGN.md drifts from the Stitch DESIGN.md specification,
-   from the CSS source of truth in design-system/tokens/*.css, or from
+   from the CSS source of truth in src/*.css, or from
    WCAG 2.1 AA text contrast rules. Zero external dependencies; runs before
    every build via `npm run build` or standalone via `npm run check:design-md`. */
 import { existsSync, readFileSync } from 'node:fs';
@@ -199,13 +199,14 @@ for (const req of CANONICAL_SECTIONS) {
   }
 }
 
-// 3. Validate CSS token parity against design-system/tokens/*.css
+// 3. Validate CSS token parity against src/*.css
 function loadCssVars(files) {
   const maps = { ':root': new Map(), '.light': new Map() };
   for (const rel of files) {
     const css = readFileSync(join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const [, sel, body] of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
-      const target = sel.trim();
+      const rawTarget = sel.trim();
+      const target = rawTarget === '@theme static' ? ':root' : rawTarget;
       if (target !== ':root' && target !== '.light') continue;
       for (const decl of body.split(';')) {
         const idx = decl.indexOf(':');
@@ -220,11 +221,8 @@ function loadCssVars(files) {
 }
 
 const cssMaps = loadCssVars([
-  'design-system/tokens/colors.css',
-  'design-system/tokens/surfaces.css',
-  'design-system/tokens/typography.css',
-  'design-system/tokens/radii.css',
-  'design-system/tokens/spacing.css',
+  'src/elemental-preset.css',
+  'src/index.css',
 ]);
 
 function rgbTripletToHex(triplet) {

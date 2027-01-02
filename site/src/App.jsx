@@ -9,11 +9,13 @@ import { useToasts, ToastStack } from '@ds/feedback/Toast.jsx';
 import OverviewScreen from './screens/OverviewScreen.jsx';
 import FoundationsScreen from './screens/FoundationsScreen.jsx';
 import ComponentsScreen from './screens/ComponentsScreen.jsx';
+import TastePickerScreen from './screens/TastePickerScreen.jsx';
 
 const TABS = [
   { path: '/', label: 'Overview' },
   { path: '/foundations', label: 'Foundations' },
   { path: '/components', label: 'Components' },
+  { path: '/taste', label: 'Patterns', aliases: ['/patterns'] },
 ];
 
 const SCOPES = [
@@ -109,12 +111,33 @@ export default function App() {
     go(path);
   };
 
+  const patternsProps = {
+    scope,
+    onScopeChange: setScope,
+    light,
+    onToggleLight: () => setLight((prev) => !prev),
+    onNavigate: go,
+    onNotify: notify,
+  };
+
   const renderScreen = () => {
     if (pathname === '/foundations') {
       return <FoundationsScreen scope={scope} onScopeChange={setScope} light={light} />;
     }
     if (pathname === '/components') {
-      return <ComponentsScreen scope={scope} onToast={triggerToast} onNotify={notify} onModal={() => setModal(true)} onInstall={scrollToInstall} />;
+      return (
+        <ComponentsScreen
+          scope={scope}
+          onToast={triggerToast}
+          onNotify={notify}
+          onModal={() => setModal(true)}
+          onInstall={scrollToInstall}
+          onNavigate={go}
+        />
+      );
+    }
+    if (pathname === '/taste' || pathname === '/patterns') {
+      return <TastePickerScreen {...patternsProps} />;
     }
     return <OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} onNotify={notify} />;
   };
@@ -123,7 +146,8 @@ export default function App() {
     <div className={`app-shell element-${scope}`}>
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar
-        className={pathname === '/' ? 'navbar-blend' : undefined}
+        variant="floating-pill"
+        glass
         scrolled={scrolled}
         onClick={(e) => { if (e.target.closest('.nav-brand')) onNavClick('/')(e); }}
         brand={<span style={{ letterSpacing: 'var(--tracking-brand)', fontWeight: 800 }}>ELEMENTAL</span>}
@@ -154,25 +178,42 @@ export default function App() {
           <Button size="sm" element={scope} onClick={scrollToInstall}>Install</Button>
         </>}
       >
-        {TABS.map((t) => (
-          <NavLink key={t.path} href={t.path} active={pathname === t.path} onClick={onNavClick(t.path)}>
-            {t.label}
-          </NavLink>
-        ))}
+        {TABS.map((t) => {
+          const isActive = pathname === t.path || (t.aliases && t.aliases.includes(pathname));
+          return (
+            <NavLink key={t.path} href={t.path} active={isActive} onClick={onNavClick(t.path)}>
+              {t.label}
+            </NavLink>
+          );
+        })}
       </Navbar>
 
       <div data-page key={pathname}>
         <Routes>
           <Route path="/" element={<OverviewScreen scope={scope} onNavigate={go} onInstall={scrollToInstall} onNotify={notify} />} />
           <Route path="/foundations" element={<FoundationsScreen scope={scope} onScopeChange={setScope} light={light} />} />
-          <Route path="/components" element={<ComponentsScreen scope={scope} onToast={triggerToast} onNotify={notify} onModal={() => setModal(true)} onInstall={scrollToInstall} />} />
+          <Route
+            path="/components"
+            element={(
+              <ComponentsScreen
+                scope={scope}
+                onToast={triggerToast}
+                onNotify={notify}
+                onModal={() => setModal(true)}
+                onInstall={scrollToInstall}
+                onNavigate={go}
+              />
+            )}
+          />
+          <Route path="/taste" element={<TastePickerScreen {...patternsProps} />} />
+          <Route path="/patterns" element={<TastePickerScreen {...patternsProps} />} />
           <Route path="*" element={renderScreen()} />
         </Routes>
       </div>
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>Elemental v2.0.1 — Tailwind CSS v4 + 24 React primitives.</span>
+          <span>Elemental v3 — Tailwind CSS v4 + 32 React primitives and blocks.</span>
           <span className="meta-label">{activeScopeLabel} scope · {light ? 'Warm Alabaster' : 'Dark Obsidian'}</span>
         </div>
       </footer>

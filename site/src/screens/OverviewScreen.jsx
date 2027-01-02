@@ -45,9 +45,9 @@ const ENERGY_STATES = [
   },
 ];
 
-const INSTALL_SNIPPET = `npm install github:rodney-hu/elemental-design#v2.0.1
+const INSTALL_SNIPPET = `@import "tailwindcss";
 @import "elemental-design";
-import { Button, Card, Badge } from "elemental-design/components";`;
+import { Hero, DashboardShell, BentoGrid, BentoTile, Button } from "elemental-design/components";`;
 
 function ThemePreviewCard({ mode, title, caption, scope, onNotify }) {
   const isDark = mode === 'dark';
@@ -97,16 +97,21 @@ export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify 
       <div className="overview-hero-wrap">
         <Hero
           element={scope}
+          layout="centered-aura"
+          lighting="radial-aura"
           glowTitle={false}
           className="overview-hero"
-          eyebrow={<Badge element={scope}>{scopeLabel} Scope · v2.0</Badge>}
+          eyebrow={`${scopeLabel} Scope · v3`}
           title={<>Restrained Energy<br />for Modern Interfaces</>}
-          subtitle="Quiet-luxury surfaces, single-element light discipline, and unified five-state motion across Dark and Light modes."
+          subtitle="Luminous Obsidian surfaces, locked Pass 1 lighting and Pass 2 taste defaults, and 32 accessible primitives across Dark and Light modes."
           actions={<>
             <Button element={scope} size="lg" onClick={() => onNavigate('/components')}>
               Explore Components
             </Button>
-            <Button variant="outline" size="lg" element={scope} onClick={onInstall}>
+            <Button variant="outline" size="lg" element={scope} onClick={() => onNavigate('/taste')}>
+              Patterns &amp; Taste
+            </Button>
+            <Button variant="ghost" size="lg" element={scope} onClick={onInstall}>
               Quick Install
             </Button>
           </>}
@@ -216,7 +221,7 @@ export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify 
                   <Badge element="air" dot>Air</Badge>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginTop: 'auto' }}>
-                  Cross-element statuses stay on neutral pills with 6px dots so the active hue dominates.
+                  Cross-element statuses stay on neutral pills with elemental outlines so the active hue dominates.
                 </p>
               </Card>
             </div>
@@ -272,7 +277,7 @@ export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify 
                 <div className="ratio-2" />
               </div>
               <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
-                Ninety percent neutral structure, eight percent active element, two percent micro-dot status signals.
+                Ninety percent neutral structure, eight percent active element, two percent elemental-outline status signals.
               </p>
             </Card>
 
@@ -298,11 +303,65 @@ export default function OverviewScreen({ scope, onNavigate, onInstall, onNotify 
           </div>
         </section>
 
+        <section aria-labelledby="v3-defaults-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div className="sec-head" data-reveal>
+            <p className="kicker-pill">Locked v3 Defaults</p>
+            <h2 id="v3-defaults-heading">Pass 1 Lighting &amp; Pass 2 Taste Stack</h2>
+            <p>Every gallery route renders the locked Elemental Design v3 baseline out of the box, with live switches for alternate combinations.</p>
+          </div>
+          <div className="grid3" data-spotlight-group="" data-stagger>
+            <Card element={scope} spotlight lift className="pillar-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+              <span className="meta-label">Pass 1 · Lighting</span>
+              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, letterSpacing: 'var(--tracking-display)' }}>
+                Radial Aura + Subsurface
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+                Locked default lighting on at most one focal surface per view. Plasma Mesh serves as the alternate, with optional Backlighting and Bloom.
+              </p>
+              <div style={{ marginTop: 'auto' }}>
+                <Button type="button" size="sm" variant="outline" element={scope} onClick={() => onNavigate('/foundations')}>
+                  Inspect Foundations
+                </Button>
+              </div>
+            </Card>
+
+            <Card element={scope} spotlight lift className="pillar-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+              <span className="meta-label">Pass 2 · Blocks &amp; Geometry</span>
+              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, letterSpacing: 'var(--tracking-display)' }}>
+                16 Locked Taste Defaults
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+                Soft corners, framed borders, layered obsidian, floating-pill nav, centered-aura hero, icon-rail shell, and asymmetric 2+1 bento grid.
+              </p>
+              <div style={{ marginTop: 'auto' }}>
+                <Button type="button" size="sm" variant="outline" element={scope} onClick={() => onNavigate('/taste')}>
+                  Open Patterns
+                </Button>
+              </div>
+            </Card>
+
+            <Card element={scope} spotlight lift className="pillar-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+              <span className="meta-label">Icons &amp; Primitives</span>
+              <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, letterSpacing: 'var(--tracking-display)' }}>
+                32 Components + 1.5px Lucide
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+                Typed primitives and layout blocks paired with monochrome 1.5px lucide-react icons reserved for functional chrome.
+              </p>
+              <div style={{ marginTop: 'auto' }}>
+                <Button type="button" size="sm" variant="outline" element={scope} onClick={() => onNavigate('/components')}>
+                  Browse Components
+                </Button>
+              </div>
+            </Card>
+          </div>
+        </section>
+
         <section id="install" aria-labelledby="install-heading" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', scrollMarginTop: '6rem' }} data-reveal>
           <div className="sec-head">
             <p className="mono-kicker">Quick Install</p>
             <h2 id="install-heading">Three Lines to Start</h2>
-            <p>Install the tagged package, load the Tailwind v4 stylesheet, and import any of the 24 React primitives.</p>
+            <p>Load the Tailwind v4 stylesheet and import any of the 32 React primitives and layout blocks.</p>
           </div>
           <CodeBlock>{INSTALL_SNIPPET}</CodeBlock>
         </section>

@@ -9,10 +9,10 @@
 @import "./elemental-materials.css";
 @import "./elemental-motion.css";
 
-/* Core 2-font architectural stack: Inter and JetBrains Mono (Cinzel retired in v2.0.0).
+/* Core 2-font architectural stack: Inter and JetBrains Mono.
    Optional Elemental Brush accent lives in src/elemental-brush.css (`elemental-design/brush.css`). */
 
-/* Light mode: crisp warm alabaster (must mirror design-system/tokens/surfaces.css + materials.css) */
+/* Light mode: crisp warm alabaster */
 .light {
   --surface-void-rgb: var(--surface-light-void-rgb); /* alabaster page canvas channel */
   --surface-base-rgb: var(--surface-light-base-rgb); /* alabaster resting card channel */
